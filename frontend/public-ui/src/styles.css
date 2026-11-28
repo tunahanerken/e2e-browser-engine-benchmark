@@ -1,0 +1,72 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  line-height: 1.5;
+  color: #0f172a;
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  min-height: 100vh;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Defer visual invalid styling until after interaction (:user-invalid) or explicit submit failure */
+input:is(:user-invalid, .field-invalid),
+textarea:is(:user-invalid, .field-invalid) {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2;
+}
+
+input:user-valid,
+textarea:user-valid {
+  border-color: #16a34a;
+}
+
+.p-select,
+.p-multiselect,
+.p-datepicker,
+.p-inputnumber,
+.p-autocomplete,
+.p-inputmask,
+.p-inputtext,
+.p-textarea {
+  width: 100%;
+}
+
+.p-autocomplete .p-inputtext,
+.p-datepicker .p-inputtext,
+.p-inputnumber .p-inputtext,
+.p-inputmask .p-inputtext {
+  width: 100%;
+}

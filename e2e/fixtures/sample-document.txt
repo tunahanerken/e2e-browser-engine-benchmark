@@ -1,0 +1,3 @@
+Proje Teknik Ek Belgesi - E2E Test Benchmark 2026
+Bu dosya Public UI üzerindeki OpenNG FileUpload bileşeni ve .NET 10 PublicApi /api/applications/upload uç noktası testi için hazırlanmıştır.
+Mimariler: .NET 10 + PostgreSQL + Angular 22 + OpenNG (@openng/optimus-ui) + Docker.

@@ -1,0 +1,20 @@
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# .NET
+backend/**/bin/
+backend/**/obj/
+
+# Node / Angular
+**/node_modules/
+frontend/**/dist/
+frontend/**/.angular/
+npm-debug.log*
+
+# Generated Playwright raw reports & traces (curated snapshots live in docs/)
+e2e/reports/
+e2e/test-results/
+e2e/playwright-report/

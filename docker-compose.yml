@@ -1,0 +1,150 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: e2e-postgres
+    environment:
+      POSTGRES_DB: e2e_portal
+      POSTGRES_USER: portal_user
+      POSTGRES_PASSWORD: portal_pass
+    ports:
+      - "5439:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal_user -d e2e_portal"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  public-api:
+    build:
+      context: ./backend
+      dockerfile: PublicApi/Dockerfile
+    container_name: e2e-public-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=e2e_portal;Username=portal_user;Password=portal_pass
+    ports:
+      - "5001:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  corporate-api:
+    build:
+      context: ./backend
+      dockerfile: CorporateApi/Dockerfile
+    container_name: e2e-corporate-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=e2e_portal;Username=portal_user;Password=portal_pass
+    ports:
+      - "5002:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  public-ui:
+    build:
+      context: ./frontend/public-ui
+      dockerfile: Dockerfile
+    container_name: e2e-public-ui
+    ports:
+      - "4201:80"
+    depends_on:
+      - public-api
+
+  corporate-ui:
+    build:
+      context: ./frontend/corporate-ui
+      dockerfile: Dockerfile
+    container_name: e2e-corporate-ui
+    ports:
+      - "4202:80"
+    depends_on:
+      - corporate-api
+
+  obscura:
+    image: h4ckf0r0day/obscura:latest
+    container_name: e2e-obscura
+    profiles: ["e2e"]
+    environment:
+      OBSCURA_CDP_TOKEN: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      OBSCURA_ALLOW_PRIVATE_NETWORK: "1"
+    command: ["serve", "--port", "9222", "--host", "0.0.0.0", "--allow-private-network"]
+    ports:
+      - "9222:9222"
+
+  lightpanda:
+    image: lightpanda/browser:latest
+    container_name: e2e-lightpanda
+    profiles: ["e2e"]
+    environment:
+      LIGHTPANDA_DISABLE_TELEMETRY: "true"
+    command: ["lightpanda", "serve", "--host", "0.0.0.0", "--port", "9222", "--advertise-host", "lightpanda", "--remote-allow-origins", "*", "--cdp-max-message-size", "10485760"]
+    ports:
+      - "9223:9222"
+
+  kitesurf:
+    image: ghcr.io/cloudflare/kitesurf:latest
+    container_name: e2e-kitesurf
+    profiles: ["e2e"]
+    environment:
+      KITESURF_PORT: "8787"
+      KITESURF_NATIVE_EVAL: "1"
+    ports:
+      - "8787:8787"
+
+  moli:
+    build:
+      context: ./browsers/moli
+      dockerfile: Dockerfile
+    container_name: e2e-moli
+    profiles: ["e2e"]
+    command: ["serve", "--host", "0.0.0.0", "--port", "9222", "--remote-allow-origins", "*", "--realtime"]
+    ports:
+      - "9224:9222"
+
+  oxibrowser:
+    build:
+      context: ./browsers/oxibrowser
+      dockerfile: Dockerfile
+    container_name: e2e-oxibrowser
+    profiles: ["e2e"]
+    command: ["serve", "--host", "0.0.0.0", "--port", "9222", "--allow-private-ips", "--auth-token", "oxibrowser-e2e-token-2026", "--no-audit"]
+    ports:
+      - "9225:9222"
+
+  e2e-runner:
+    build:
+      context: ./e2e
+      dockerfile: Dockerfile.playwright
+    container_name: e2e-runner
+    profiles: ["e2e"]
+    ipc: host
+    init: true
+    environment:
+      PUBLIC_UI_URL: http://public-ui
+      CORPORATE_UI_URL: http://corporate-ui
+      PUBLIC_API_URL: http://public-api:8080
+      CORPORATE_API_URL: http://corporate-api:8080
+      OBSCURA_CDP_URL: ws://obscura:9222/devtools/browser?token=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      OBSCURA_HTTP_URL: http://obscura:9222
+      OBSCURA_CDP_TOKEN: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      LIGHTPANDA_CDP_URL: ws://lightpanda:9222
+      LIGHTPANDA_HTTP_URL: http://lightpanda:9222
+      KITESURF_CDP_URL: ws://kitesurf:8787/devtools/browser
+      KITESURF_HTTP_URL: http://kitesurf:8787
+      MOLI_CDP_URL: http://moli:9222
+      MOLI_HTTP_URL: http://moli:9222
+      OXIBROWSER_CDP_URL: ws://oxibrowser:9222/ws?token=oxibrowser-e2e-token-2026
+      OXIBROWSER_HTTP_URL: http://oxibrowser:9222
+    volumes:
+      - ./e2e/reports:/work/reports
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on:
+      - public-ui
+      - corporate-ui
+      - obscura
+      - lightpanda
+      - kitesurf
+      - moli
+      - oxibrowser

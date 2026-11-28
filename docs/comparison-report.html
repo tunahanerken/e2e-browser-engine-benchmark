@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E2E Tarayıcı Motoru Kıyaslama Raporu (10 Motor + RAM Maliyeti)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.5; }
+    header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid #334155; padding: 2rem 1.5rem; }
+    .container { max-width: 1380px; margin: 0 auto; padding: 1.5rem; }
+    header h1 { margin: 0 0 0.4rem; font-size: 1.7rem; color: #f8fafc; }
+    .muted { color: #94a3b8; font-size: 0.85rem; }
+    .card, .engine-card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.25rem; margin-bottom: 1.5rem; overflow-x: auto; }
+    .engine-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.9rem; }
+    .engine-head h2 { margin: 0; font-size: 1.2rem; color: #f8fafc; }
+    .ram-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .chip { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 0.25rem 0.6rem; font-size: 0.8rem; color: #cbd5e1; }
+    .ram-bar { width: 120px; height: 7px; background: #0f172a; border-radius: 999px; overflow: hidden; margin: 0.28rem 0; border: 1px solid #334155; }
+    .ram-fill { height: 100%; border-radius: 999px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid #334155; vertical-align: top; }
+    th { color: #94a3b8; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: #7dd3fc; word-break: break-all; }
+    a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .report-link { background: #0284c7; color: #fff; padding: 0.45rem 0.85rem; border-radius: 8px; font-size: 0.85rem; }
+    .report-link:hover { background: #0369a1; text-decoration: none; }
+    .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-weight: 700; font-size: 0.75rem; }
+    .badge.pass { background: #14532d; color: #86efac; }
+    .badge.partial { background: #713f12; color: #fde047; }
+    .badge.fail { background: #7f1d1d; color: #fca5a5; }
+    .method-note { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 1rem; font-size: 0.85rem; color: #cbd5e1; }
+    pre.err { margin: 0; white-space: pre-wrap; word-break: break-word; background: #0f172a; border: 1px solid #7f1d1d; border-radius: 8px; padding: 0.6rem; color: #fecaca; font-size: 0.78rem; max-width: 520px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="padding: 0;">
+      <h1>E2E Tarayıcı Motoru Kıyaslama Raporu (10 Motor + RAM Maliyeti)</h1>
+      <p class="muted">.NET 10 (PublicApi + CorporateApi) • PostgreSQL 16 • 2x Angular 22 + OpenNG (@openng/optimus-ui) • Oluşturulma: 2026-11-28T22:20:09.977Z</p>
+    </div>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h2 style="margin-top:0;">10 Motor Yan Yana Özet (Süre + RAM Maliyeti)</h2>
+      <div class="method-note">
+        <strong>RAM Ölçüm Metodolojisi:</strong> Yerel Playwright motorlarında (Chrome/Chromium/Firefox/WebKit) her <code>250 ms</code> tarayıcı alt süreçlerinin gerçek <code>RSS</code> toplamı; harici CDP konteynerlerinde (Moli/Kitesurf/Obscura/Lightpanda/OxiBrowser) her <code>350 ms</code> Docker Engine API (<code>usage - inactive_file</code>) örneklemesi alınır. <strong>RAM Maliyeti</strong> = <code>Ort. RAM (MiB) × Toplam Süre (sn)</code> (<code>MiB·sn</code>, bulut/CI bellek-süre maliyeti göstergesi).
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Motor</th>
+            <th>Kategori</th>
+            <th>Sonuç</th>
+            <th>Geçen</th>
+            <th>Süre</th>
+            <th>Zirve / Ort. RAM</th>
+            <th>RAM Maliyeti</th>
+            <th>Detay Rapor</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>
+            <strong>Playwright Önerilen (chromium-headless-shell)</strong><br />
+            <small class="muted">Playwright varsayılan hafif headless kabuğu (Chrome for Testing headless-shell)</small>
+          </td>
+          <td>Playwright Built-in (Recommended CI)</td>
+          <td><span class="badge pass">PASS</span></td>
+          <td><strong>4 / 4</strong></td>
+          <td>27.97 sn</td>
+          <td>
+            <strong>709.7 MiB</strong>
+            <div class="ram-bar"><div class="ram-fill" style="width:57%;background:#ef4444;"></div></div>
+            <small class="muted">Ort: 531.6 MiB</small>
+          </td>
+          <td><strong>14.867 MiB·sn</strong></td>
+          <td><a href="./playwright-recommended/html/index.html" target="_blank">Playwright HTML →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Tam Chromium (channel: chromium / New Headless)</strong><br />
+            <small class="muted">Tam Chromium motoru, headed tarayıcı ile aynı modern rendering pipeline</small>
+          </td>
+          <td>Playwright Bundled Full Engine</td>
+          <td><span class="badge pass">PASS</span></td>
+          <td><strong>4 / 4</strong></td>
+          <td>24.66 sn</td>
+          <td>
+            <strong>1203.0 MiB</strong>
+            <div class="ram-bar"><div class="ram-fill" style="width:97%;background:#ef4444;"></div></div>
+            <small class="muted">Ort: 1020.9 MiB</small>
+          </td>
+          <td><strong>25.170 MiB·sn</strong></td>
+          <td><a href="./chromium-full/html/index.html" target="_blank">Playwright HTML →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Google Chrome Stable (channel: chrome)</strong><br />
+            <small class="muted">Resmi Google Chrome Stable (son kullanıcı tarayıcısı birebir eşleniği)</small>
+          </td>
+          <td>Official Branded Chrome (ARM64)</td>
+          <td><span class="badge pass">PASS</span></td>
+          <td><strong>4 / 4</strong></td>
+          <td>21.11 sn</td>
+          <td>
+            <strong>1236.7 MiB</strong>
+            <div class="ram-bar"><div class="ram-fill" style="width:100%;background:#ef4444;"></div></div>
+            <small class="muted">Ort: 1091.8 MiB</small>
+          </td>
+          <td><strong>23.052 MiB·sn</strong></td>
+          <td><a href="./google-chrome/html/index.html" target="_blank">Playwright HTML →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright Firefox (Gecko)</strong><br />
+            <small class="muted">Playwright paketli Mozilla Firefox / Gecko motoru</small>
+          </td>
+          <td>Non-Chromium Full Engine (Playwright)</td>
+          <td><span class="badge pass">PASS</span></td>
+          <td><strong>4 / 4</strong></td>
+          <td>25.36 sn</td>
+          <td>
+            <strong>1212.2 MiB</strong>
+            <div class="ram-bar"><div class="ram-fill" style="width:98%;background:#ef4444;"></div></div>
+            <small class="muted">Ort: 948.4 MiB</small>
+          </td>
+          <td><strong>24.050 MiB·sn</strong></td>
+          <td><a href="./playwright-firefox/html/index.html" target="_blank">Playwright HTML →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright WebKit (Safari Engine)</strong><br />
+            <small class="muted">Playwright paketli Apple WebKit motoru</small>
+          </td>
+          <td>Non-Chromium Full Engine (Playwright)</td>
+          <td><span class="badge pass">PASS</span></td>
+          <td><strong>4 / 4</strong></td>
+          <td>33.43 sn</td>
+          <td>
+            <strong>1234.1 MiB</strong>
+            <div class="ram-bar"><div class="ram-fill" style="width:100%;background:#ef4444;"></div></div>
+            <small class="muted">Ort: 779.3 MiB</small>
+          </td>
+          <td><strong>26.050 MiB·sn</strong></td>
+          <td><a href="./playwright-webkit/html/index.html" target="_blank">Playwright HTML →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Moli v1.1.28 (Rust + V8 + Stylo --realtime)</strong><br />
+            <small class="muted">Rust + V8 + html5ever + Servo Stylo, dinamik --realtime layout ile CDP sunucusu</small>
+          </td>
+          <td>Rust + V8 Alternative (CDP)</td>
+          <td><span class="badge partial">PARTIAL</span></td>
+          <td><strong>3 / 4</strong></td>
+          <td>32.66 sn</td>
+          <td>
+            <strong>163.8 MiB</strong>
+            <div class="ram-bar"><div class="ram-fill" style="width:13%;background:#f59e0b;"></div></div>
+            <small class="muted">Ort: 82.2 MiB</small>
+          </td>
+          <td><strong>2.685 MiB·sn</strong></td>
+          <td><a href="./moli-rust/html/index.html" target="_blank">Playwright HTML →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Cloudflare Kitesurf (Rust / Blitz + Stylo)</strong><br />
+            <small class="muted">Cloudflare açık kaynak hafif tarayıcı motoru (Blitz layout + Stylo CSS + V8)</small>
+          </td>
+          <td>Cloudflare Rust/WASM Alternative (CDP)</td>
+          <td><span class="badge partial">PARTIAL</span></td>
+          <td><strong>2 / 4</strong></td>
+          <td>47.02 sn</td>
+          <td>
+            <strong>838.6 MiB</strong>
+            <div class="ram-bar"><div class="ram-fill" style="width:68%;background:#ef4444;"></div></div>
+            <small class="muted">Ort: 684.2 MiB</small>
+          </td>
+          <td><strong>32.175 MiB·sn</strong></td>
+          <td><a href="./kitesurf-cloudflare/html/index.html" target="_blank">Playwright HTML →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Obscura v0.2.7 (Rust + V8 Headless)</strong><br />
+            <small class="muted">Rust + V8 ile yazılmış hafif headless browser, Playwright connectOverCDP üzerinden</small>
+          </td>
+          <td>Rust + V8 Alternative (Reddit)</td>
+          <td><span class="badge partial">PARTIAL</span></td>
+          <td><strong>2 / 4</strong></td>
+          <td>34.01 sn</td>
+          <td>
+            <strong>79.8 MiB</strong>
+            <div class="ram-bar"><div class="ram-fill" style="width:6%;background:#22c55e;"></div></div>
+            <small class="muted">Ort: 68.7 MiB</small>
+          </td>
+          <td><strong>2.337 MiB·sn</strong></td>
+          <td><a href="./obscura-rust/html/index.html" target="_blank">Playwright HTML →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Lightpanda 1.0.6 (Zig + V8 Headless)</strong><br />
+            <small class="muted">Zig + V8 ile yazılmış, minimal layout/grafik pipeline ultra-hafif CDP tarayıcı</small>
+          </td>
+          <td>Zig + V8 Alternative (Reddit / HN)</td>
+          <td><span class="badge partial">PARTIAL</span></td>
+          <td><strong>2 / 4</strong></td>
+          <td>54.98 sn</td>
+          <td>
+            <strong>59.8 MiB</strong>
+            <div class="ram-bar"><div class="ram-fill" style="width:5%;background:#22c55e;"></div></div>
+            <small class="muted">Ort: 49.2 MiB</small>
+          </td>
+          <td><strong>2.705 MiB·sn</strong></td>
+          <td><a href="./lightpanda-zig/html/index.html" target="_blank">Playwright HTML →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>OxiBrowser v0.28.0 (%100 Saf Rust, boa_engine)</strong><br />
+            <small class="muted">V8 olmadan %100 saf Rust (boa_engine JS + html5ever + Stylo/Taffy) CDP tarayıcı</small>
+          </td>
+          <td>Pure Rust Alternative (No V8, CDP)</td>
+          <td><span class="badge partial">PARTIAL</span></td>
+          <td><strong>1 / 4</strong></td>
+          <td>2.01 sn</td>
+          <td>
+            <strong>10.4 MiB</strong>
+            <div class="ram-bar"><div class="ram-fill" style="width:1%;background:#22c55e;"></div></div>
+            <small class="muted">Ort: 9.6 MiB</small>
+          </td>
+          <td><strong>19 MiB·sn</strong></td>
+          <td><a href="./oxibrowser-rust/html/index.html" target="_blank">Playwright HTML →</a></td>
+        </tr></tbody>
+      </table>
+    </section>
+    
+        <section class="engine-card">
+          <div class="engine-head">
+            <div>
+              <h2>Playwright Önerilen (chromium-headless-shell)</h2>
+              <p class="muted">Playwright varsayılan hafif headless kabuğu (Chrome for Testing headless-shell)</p>
+              <div class="ram-chips">
+                <span class="chip">Boşta: <strong>0.0 MiB</strong></span>
+                <span class="chip">Ortalama: <strong>531.6 MiB</strong></span>
+                <span class="chip">Zirve (Peak): <strong>709.7 MiB</strong></span>
+                <span class="chip">RAM Maliyeti: <strong>14.867 MiB·sn</strong></span>
+                <span class="chip muted">Kaynak: linux-proc-rss:browser-subprocesses (110 örnek)</span>
+              </div>
+            </div>
+            <a class="report-link" href="./playwright-recommended/html/index.html" target="_blank">Tam Playwright Raporunu Aç</a>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Test Senaryosu</th><th>Durum</th><th>Süre</th><th>Hata / Not</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>1. API Health &amp; Auth Contracts (.NET 10 PublicApi + CorporateApi)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>195 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>2. Public UI Validation &amp; Accessibility Feedback (OpenNG)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>2025 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>3. Full OpenNG Form + Upload -&gt; Corporate Approve -&gt; Public Status Verified</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>10559 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>4. Public Application -&gt; Corporate Reject -&gt; Public Status Verified</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>10391 ms</td>
+                  <td>—</td>
+                </tr></tbody>
+          </table>
+        </section>
+
+        <section class="engine-card">
+          <div class="engine-head">
+            <div>
+              <h2>Tam Chromium (channel: chromium / New Headless)</h2>
+              <p class="muted">Tam Chromium motoru, headed tarayıcı ile aynı modern rendering pipeline</p>
+              <div class="ram-chips">
+                <span class="chip">Boşta: <strong>0.0 MiB</strong></span>
+                <span class="chip">Ortalama: <strong>1020.9 MiB</strong></span>
+                <span class="chip">Zirve (Peak): <strong>1203.0 MiB</strong></span>
+                <span class="chip">RAM Maliyeti: <strong>25.170 MiB·sn</strong></span>
+                <span class="chip muted">Kaynak: linux-proc-rss:browser-subprocesses (97 örnek)</span>
+              </div>
+            </div>
+            <a class="report-link" href="./chromium-full/html/index.html" target="_blank">Tam Playwright Raporunu Aç</a>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Test Senaryosu</th><th>Durum</th><th>Süre</th><th>Hata / Not</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>1. API Health &amp; Auth Contracts (.NET 10 PublicApi + CorporateApi)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>95 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>2. Public UI Validation &amp; Accessibility Feedback (OpenNG)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>1729 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>3. Full OpenNG Form + Upload -&gt; Corporate Approve -&gt; Public Status Verified</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>10758 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>4. Public Application -&gt; Corporate Reject -&gt; Public Status Verified</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>9174 ms</td>
+                  <td>—</td>
+                </tr></tbody>
+          </table>
+        </section>
+
+        <section class="engine-card">
+          <div class="engine-head">
+            <div>
+              <h2>Google Chrome Stable (channel: chrome)</h2>
+              <p class="muted">Resmi Google Chrome Stable (son kullanıcı tarayıcısı birebir eşleniği)</p>
+              <div class="ram-chips">
+                <span class="chip">Boşta: <strong>0.0 MiB</strong></span>
+                <span class="chip">Ortalama: <strong>1091.8 MiB</strong></span>
+                <span class="chip">Zirve (Peak): <strong>1236.7 MiB</strong></span>
+                <span class="chip">RAM Maliyeti: <strong>23.052 MiB·sn</strong></span>
+                <span class="chip muted">Kaynak: linux-proc-rss:browser-subprocesses (83 örnek)</span>
+              </div>
+            </div>
+            <a class="report-link" href="./google-chrome/html/index.html" target="_blank">Tam Playwright Raporunu Aç</a>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Test Senaryosu</th><th>Durum</th><th>Süre</th><th>Hata / Not</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>1. API Health &amp; Auth Contracts (.NET 10 PublicApi + CorporateApi)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>56 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>2. Public UI Validation &amp; Accessibility Feedback (OpenNG)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>1141 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>3. Full OpenNG Form + Upload -&gt; Corporate Approve -&gt; Public Status Verified</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>9069 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>4. Public Application -&gt; Corporate Reject -&gt; Public Status Verified</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>9267 ms</td>
+                  <td>—</td>
+                </tr></tbody>
+          </table>
+        </section>
+
+        <section class="engine-card">
+          <div class="engine-head">
+            <div>
+              <h2>Playwright Firefox (Gecko)</h2>
+              <p class="muted">Playwright paketli Mozilla Firefox / Gecko motoru</p>
+              <div class="ram-chips">
+                <span class="chip">Boşta: <strong>0.0 MiB</strong></span>
+                <span class="chip">Ortalama: <strong>948.4 MiB</strong></span>
+                <span class="chip">Zirve (Peak): <strong>1212.2 MiB</strong></span>
+                <span class="chip">RAM Maliyeti: <strong>24.050 MiB·sn</strong></span>
+                <span class="chip muted">Kaynak: linux-proc-rss:browser-subprocesses (100 örnek)</span>
+              </div>
+            </div>
+            <a class="report-link" href="./playwright-firefox/html/index.html" target="_blank">Tam Playwright Raporunu Aç</a>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Test Senaryosu</th><th>Durum</th><th>Süre</th><th>Hata / Not</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>1. API Health &amp; Auth Contracts (.NET 10 PublicApi + CorporateApi)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>60 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>2. Public UI Validation &amp; Accessibility Feedback (OpenNG)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>1885 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>3. Full OpenNG Form + Upload -&gt; Corporate Approve -&gt; Public Status Verified</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>10887 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>4. Public Application -&gt; Corporate Reject -&gt; Public Status Verified</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>10515 ms</td>
+                  <td>—</td>
+                </tr></tbody>
+          </table>
+        </section>
+
+        <section class="engine-card">
+          <div class="engine-head">
+            <div>
+              <h2>Playwright WebKit (Safari Engine)</h2>
+              <p class="muted">Playwright paketli Apple WebKit motoru</p>
+              <div class="ram-chips">
+                <span class="chip">Boşta: <strong>0.0 MiB</strong></span>
+                <span class="chip">Ortalama: <strong>779.3 MiB</strong></span>
+                <span class="chip">Zirve (Peak): <strong>1234.1 MiB</strong></span>
+                <span class="chip">RAM Maliyeti: <strong>26.050 MiB·sn</strong></span>
+                <span class="chip muted">Kaynak: linux-proc-rss:browser-subprocesses (132 örnek)</span>
+              </div>
+            </div>
+            <a class="report-link" href="./playwright-webkit/html/index.html" target="_blank">Tam Playwright Raporunu Aç</a>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Test Senaryosu</th><th>Durum</th><th>Süre</th><th>Hata / Not</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>1. API Health &amp; Auth Contracts (.NET 10 PublicApi + CorporateApi)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>56 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>2. Public UI Validation &amp; Accessibility Feedback (OpenNG)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>3642 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>3. Full OpenNG Form + Upload -&gt; Corporate Approve -&gt; Public Status Verified</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>15378 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>4. Public Application -&gt; Corporate Reject -&gt; Public Status Verified</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>12648 ms</td>
+                  <td>—</td>
+                </tr></tbody>
+          </table>
+        </section>
+
+        <section class="engine-card">
+          <div class="engine-head">
+            <div>
+              <h2>Moli v1.1.28 (Rust + V8 + Stylo --realtime)</h2>
+              <p class="muted">Rust + V8 + html5ever + Servo Stylo, dinamik --realtime layout ile CDP sunucusu</p>
+              <div class="ram-chips">
+                <span class="chip">Boşta: <strong>12.3 MiB</strong></span>
+                <span class="chip">Ortalama: <strong>82.2 MiB</strong></span>
+                <span class="chip">Zirve (Peak): <strong>163.8 MiB</strong></span>
+                <span class="chip">RAM Maliyeti: <strong>2.685 MiB·sn</strong></span>
+                <span class="chip muted">Kaynak: docker-stats:e2e-moli (93 örnek)</span>
+              </div>
+            </div>
+            <a class="report-link" href="./moli-rust/html/index.html" target="_blank">Tam Playwright Raporunu Aç</a>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Test Senaryosu</th><th>Durum</th><th>Süre</th><th>Hata / Not</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>1. API Health &amp; Auth Contracts (.NET 10 PublicApi + CorporateApi)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>42 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>2. Public UI Validation &amp; Accessibility Feedback (OpenNG)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>1189 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>3. Full OpenNG Form + Upload -&gt; Corporate Approve -&gt; Public Status Verified</td>
+                  <td><span class="badge fail">failed</span></td>
+                  <td>17698 ms</td>
+                  <td><pre class="err">Error: expect(locator).toBeVisible() failed
+
+Locator: getByTestId('submission-success-card')
+Expected: visible
+Timeout: 12000ms
+Error: element(s) not found</pre></td>
+                </tr>
+
+                <tr>
+                  <td>4. Public Application -&gt; Corporate Reject -&gt; Public Status Verified</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>11656 ms</td>
+                  <td>—</td>
+                </tr></tbody>
+          </table>
+        </section>
+
+        <section class="engine-card">
+          <div class="engine-head">
+            <div>
+              <h2>Cloudflare Kitesurf (Rust / Blitz + Stylo)</h2>
+              <p class="muted">Cloudflare açık kaynak hafif tarayıcı motoru (Blitz layout + Stylo CSS + V8)</p>
+              <div class="ram-chips">
+                <span class="chip">Boşta: <strong>362.8 MiB</strong></span>
+                <span class="chip">Ortalama: <strong>684.2 MiB</strong></span>
+                <span class="chip">Zirve (Peak): <strong>838.6 MiB</strong></span>
+                <span class="chip">RAM Maliyeti: <strong>32.175 MiB·sn</strong></span>
+                <span class="chip muted">Kaynak: docker-stats:e2e-kitesurf (134 örnek)</span>
+              </div>
+            </div>
+            <a class="report-link" href="./kitesurf-cloudflare/html/index.html" target="_blank">Tam Playwright Raporunu Aç</a>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Test Senaryosu</th><th>Durum</th><th>Süre</th><th>Hata / Not</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>1. API Health &amp; Auth Contracts (.NET 10 PublicApi + CorporateApi)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>42 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>2. Public UI Validation &amp; Accessibility Feedback (OpenNG)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>1544 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>3. Full OpenNG Form + Upload -&gt; Corporate Approve -&gt; Public Status Verified</td>
+                  <td><span class="badge fail">failed</span></td>
+                  <td>21786 ms</td>
+                  <td><pre class="err">Error: expect(locator).toBeVisible() failed
+
+Locator:  getByTestId('row-APP-2026-9C2CDA')
+Expected: visible
+Received: hidden
+Timeout:  12000ms</pre></td>
+                </tr>
+
+                <tr>
+                  <td>4. Public Application -&gt; Corporate Reject -&gt; Public Status Verified</td>
+                  <td><span class="badge fail">failed</span></td>
+                  <td>21790 ms</td>
+                  <td><pre class="err">Error: expect(locator).toBeVisible() failed
+
+Locator:  getByTestId('row-APP-2026-DD6050')
+Expected: visible
+Received: hidden
+Timeout:  12000ms</pre></td>
+                </tr></tbody>
+          </table>
+        </section>
+
+        <section class="engine-card">
+          <div class="engine-head">
+            <div>
+              <h2>Obscura v0.2.7 (Rust + V8 Headless)</h2>
+              <p class="muted">Rust + V8 ile yazılmış hafif headless browser, Playwright connectOverCDP üzerinden</p>
+              <div class="ram-chips">
+                <span class="chip">Boşta: <strong>3.7 MiB</strong></span>
+                <span class="chip">Ortalama: <strong>68.7 MiB</strong></span>
+                <span class="chip">Zirve (Peak): <strong>79.8 MiB</strong></span>
+                <span class="chip">RAM Maliyeti: <strong>2.337 MiB·sn</strong></span>
+                <span class="chip muted">Kaynak: docker-stats:e2e-obscura (97 örnek)</span>
+              </div>
+            </div>
+            <a class="report-link" href="./obscura-rust/html/index.html" target="_blank">Tam Playwright Raporunu Aç</a>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Test Senaryosu</th><th>Durum</th><th>Süre</th><th>Hata / Not</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>1. API Health &amp; Auth Contracts (.NET 10 PublicApi + CorporateApi)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>39 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>2. Public UI Validation &amp; Accessibility Feedback (OpenNG)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>1064 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>3. Full OpenNG Form + Upload -&gt; Corporate Approve -&gt; Public Status Verified</td>
+                  <td><span class="badge fail">failed</span></td>
+                  <td>15648 ms</td>
+                  <td><pre class="err">Error: expect(locator).toBeVisible() failed
+
+Locator: locator('.p-datepicker-hour-picker button').first()
+Expected: visible
+Timeout: 12000ms
+Error: element(s) not found</pre></td>
+                </tr>
+
+                <tr>
+                  <td>4. Public Application -&gt; Corporate Reject -&gt; Public Status Verified</td>
+                  <td><span class="badge fail">failed</span></td>
+                  <td>15634 ms</td>
+                  <td><pre class="err">Error: expect(locator).toBeVisible() failed
+
+Locator: locator('.p-datepicker-hour-picker button').first()
+Expected: visible
+Timeout: 12000ms
+Error: element(s) not found</pre></td>
+                </tr></tbody>
+          </table>
+        </section>
+
+        <section class="engine-card">
+          <div class="engine-head">
+            <div>
+              <h2>Lightpanda 1.0.6 (Zig + V8 Headless)</h2>
+              <p class="muted">Zig + V8 ile yazılmış, minimal layout/grafik pipeline ultra-hafif CDP tarayıcı</p>
+              <div class="ram-chips">
+                <span class="chip">Boşta: <strong>2.9 MiB</strong></span>
+                <span class="chip">Ortalama: <strong>49.2 MiB</strong></span>
+                <span class="chip">Zirve (Peak): <strong>59.8 MiB</strong></span>
+                <span class="chip">RAM Maliyeti: <strong>2.705 MiB·sn</strong></span>
+                <span class="chip muted">Kaynak: docker-stats:e2e-lightpanda (156 örnek)</span>
+              </div>
+            </div>
+            <a class="report-link" href="./lightpanda-zig/html/index.html" target="_blank">Tam Playwright Raporunu Aç</a>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Test Senaryosu</th><th>Durum</th><th>Süre</th><th>Hata / Not</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>1. API Health &amp; Auth Contracts (.NET 10 PublicApi + CorporateApi)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>51 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>2. Public UI Validation &amp; Accessibility Feedback (OpenNG)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>852 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>3. Full OpenNG Form + Upload -&gt; Corporate Approve -&gt; Public Status Verified</td>
+                  <td><span class="badge fail">failed</span></td>
+                  <td>21179 ms</td>
+                  <td><pre class="err">TimeoutError: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#sector')
+    - locator resolved to &lt;input pc60=&quot;&quot; pc61=&quot;&quot; value=&quot;&quot; data-p=&quot;&quot; type=&quot;text&quot; id=&quot;sector&quot; pinputtext=&quot;&quot; name=&quot;sector&quot; role=&quot;combobox&quot; autofocus=&quot;true&quot; autocomplete=&quot;off&quot; aria-expanded=&quot;false&quot; data-pc-section=&quot;root&quot; aria-autocomplete=&quot;list&quot; data-pc-name=&quot;pcinputtext&quot; data-pc-extend=&quot;inputtext&quot; placeholder=&quot;Yazın veya seçin&quot; class=&quot;p-autocomplete-input p-component p-inputtext&quot;/&gt;
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable</pre></td>
+                </tr>
+
+                <tr>
+                  <td>4. Public Application -&gt; Corporate Reject -&gt; Public Status Verified</td>
+                  <td><span class="badge fail">failed</span></td>
+                  <td>21189 ms</td>
+                  <td><pre class="err">TimeoutError: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#sector')
+    - locator resolved to &lt;input pc60=&quot;&quot; pc61=&quot;&quot; value=&quot;&quot; data-p=&quot;&quot; type=&quot;text&quot; id=&quot;sector&quot; pinputtext=&quot;&quot; name=&quot;sector&quot; role=&quot;combobox&quot; autofocus=&quot;true&quot; autocomplete=&quot;off&quot; aria-expanded=&quot;false&quot; data-pc-section=&quot;root&quot; aria-autocomplete=&quot;list&quot; data-pc-name=&quot;pcinputtext&quot; data-pc-extend=&quot;inputtext&quot; placeholder=&quot;Yazın veya seçin&quot; class=&quot;p-autocomplete-input p-component p-inputtext&quot;/&gt;
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable</pre></td>
+                </tr></tbody>
+          </table>
+        </section>
+
+        <section class="engine-card">
+          <div class="engine-head">
+            <div>
+              <h2>OxiBrowser v0.28.0 (%100 Saf Rust, boa_engine)</h2>
+              <p class="muted">V8 olmadan %100 saf Rust (boa_engine JS + html5ever + Stylo/Taffy) CDP tarayıcı</p>
+              <div class="ram-chips">
+                <span class="chip">Boşta: <strong>8.8 MiB</strong></span>
+                <span class="chip">Ortalama: <strong>9.6 MiB</strong></span>
+                <span class="chip">Zirve (Peak): <strong>10.4 MiB</strong></span>
+                <span class="chip">RAM Maliyeti: <strong>19 MiB·sn</strong></span>
+                <span class="chip muted">Kaynak: docker-stats:e2e-oxibrowser (6 örnek)</span>
+              </div>
+            </div>
+            <a class="report-link" href="./oxibrowser-rust/html/index.html" target="_blank">Tam Playwright Raporunu Aç</a>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Test Senaryosu</th><th>Durum</th><th>Süre</th><th>Hata / Not</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>1. API Health &amp; Auth Contracts (.NET 10 PublicApi + CorporateApi)</td>
+                  <td><span class="badge pass">passed</span></td>
+                  <td>44 ms</td>
+                  <td>—</td>
+                </tr>
+
+                <tr>
+                  <td>2. Public UI Validation &amp; Accessibility Feedback (OpenNG)</td>
+                  <td><span class="badge fail">failed</span></td>
+                  <td>1 ms</td>
+                  <td><pre class="err">Error: browserType.connectOverCDP: Protocol error (Browser.setDownloadBehavior): Browser.setDownloadBehavior not implemented
+Call log:
+  - &lt;ws connecting&gt; ws://oxibrowser:9222/ws
+  - &lt;ws connected&gt; ws://oxibrowser:9222/ws
+  - &lt;ws disconnecting&gt; ws://oxibrowser:9222/ws
+  - &lt;ws disconnected&gt; ws://oxibrowser:9222/ws code=1006 reason=</pre></td>
+                </tr>
+
+                <tr>
+                  <td>3. Full OpenNG Form + Upload -&gt; Corporate Approve -&gt; Public Status Verified</td>
+                  <td><span class="badge fail">failed</span></td>
+                  <td>2 ms</td>
+                  <td><pre class="err">Error: browserType.connectOverCDP: Protocol error (Browser.setDownloadBehavior): Browser.setDownloadBehavior not implemented
+Call log:
+  - &lt;ws connecting&gt; ws://oxibrowser:9222/ws
+  - &lt;ws connected&gt; ws://oxibrowser:9222/ws
+  - &lt;ws disconnecting&gt; ws://oxibrowser:9222/ws
+  - &lt;ws disconnected&gt; ws://oxibrowser:9222/ws code=1006 reason=</pre></td>
+                </tr>
+
+                <tr>
+                  <td>4. Public Application -&gt; Corporate Reject -&gt; Public Status Verified</td>
+                  <td><span class="badge fail">failed</span></td>
+                  <td>2 ms</td>
+                  <td><pre class="err">Error: browserType.connectOverCDP: Protocol error (Browser.setDownloadBehavior): Browser.setDownloadBehavior not implemented
+Call log:
+  - &lt;ws connecting&gt; ws://oxibrowser:9222/ws
+  - &lt;ws connected&gt; ws://oxibrowser:9222/ws
+  - &lt;ws disconnecting&gt; ws://oxibrowser:9222/ws
+  - &lt;ws disconnected&gt; ws://oxibrowser:9222/ws code=1006 reason=</pre></td>
+                </tr></tbody>
+          </table>
+        </section>
+  </main>
+</body>
+</html>

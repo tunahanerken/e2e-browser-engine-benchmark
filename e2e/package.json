@@ -1,0 +1,13 @@
+{
+  "name": "e2e-browser-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "benchmark": "node run-benchmarks.mjs"
+  },
+  "dependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

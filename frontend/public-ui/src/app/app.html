@@ -1,0 +1,636 @@
+<p-toast position="top-right" />
+<div class="visually-hidden" role="status" aria-live="polite" data-testid="live-announcer">
+  {{ liveAnnouncement() }}
+</div>
+
+<header class="portal-header">
+  <div class="header-inner">
+    <div>
+      <span class="portal-badge">PUBLIC PORTAL • .NET 10 + OpenNG</span>
+      <h1>Proje &amp; Hibe Başvuru Portalı</h1>
+      <p class="subtitle">
+        Herkese açık başvuru ekranı — gönderilen başvurular kurumsal değerlendirme paneline düşer.
+      </p>
+    </div>
+
+    @if (stats(); as s) {
+      <div class="mini-stats" data-testid="public-stats">
+        <div class="stat-pill">
+          <span class="stat-value">{{ s.total }}</span>
+          <span class="stat-label">Toplam</span>
+        </div>
+        <div class="stat-pill stat-pending">
+          <span class="stat-value">{{ s.pending }}</span>
+          <span class="stat-label">Bekleyen</span>
+        </div>
+        <div class="stat-pill stat-approved">
+          <span class="stat-value">{{ s.approved }}</span>
+          <span class="stat-label">Onaylanan</span>
+        </div>
+        <div class="stat-pill stat-rejected">
+          <span class="stat-value">{{ s.rejected }}</span>
+          <span class="stat-label">Reddedilen</span>
+        </div>
+      </div>
+    }
+  </div>
+</header>
+
+<main class="portal-main">
+  <p-tabs [value]="activeTab()" (valueChange)="activeTab.set($any($event))">
+    <p-tablist>
+      <p-tab value="apply" data-testid="tab-apply">
+        <i class="pi pi-file-edit"></i>
+        <span>Yeni Başvuru</span>
+      </p-tab>
+      <p-tab value="status" data-testid="tab-status">
+        <i class="pi pi-search"></i>
+        <span>Durum Sorgula</span>
+      </p-tab>
+      <p-tab value="recent" data-testid="tab-recent" (click)="loadStatsAndRecent()">
+        <i class="pi pi-list"></i>
+        <span>Son Başvurular</span>
+      </p-tab>
+    </p-tablist>
+
+    <p-tabpanels>
+      <!-- TAB 1: NEW APPLICATION -->
+      <p-tabpanel value="apply">
+        @if (submittedApplication(); as created) {
+          <p-card styleClass="success-card" data-testid="submission-success-card">
+            <div class="success-banner">
+              <i class="pi pi-check-circle success-icon" aria-hidden="true"></i>
+              <div>
+                <h2>Başvurunuz Başarıyla Alındı</h2>
+                <p>Kurumsal değerlendirme ekibi başvurunuzu inceledikten sonra sonuç bu takip koduna yansıyacaktır.</p>
+              </div>
+            </div>
+
+            <div class="tracking-box">
+              <span>Takip Kodu</span>
+              <strong data-testid="created-tracking-code">{{ created.trackingCode }}</strong>
+              <p-tag
+                [value]="statusLabel(created.status)"
+                [severity]="statusSeverity(created.status)"
+                data-testid="created-status-tag"
+              />
+            </div>
+
+            <div class="summary-grid">
+              <div><strong>Proje:</strong> {{ created.projectTitle }}</div>
+              <div><strong>Başvuru Sahibi:</strong> {{ created.fullName }}</div>
+              <div><strong>Kategori / Şehir:</strong> {{ created.category }} / {{ created.city }}</div>
+              <div><strong>Sektör:</strong> {{ created.sector }}</div>
+              <div><strong>Teknolojiler:</strong> {{ created.tags.join(', ') }}</div>
+              <div><strong>Bütçe:</strong> {{ created.requestedBudget | number:'1.0-0' }} ₺</div>
+              <div><strong>Öncelik / Hazırlık:</strong> {{ created.priorityLevel }}/100 • {{ created.readinessScore }}/5</div>
+              <div><strong>Ek Belge:</strong> {{ created.attachmentFileName || 'Yok' }}</div>
+            </div>
+
+            <div class="action-row">
+              <p-button
+                type="button"
+                label="Durumu Sorgula"
+                icon="pi pi-search"
+                data-testid="goto-lookup-btn"
+                (onClick)="openLookupForCode(created.trackingCode)"
+              />
+              <p-button
+                type="button"
+                label="Yeni Başvuru Oluştur"
+                icon="pi pi-plus"
+                severity="secondary"
+                [outlined]="true"
+                data-testid="new-application-btn"
+                (onClick)="resetForm()"
+              />
+            </div>
+          </p-card>
+        }
+
+        <p-card styleClass="form-card">
+          <h2 id="apply-form-heading" class="section-title">Başvuru Formu (Tüm OpenNG Bileşenleri)</h2>
+
+          @if (validationErrors().length > 0) {
+            <div
+              id="validation-summary"
+              tabindex="-1"
+              class="validation-summary"
+              role="alert"
+              data-testid="validation-summary"
+            >
+              <strong><span role="img" aria-label="Hata">❌</span> Lütfen aşağıdaki eksikleri tamamlayın:</strong>
+              <ul>
+                @for (err of validationErrors(); track err) {
+                  <li>{{ err }}</li>
+                }
+              </ul>
+            </div>
+          }
+
+          <form
+            aria-labelledby="apply-form-heading"
+            (ngSubmit)="submitApplication()"
+            novalidate
+            class="application-form"
+          >
+            <!-- SECTION 1: APPLICANT INFO -->
+            <fieldset class="form-section">
+              <legend>1. Başvuru Sahibi Bilgileri</legend>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="fullName">Ad Soyad <span aria-hidden="true">*</span></label>
+                  <input
+                    pInputText
+                    id="fullName"
+                    name="fullName"
+                    [(ngModel)]="fullName"
+                    required
+                    autocomplete="name"
+                    placeholder="Örn: Tunahan Yılmaz"
+                    [class.field-invalid]="submitAttempted() && !fullName.trim()"
+                    [attr.aria-invalid]="submitAttempted() && !fullName.trim() ? 'true' : 'false'"
+                    [attr.aria-describedby]="submitAttempted() && !fullName.trim() ? 'fullName-err' : null"
+                    data-testid="input-fullName"
+                  />
+                  @if (submitAttempted() && !fullName.trim()) {
+                    <small id="fullName-err" class="field-error">
+                      <span role="img" aria-label="Hata">❌</span> Ad Soyad zorunludur.
+                    </small>
+                  }
+                </div>
+
+                <div class="field">
+                  <label for="email">E-posta Adresi <span aria-hidden="true">*</span></label>
+                  <span id="email-hint" class="field-hint">Format: ad.soyad&#64;ornek.com</span>
+                  <input
+                    pInputText
+                    id="email"
+                    name="email"
+                    type="email"
+                    [(ngModel)]="email"
+                    required
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    placeholder="ornek@firma.com"
+                    [class.field-invalid]="submitAttempted() && (!email.trim() || !email.includes('@'))"
+                    [attr.aria-invalid]="submitAttempted() && (!email.trim() || !email.includes('@')) ? 'true' : 'false'"
+                    [attr.aria-describedby]="submitAttempted() && (!email.trim() || !email.includes('@')) ? 'email-hint email-err' : 'email-hint'"
+                    data-testid="input-email"
+                  />
+                  @if (submitAttempted() && (!email.trim() || !email.includes('@'))) {
+                    <small id="email-err" class="field-error">
+                      <span role="img" aria-label="Hata">❌</span> Geçerli bir e-posta adresi giriniz.
+                    </small>
+                  }
+                </div>
+
+                <div class="field">
+                  <label for="phone">Telefon Numarası <span aria-hidden="true">*</span></label>
+                  <span id="phone-hint" class="field-hint">Format: (532) 123-4567</span>
+                  <p-inputmask
+                    inputId="phone"
+                    name="phone"
+                    [(ngModel)]="phone"
+                    mask="(999) 999-9999"
+                    placeholder="(532) 123-4567"
+                    data-testid="input-phone"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 2: PROJECT & SELECTORS -->
+            <fieldset class="form-section">
+              <legend>2. Proje ve Kategori Seçimleri</legend>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="projectTitle">Proje Başlığı <span aria-hidden="true">*</span></label>
+                  <input
+                    pInputText
+                    id="projectTitle"
+                    name="projectTitle"
+                    [(ngModel)]="projectTitle"
+                    required
+                    placeholder="Örn: Otonom E2E Kalite Doğrulama Platformu"
+                    [class.field-invalid]="submitAttempted() && !projectTitle.trim()"
+                    [attr.aria-invalid]="submitAttempted() && !projectTitle.trim() ? 'true' : 'false'"
+                    data-testid="input-projectTitle"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="category">Başvuru Kategorisi (Select + Arama) <span aria-hidden="true">*</span></label>
+                  <p-select
+                    inputId="category"
+                    name="category"
+                    [(ngModel)]="category"
+                    [options]="catalog()?.categories ?? []"
+                    optionLabel="label"
+                    optionValue="value"
+                    [filter]="true"
+                    filterPlaceholder="Kategori ara..."
+                    placeholder="Kategori seçiniz"
+                    appendTo="body"
+                    data-testid="select-category"
+                  />
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="city">Şehir (Dropdown) <span aria-hidden="true">*</span></label>
+                  <p-select
+                    inputId="city"
+                    name="city"
+                    [(ngModel)]="city"
+                    [options]="catalog()?.cities ?? []"
+                    optionLabel="label"
+                    optionValue="value"
+                    [filter]="true"
+                    filterPlaceholder="Şehir ara..."
+                    placeholder="Şehir seçiniz"
+                    appendTo="body"
+                    data-testid="select-city"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="sector">Sektör (AutoComplete) <span aria-hidden="true">*</span></label>
+                  <p-autocomplete
+                    inputId="sector"
+                    name="sector"
+                    [(ngModel)]="sector"
+                    [suggestions]="filteredSectors()"
+                    [dropdown]="true"
+                    (completeMethod)="filterSectors($event)"
+                    placeholder="Yazın veya seçin"
+                    appendTo="body"
+                    data-testid="autocomplete-sector"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="tags">Teknolojiler (MultiSelect) <span aria-hidden="true">*</span></label>
+                  <p-multiselect
+                    inputId="tags"
+                    name="tags"
+                    [(ngModel)]="selectedTags"
+                    [options]="catalog()?.technologies ?? []"
+                    optionLabel="label"
+                    optionValue="value"
+                    display="chip"
+                    placeholder="Teknoloji seçiniz"
+                    appendTo="body"
+                    data-testid="multiselect-tags"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 3: DATETIME, BUDGET, SLIDER, RATING, RADIO, TOGGLE -->
+            <fieldset class="form-section">
+              <legend>3. Takvim, Bütçe ve Önceliklendirme</legend>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="plannedStartAt">Başlangıç Tarih &amp; Saati (DateTimePicker) <span aria-hidden="true">*</span></label>
+                  <p-datepicker
+                    inputId="plannedStartAt"
+                    name="plannedStartAt"
+                    [(ngModel)]="plannedStartAt"
+                    [showTime]="true"
+                    hourFormat="24"
+                    [showIcon]="true"
+                    dateFormat="dd.mm.yy"
+                    appendTo="body"
+                    data-testid="datepicker-start"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="targetEndDate">Hedef Teslim Tarihi (DatePicker) <span aria-hidden="true">*</span></label>
+                  <p-datepicker
+                    inputId="targetEndDate"
+                    name="targetEndDate"
+                    [(ngModel)]="targetEndDate"
+                    [showIcon]="true"
+                    dateFormat="dd.mm.yy"
+                    appendTo="body"
+                    data-testid="datepicker-end"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="requestedBudget">Talep Edilen Bütçe (InputNumber - TRY) <span aria-hidden="true">*</span></label>
+                  <p-inputnumber
+                    inputId="requestedBudget"
+                    name="requestedBudget"
+                    [(ngModel)]="requestedBudget"
+                    mode="currency"
+                    currency="TRY"
+                    locale="tr-TR"
+                    [min]="1000"
+                    [max]="10000000"
+                    [step]="10000"
+                    data-testid="input-budget"
+                  />
+                </div>
+              </div>
+
+              <div class="grid-3 align-center">
+                <div class="field">
+                  <label for="prioritySlider">Öncelik Seviyesi (Slider): <strong data-testid="priority-value">{{ priorityLevel }}</strong> / 100</label>
+                  <div class="slider-box">
+                    <p-slider
+                      id="prioritySlider"
+                      name="priorityLevel"
+                      [(ngModel)]="priorityLevel"
+                      [min]="1"
+                      [max]="100"
+                      [step]="5"
+                      data-testid="slider-priority"
+                    />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <span class="field-label">Kurumsal Hazırlık Puanı (Rating): <strong data-testid="rating-value">{{ readinessScore }}</strong> / 5</span>
+                  <div class="rating-box">
+                    <p-rating
+                      name="readinessScore"
+                      [(ngModel)]="readinessScore"
+                      [stars]="5"
+                      data-testid="rating-readiness"
+                    />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <span class="field-label">Acil Değerlendirme Talebi (ToggleSwitch)</span>
+                  <div class="inline-control">
+                    <p-toggleswitch
+                      inputId="isUrgent"
+                      name="isUrgent"
+                      [(ngModel)]="isUrgent"
+                      data-testid="toggle-urgent"
+                    />
+                    <label for="isUrgent" class="inline-label">
+                      {{ isUrgent ? 'Acil (Öncelikli Sıra)' : 'Standart Süreç' }}
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field radio-group-field">
+                <span class="field-label">Destek Türü (RadioButton) <span aria-hidden="true">*</span></span>
+                <div class="radio-row" role="radiogroup" aria-label="Destek Türü">
+                  @for (opt of catalog()?.supportTypes ?? []; track opt.value) {
+                    <div class="radio-item">
+                      <p-radiobutton
+                        [inputId]="'support-' + opt.value"
+                        name="supportType"
+                        [value]="opt.value"
+                        [(ngModel)]="supportType"
+                        [attr.data-testid]="'radio-support-' + opt.value"
+                      />
+                      <label [for]="'support-' + opt.value" class="inline-label">{{ opt.label }}</label>
+                    </div>
+                  }
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 4: SUMMARY, FILE UPLOAD, CONSENT -->
+            <fieldset class="form-section">
+              <legend>4. Proje Özeti, Ek Belge ve Onay</legend>
+
+              <div class="field">
+                <label for="summary">Proje Özeti &amp; Gerekçe (Textarea) <span aria-hidden="true">*</span></label>
+                <span id="summary-hint" class="field-hint">En az 10 karakter; kapsam, hedef çıktı ve zaman planını özetleyin.</span>
+                <textarea
+                  pTextarea
+                  id="summary"
+                  name="summary"
+                  rows="4"
+                  [(ngModel)]="summary"
+                  required
+                  minlength="10"
+                  placeholder="Projenin amacını ve beklenen katkısını açıklayınız..."
+                  [class.field-invalid]="submitAttempted() && summary.trim().length < 10"
+                  [attr.aria-invalid]="submitAttempted() && summary.trim().length < 10 ? 'true' : 'false'"
+                  aria-describedby="summary-hint"
+                  data-testid="textarea-summary"
+                ></textarea>
+              </div>
+
+              <div class="field">
+                <span class="field-label">Teknik Ek Belge (FileUpload — Maks. 5 MB)</span>
+                <div class="upload-row">
+                  <p-fileupload
+                    mode="basic"
+                    name="file"
+                    chooseLabel="Belge Seç ve Yükle"
+                    chooseIcon="pi pi-upload"
+                    [auto]="true"
+                    [customUpload]="true"
+                    [maxFileSize]="5242880"
+                    (uploadHandler)="onCustomUpload($event)"
+                    data-testid="fileupload-attachment"
+                  />
+
+                  @if (uploading()) {
+                    <span class="upload-status">Yükleniyor...</span>
+                  }
+                  @if (uploadedFile(); as doc) {
+                    <div class="uploaded-pill" data-testid="uploaded-file-info">
+                      <i class="pi pi-paperclip" aria-hidden="true"></i>
+                      <span>{{ doc.fileName }} ({{ doc.sizeBytes }} bayt)</span>
+                      <button
+                        type="button"
+                        class="clear-file-btn"
+                        aria-label="Yüklenen belgeyi kaldır"
+                        (click)="clearUploadedFile()"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="consent-box">
+                <p-checkbox
+                  inputId="acceptedTerms"
+                  name="acceptedTerms"
+                  [(ngModel)]="acceptedTerms"
+                  [binary]="true"
+                  data-testid="checkbox-terms"
+                />
+                <label for="acceptedTerms" class="inline-label">
+                  KVKK aydınlatma metnini okudum, paylaştığım proje bilgilerinin kurumsal değerlendirme sürecinde işlenmesini onaylıyorum. <span aria-hidden="true">*</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="submit-bar">
+              <p-button
+                type="button"
+                label="Formu Temizle"
+                icon="pi pi-refresh"
+                severity="secondary"
+                [outlined]="true"
+                data-testid="reset-form-btn"
+                (onClick)="resetForm()"
+              />
+              <p-button
+                type="submit"
+                label="Başvuruyu Gönder"
+                icon="pi pi-send"
+                [loading]="submitting()"
+                [disabled]="submitting()"
+                data-testid="submit-application-btn"
+              />
+            </div>
+          </form>
+        </p-card>
+      </p-tabpanel>
+
+      <!-- TAB 2: STATUS LOOKUP -->
+      <p-tabpanel value="status">
+        <p-card>
+          <h2 id="lookup-heading" class="section-title">Başvuru Durumu Sorgulama</h2>
+
+          <search>
+            <form
+              aria-labelledby="lookup-heading"
+              (ngSubmit)="lookupApplication()"
+              class="lookup-form"
+            >
+              <div class="field lookup-input-wrap">
+                <label for="lookupCode">Takip Kodu</label>
+                <input
+                  pInputText
+                  id="lookupCode"
+                  name="lookupCode"
+                  [(ngModel)]="lookupCode"
+                  placeholder="Örn: APP-2026-SEED01"
+                  autocorrect="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  data-testid="input-lookup-code"
+                />
+              </div>
+              <p-button
+                type="submit"
+                label="Sorgula"
+                icon="pi pi-search"
+                [loading]="lookupLoading()"
+                data-testid="btn-lookup-submit"
+              />
+            </form>
+          </search>
+
+          @if (lookupError(); as err) {
+            <p-message severity="error" [text]="err" styleClass="mt-1" data-testid="lookup-error" />
+          }
+
+          @if (lookupResult(); as item) {
+            <p-divider />
+            <div class="lookup-result" data-testid="lookup-result-card">
+              <div class="lookup-header">
+                <div>
+                  <span class="tracking-chip" data-testid="lookup-tracking-code">{{ item.trackingCode }}</span>
+                  <h3 data-testid="lookup-project-title">{{ item.projectTitle }}</h3>
+                </div>
+                <p-tag
+                  [value]="statusLabel(item.status)"
+                  [severity]="statusSeverity(item.status)"
+                  data-testid="lookup-status-tag"
+                />
+              </div>
+
+              <div class="summary-grid">
+                <div><strong>Başvuru Sahibi:</strong> {{ item.fullName }}</div>
+                <div><strong>Kategori:</strong> {{ item.category }}</div>
+                <div><strong>Şehir / Sektör:</strong> {{ item.city }} • {{ item.sector }}</div>
+                <div><strong>Talep Edilen Bütçe:</strong> {{ item.requestedBudget | number:'1.0-0' }} ₺</div>
+                <div><strong>Onaylanan Bütçe:</strong> {{ item.approvedBudget !== null ? (item.approvedBudget | number:'1.0-0') + ' ₺' : 'Henüz belirlenmedi' }}</div>
+                <div><strong>Destek Türü:</strong> {{ item.supportType }}</div>
+                <div><strong>Teknolojiler:</strong> {{ item.tags.join(', ') }}</div>
+                <div><strong>Ek Belge:</strong> {{ item.attachmentFileName || 'Yok' }}</div>
+              </div>
+
+              @if (item.reviewerNote) {
+                <div class="reviewer-note-box" data-testid="lookup-reviewer-note">
+                  <strong>Kurumsal Değerlendirme Notu ({{ item.reviewedBy }}):</strong>
+                  <p>{{ item.reviewerNote }}</p>
+                  @if (item.decisionReasonCode) {
+                    <small>Karar Kodu: {{ item.decisionReasonCode }}</small>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </p-card>
+      </p-tabpanel>
+
+      <!-- TAB 3: RECENT APPLICATIONS -->
+      <p-tabpanel value="recent">
+        <p-card>
+          <div class="recent-header">
+            <h2 id="recent-table-heading" class="section-title">Son Gönderilen Başvurular</h2>
+            <p-button
+              type="button"
+              label="Yenile"
+              icon="pi pi-refresh"
+              severity="secondary"
+              [outlined]="true"
+              (onClick)="loadStatsAndRecent()"
+            />
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="recent-table-heading" class="table-wrapper">
+            <p-table [value]="recentApplications()" [tableStyle]="{ 'min-width': '48rem' }">
+              <ng-template #header>
+                <tr>
+                  <th>Takip Kodu</th>
+                  <th>Proje Başlığı</th>
+                  <th>Kategori</th>
+                  <th>Şehir</th>
+                  <th>Durum</th>
+                  <th>İşlem</th>
+                </tr>
+              </ng-template>
+              <ng-template #body let-row>
+                <tr>
+                  <td><code>{{ row.trackingCode }}</code></td>
+                  <td>{{ row.projectTitle }}</td>
+                  <td>{{ row.category }}</td>
+                  <td>{{ row.city }}</td>
+                  <td>
+                    <p-tag [value]="statusLabel(row.status)" [severity]="statusSeverity(row.status)" />
+                  </td>
+                  <td>
+                    <p-button
+                      type="button"
+                      label="Detay"
+                      icon="pi pi-eye"
+                      size="small"
+                      [text]="true"
+                      (onClick)="openLookupForCode(row.trackingCode)"
+                    />
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </p-card>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+</main>

@@ -1,0 +1,437 @@
+<p-toast position="top-right" />
+<div class="visually-hidden" role="status" aria-live="polite" data-testid="corp-live-announcer">
+  {{ liveAnnouncement() }}
+</div>
+
+@if (!session()) {
+  <main class="login-shell">
+    <p-card styleClass="login-card" data-testid="corp-login-card">
+      <div class="login-brand">
+        <span class="corp-badge">KURUMSAL PANEL • .NET 10 + OpenNG</span>
+        <h1 id="login-heading">Kurumsal Değerlendirme Girişi</h1>
+        <p>Public portaldan gelen başvuruları incelemek ve onay/red kararlarını kaydetmek için oturum açın.</p>
+      </div>
+
+      @if (loginError(); as err) {
+        <p-message severity="error" [text]="err" styleClass="mb-1" data-testid="login-error" />
+      }
+
+      <form aria-labelledby="login-heading" (ngSubmit)="login()" class="login-form" novalidate>
+        <div class="field">
+          <label for="corpEmail">Kurumsal E-posta</label>
+          <input
+            pInputText
+            id="corpEmail"
+            name="corpEmail"
+            type="email"
+            [(ngModel)]="loginEmail"
+            required
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="reviewer@corp.local"
+            data-testid="login-email"
+          />
+        </div>
+
+        <div class="field">
+          <label for="corpPassword">Parola</label>
+          <p-password
+            inputId="corpPassword"
+            name="corpPassword"
+            [(ngModel)]="loginPassword"
+            [toggleMask]="true"
+            [feedback]="false"
+            placeholder="Parolanızı giriniz"
+            data-testid="login-password"
+          />
+        </div>
+
+        <div class="demo-hint">
+          <span>Demo Hesap: <code>reviewer&#64;corp.local</code> / <code>CorpPass123!</code></span>
+          <p-button
+            type="button"
+            label="Demo Bilgileri Doldur"
+            size="small"
+            [text]="true"
+            data-testid="btn-fill-demo"
+            (onClick)="fillDemoCredentials()"
+          />
+        </div>
+
+        <p-button
+          type="submit"
+          label="Kurumsal Giriş Yap"
+          icon="pi pi-sign-in"
+          [loading]="loginLoading()"
+          [disabled]="loginLoading()"
+          [fluid]="true"
+          data-testid="login-submit"
+        />
+      </form>
+    </p-card>
+  </main>
+} @else {
+  <header class="corp-header">
+    <div class="header-inner">
+      <div>
+        <span class="corp-badge">KURUMSAL YÖNETİM • .NET 10 + OpenNG</span>
+        <h1>Başvuru Değerlendirme &amp; Onay Merkezi</h1>
+      </div>
+
+      <div class="user-bar">
+        <div class="user-meta">
+          <strong data-testid="reviewer-name">{{ session()?.fullName }}</strong>
+          <p-tag [value]="session()?.role ?? ''" severity="info" />
+        </div>
+        <p-button
+          type="button"
+          label="Çıkış"
+          icon="pi pi-sign-out"
+          severity="secondary"
+          [outlined]="true"
+          data-testid="logout-btn"
+          (onClick)="logout()"
+        />
+      </div>
+    </div>
+  </header>
+
+  <main class="corp-main">
+    @if (summary(); as s) {
+      <section class="kpi-grid" aria-label="Başvuru Özet İstatistikleri" data-testid="corp-kpi-grid">
+        <p-card styleClass="kpi-card">
+          <span class="kpi-label">Toplam Başvuru</span>
+          <strong class="kpi-value" data-testid="kpi-total">{{ s.total }}</strong>
+        </p-card>
+        <p-card styleClass="kpi-card kpi-pending">
+          <span class="kpi-label">Bekleyen</span>
+          <strong class="kpi-value" data-testid="kpi-pending">{{ s.pending }}</strong>
+        </p-card>
+        <p-card styleClass="kpi-card kpi-approved">
+          <span class="kpi-label">Onaylanan</span>
+          <strong class="kpi-value" data-testid="kpi-approved">{{ s.approved }}</strong>
+        </p-card>
+        <p-card styleClass="kpi-card kpi-rejected">
+          <span class="kpi-label">Reddedilen</span>
+          <strong class="kpi-value" data-testid="kpi-rejected">{{ s.rejected }}</strong>
+        </p-card>
+        <p-card styleClass="kpi-card kpi-budget">
+          <span class="kpi-label">Onaylanan Toplam Bütçe</span>
+          <strong class="kpi-value">{{ s.totalApprovedBudget | number:'1.0-0' }} ₺</strong>
+        </p-card>
+      </section>
+    }
+
+    <p-card styleClass="filter-card">
+      <search>
+        <form (ngSubmit)="loadApplications()" class="filter-bar" aria-label="Başvuru Filtreleri">
+          <div class="field">
+            <label for="filterSearch">Arama (Takip Kodu, Ad veya Proje)</label>
+            <input
+              pInputText
+              id="filterSearch"
+              name="filterSearch"
+              [(ngModel)]="filterSearch"
+              placeholder="Örn: APP-2026-..."
+              autocorrect="off"
+              spellcheck="false"
+              data-testid="filter-search"
+            />
+          </div>
+
+          <div class="field">
+            <label for="filterStatus">Durum</label>
+            <p-select
+              inputId="filterStatus"
+              name="filterStatus"
+              [(ngModel)]="filterStatus"
+              [options]="statusOptions"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Tüm Durumlar"
+              appendTo="body"
+              data-testid="filter-status"
+            />
+          </div>
+
+          <div class="field">
+            <label for="filterCategory">Kategori</label>
+            <p-select
+              inputId="filterCategory"
+              name="filterCategory"
+              [(ngModel)]="filterCategory"
+              [options]="categoryOptions"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Tüm Kategoriler"
+              appendTo="body"
+              data-testid="filter-category"
+            />
+          </div>
+
+          <div class="field toggle-field">
+            <span class="field-label">Sadece Acil</span>
+            <div class="inline-control">
+              <p-toggleswitch
+                inputId="filterUrgent"
+                name="filterUrgent"
+                [(ngModel)]="filterUrgentOnly"
+                data-testid="filter-urgent"
+              />
+              <label for="filterUrgent" class="inline-label">{{ filterUrgentOnly ? 'Evet' : 'Tümü' }}</label>
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <p-button
+              type="submit"
+              label="Filtrele"
+              icon="pi pi-filter"
+              data-testid="btn-apply-filters"
+            />
+            <p-button
+              type="button"
+              label="Temizle"
+              icon="pi pi-times"
+              severity="secondary"
+              [outlined]="true"
+              data-testid="btn-clear-filters"
+              (onClick)="clearFilters()"
+            />
+          </div>
+        </form>
+      </search>
+    </p-card>
+
+    <p-card styleClass="table-card">
+      <div class="table-header-row">
+        <h2 id="reviews-table-heading">Değerlendirme Kuyruğu ({{ applications().length }})</h2>
+        <p-button
+          type="button"
+          label="Yenile"
+          icon="pi pi-refresh"
+          severity="secondary"
+          [outlined]="true"
+          data-testid="btn-refresh-list"
+          (onClick)="refreshDashboard()"
+        />
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="reviews-table-heading" class="table-wrapper">
+        <p-table
+          [value]="applications()"
+          [loading]="loadingList()"
+          [tableStyle]="{ 'min-width': '62rem' }"
+          data-testid="reviews-table"
+        >
+          <ng-template #header>
+            <tr>
+              <th>Takip Kodu</th>
+              <th>Proje &amp; Başvuru Sahibi</th>
+              <th>Kategori / Şehir</th>
+              <th>Bütçe</th>
+              <th>Öncelik &amp; Hazırlık</th>
+              <th>Durum</th>
+              <th>İşlem</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-row>
+            <tr [attr.data-testid]="'row-' + row.trackingCode">
+              <td>
+                <code class="code-badge">{{ row.trackingCode }}</code>
+                @if (row.isUrgent) {
+                  <div class="urgent-wrap">
+                    <p-tag value="ACİL" severity="danger" />
+                  </div>
+                }
+              </td>
+              <td>
+                <div class="project-cell">
+                  <strong>{{ row.projectTitle }}</strong>
+                  <small>{{ row.fullName }} • {{ row.email }}</small>
+                </div>
+              </td>
+              <td>
+                <div>{{ row.category }}</div>
+                <small class="muted">{{ row.city }} • {{ row.sector }}</small>
+              </td>
+              <td>
+                <div><strong>{{ row.requestedBudget | number:'1.0-0' }} ₺</strong></div>
+                @if (row.approvedBudget !== null) {
+                  <small class="approved-sub">Onay: {{ row.approvedBudget | number:'1.0-0' }} ₺</small>
+                }
+              </td>
+              <td>
+                <div class="priority-meta">Öncelik: {{ row.priorityLevel }}/100</div>
+                <p-rating [ngModel]="row.readinessScore" [readonly]="true" [stars]="5" />
+              </td>
+              <td>
+                <p-tag
+                  [value]="statusLabel(row.status)"
+                  [severity]="statusSeverity(row.status)"
+                  [attr.data-testid]="'status-' + row.trackingCode"
+                />
+              </td>
+              <td>
+                <p-button
+                  type="button"
+                  label="İncele / Karar Ver"
+                  icon="pi pi-check-square"
+                  size="small"
+                  [attr.data-testid]="'review-btn-' + row.trackingCode"
+                  (onClick)="openReviewDialog(row)"
+                />
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template #emptymessage>
+            <tr>
+              <td colspan="7" class="empty-row">Filtrelere uygun başvuru bulunamadı.</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </p-card>
+  </main>
+
+  <p-dialog
+    [(visible)]="dialogVisible"
+    [modal]="true"
+    [dismissableMask]="false"
+    [draggable]="false"
+    [style]="{ width: 'min(92vw, 760px)' }"
+    header="Kurumsal Başvuru Değerlendirme"
+    data-testid="review-dialog"
+  >
+    @if (selectedApplication(); as app) {
+      <div class="dialog-body">
+        <div class="dialog-top">
+          <div>
+            <code class="code-badge" data-testid="dialog-tracking-code">{{ app.trackingCode }}</code>
+            <h3 class="dialog-project-title">{{ app.projectTitle }}</h3>
+          </div>
+          <p-tag [value]="statusLabel(app.status)" [severity]="statusSeverity(app.status)" />
+        </div>
+
+        <div class="detail-grid">
+          <div><strong>Başvuru Sahibi:</strong> {{ app.fullName }}</div>
+          <div><strong>E-posta / Tel:</strong> {{ app.email }} • {{ app.phone }}</div>
+          <div><strong>Kategori / Şehir:</strong> {{ app.category }} / {{ app.city }}</div>
+          <div><strong>Sektör:</strong> {{ app.sector }}</div>
+          <div><strong>Destek Türü:</strong> {{ app.supportType }}</div>
+          <div><strong>Aciliyet:</strong> {{ app.isUrgent ? 'Acil' : 'Standart' }}</div>
+          <div><strong>Başlangıç (UTC):</strong> {{ app.plannedStartAt | date:'dd.MM.yyyy HH:mm' }}</div>
+          <div><strong>Hedef Bitiş:</strong> {{ app.targetEndDate }}</div>
+          <div><strong>Talep Edilen Bütçe:</strong> {{ app.requestedBudget | number:'1.0-0' }} ₺</div>
+          <div><strong>Öncelik / Hazırlık:</strong> {{ app.priorityLevel }}/100 • {{ app.readinessScore }}/5</div>
+          <div><strong>Teknolojiler:</strong> {{ app.tags.join(', ') }}</div>
+          <div><strong>Ek Belge:</strong> {{ app.attachmentFileName || 'Yok' }}</div>
+        </div>
+
+        <div class="summary-panel">
+          <strong>Proje Özeti</strong>
+          <p>{{ app.summary }}</p>
+        </div>
+
+        <p-divider />
+
+        @if (decisionError(); as err) {
+          <p-message severity="error" [text]="err" styleClass="mb-1" data-testid="decision-error" />
+        }
+
+        <div class="decision-form">
+          <div class="decision-grid">
+            <div class="field">
+              <label for="decisionReason">Karar Gerekçe Kodu</label>
+              <p-select
+                inputId="decisionReason"
+                name="decisionReason"
+                [(ngModel)]="decisionReason"
+                [options]="reasonOptions"
+                optionLabel="label"
+                optionValue="value"
+                appendTo="body"
+                data-testid="decision-reason"
+              />
+            </div>
+
+            <div class="field">
+              <label for="decisionBudget">Onaylanan Bütçe (TRY)</label>
+              <p-inputnumber
+                inputId="decisionBudget"
+                name="decisionBudget"
+                [(ngModel)]="decisionBudget"
+                mode="currency"
+                currency="TRY"
+                locale="tr-TR"
+                [min]="0"
+                [max]="10000000"
+                data-testid="decision-budget"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="decisionNote">Kurumsal Değerlendirme Notu <span aria-hidden="true">*</span></label>
+            <textarea
+              pTextarea
+              id="decisionNote"
+              name="decisionNote"
+              rows="3"
+              [(ngModel)]="decisionNote"
+              placeholder="Onay veya red kararının gerekçesini giriniz..."
+              data-testid="decision-note"
+            ></textarea>
+          </div>
+
+          <div class="inline-control">
+            <p-toggleswitch
+              inputId="decisionNotify"
+              name="decisionNotify"
+              [(ngModel)]="decisionNotify"
+              data-testid="decision-notify"
+            />
+            <label for="decisionNotify" class="inline-label">
+              Başvuru sahibine karar bildirimi gönder
+            </label>
+          </div>
+        </div>
+
+        <div class="dialog-actions">
+          <p-button
+            type="button"
+            label="Kapat"
+            severity="secondary"
+            [outlined]="true"
+            data-testid="btn-close-dialog"
+            (onClick)="closeDialog()"
+          />
+          <div class="decision-buttons">
+            <p-button
+              type="button"
+              label="Reddet"
+              icon="pi pi-times-circle"
+              severity="danger"
+              [loading]="decisionSaving()"
+              [disabled]="decisionSaving()"
+              data-testid="btn-reject"
+              (onClick)="submitDecision('reject')"
+            />
+            <p-button
+              type="button"
+              label="Onayla"
+              icon="pi pi-check-circle"
+              severity="success"
+              [loading]="decisionSaving()"
+              [disabled]="decisionSaving()"
+              data-testid="btn-approve"
+              (onClick)="submitDecision('approve')"
+            />
+          </div>
+        </div>
+      </div>
+    }
+  </p-dialog>
+}

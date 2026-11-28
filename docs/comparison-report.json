@@ -1,0 +1,4895 @@
+{
+  "generatedAt": "2026-11-28T22:20:09.977Z",
+  "cdpProbes": {
+    "Obscura": {
+      "Browser": "Chrome/145.0.0.0",
+      "Protocol-Version": "1.3",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "V8-Version": "14.5.0.0",
+      "WebKit-Version": "537.36",
+      "webSocketDebuggerUrl": "ws://obscura:9222/devtools/browser"
+    },
+    "Lightpanda": {
+      "Browser": "Lightpanda/1.0",
+      "Protocol-Version": "1.3",
+      "User-Agent": "Lightpanda/1.0",
+      "Lightpanda-Version": "1.0.6",
+      "webSocketDebuggerUrl": "ws://lightpanda:9222/"
+    },
+    "Kitesurf": {
+      "Browser": "Kitesurf/0.0.1",
+      "Protocol-Version": "1.3",
+      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "V8-Version": "12.0.0",
+      "WebKit-Version": "537.36",
+      "webSocketDebuggerUrl": "ws://kitesurf:8787/devtools/browser"
+    },
+    "Moli": {
+      "Browser": "Chrome/156.0.8078.74",
+      "Moli-Version": "1.1.28",
+      "Protocol-Version": "1.3",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.74 Safari/537.36",
+      "V8-Version": "15.2.124.1-rusty",
+      "WebKit-Version": "537.36 (@95948200df1bfa269c2f60a7c570bef1b8b247ab)",
+      "File-Path-Style": "posix",
+      "webSocketDebuggerUrl": "ws://0.0.0.0:9222/devtools/browser/8b0a5607-142c-41e1-a39f-78a9f20f51d8"
+    },
+    "OxiBrowser": {
+      "browser": "OxiBrowser/0.28.0",
+      "protocolVersion": "1.3",
+      "userAgent": "OxiBrowser/0.28.0",
+      "v8Version": "OxiBrowser/0.28.0",
+      "webkitVersion": "OxiBrowser/0.28.0",
+      "webSocketDebuggerUrl": "ws://0.0.0.0:9222/ws"
+    }
+  },
+  "engines": [
+    {
+      "id": "playwright-recommended",
+      "label": "Playwright Önerilen (chromium-headless-shell)",
+      "category": "Playwright Built-in (Recommended CI)",
+      "description": "Playwright varsayılan hafif headless kabuğu (Chrome for Testing headless-shell)",
+      "memoryMode": "local-proc",
+      "exitCode": 0,
+      "wallDurationMs": 27967,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "memory": {
+        "source": "linux-proc-rss:browser-subprocesses",
+        "idleMb": 0,
+        "avgMb": 531.6,
+        "peakMb": 709.7,
+        "totalTreePeakMb": 1026.2,
+        "ramCostMbSec": 14867,
+        "sampleCount": 110,
+        "timeline": [
+          {
+            "tMs": 292,
+            "browserMb": 62.8,
+            "totalTreeMb": 62.8
+          },
+          {
+            "tMs": 545,
+            "browserMb": 82.7,
+            "totalTreeMb": 134.6
+          },
+          {
+            "tMs": 796,
+            "browserMb": 82.7,
+            "totalTreeMb": 136.1
+          },
+          {
+            "tMs": 1047,
+            "browserMb": 82.7,
+            "totalTreeMb": 172.9
+          },
+          {
+            "tMs": 1299,
+            "browserMb": 82.7,
+            "totalTreeMb": 210.8
+          },
+          {
+            "tMs": 1551,
+            "browserMb": 82.7,
+            "totalTreeMb": 243.1
+          },
+          {
+            "tMs": 1806,
+            "browserMb": 82.7,
+            "totalTreeMb": 285.1
+          },
+          {
+            "tMs": 2056,
+            "browserMb": 82.7,
+            "totalTreeMb": 288.2
+          },
+          {
+            "tMs": 2307,
+            "browserMb": 82.7,
+            "totalTreeMb": 313.2
+          },
+          {
+            "tMs": 2558,
+            "browserMb": 82.7,
+            "totalTreeMb": 353.8
+          },
+          {
+            "tMs": 2809,
+            "browserMb": 82.7,
+            "totalTreeMb": 382.5
+          },
+          {
+            "tMs": 3060,
+            "browserMb": 99.3,
+            "totalTreeMb": 407.8
+          },
+          {
+            "tMs": 3312,
+            "browserMb": 284.5,
+            "totalTreeMb": 593
+          },
+          {
+            "tMs": 3568,
+            "browserMb": 287.1,
+            "totalTreeMb": 595.7
+          },
+          {
+            "tMs": 3892,
+            "browserMb": 359.2,
+            "totalTreeMb": 668
+          },
+          {
+            "tMs": 4149,
+            "browserMb": 361.1,
+            "totalTreeMb": 673.9
+          },
+          {
+            "tMs": 4401,
+            "browserMb": 451.7,
+            "totalTreeMb": 764.6
+          },
+          {
+            "tMs": 4652,
+            "browserMb": 545.2,
+            "totalTreeMb": 858.6
+          },
+          {
+            "tMs": 4903,
+            "browserMb": 574,
+            "totalTreeMb": 887.4
+          },
+          {
+            "tMs": 5154,
+            "browserMb": 586.3,
+            "totalTreeMb": 899.7
+          },
+          {
+            "tMs": 5405,
+            "browserMb": 597.2,
+            "totalTreeMb": 913.2
+          },
+          {
+            "tMs": 5656,
+            "browserMb": 592.7,
+            "totalTreeMb": 908.8
+          },
+          {
+            "tMs": 5907,
+            "browserMb": 601.6,
+            "totalTreeMb": 918.3
+          },
+          {
+            "tMs": 6158,
+            "browserMb": 552.1,
+            "totalTreeMb": 873.5
+          },
+          {
+            "tMs": 6409,
+            "browserMb": 606,
+            "totalTreeMb": 930
+          },
+          {
+            "tMs": 6660,
+            "browserMb": 610.5,
+            "totalTreeMb": 934.5
+          },
+          {
+            "tMs": 6911,
+            "browserMb": 610.9,
+            "totalTreeMb": 936.9
+          },
+          {
+            "tMs": 7163,
+            "browserMb": 613.7,
+            "totalTreeMb": 940.8
+          },
+          {
+            "tMs": 7414,
+            "browserMb": 629.7,
+            "totalTreeMb": 958.4
+          },
+          {
+            "tMs": 7665,
+            "browserMb": 625.9,
+            "totalTreeMb": 956.1
+          },
+          {
+            "tMs": 7916,
+            "browserMb": 629.7,
+            "totalTreeMb": 959.9
+          },
+          {
+            "tMs": 8168,
+            "browserMb": 634.5,
+            "totalTreeMb": 964.8
+          },
+          {
+            "tMs": 8419,
+            "browserMb": 639.9,
+            "totalTreeMb": 970.2
+          },
+          {
+            "tMs": 8671,
+            "browserMb": 631.2,
+            "totalTreeMb": 961.5
+          },
+          {
+            "tMs": 8922,
+            "browserMb": 632.4,
+            "totalTreeMb": 963.1
+          },
+          {
+            "tMs": 9173,
+            "browserMb": 626.7,
+            "totalTreeMb": 957.4
+          },
+          {
+            "tMs": 9424,
+            "browserMb": 629.1,
+            "totalTreeMb": 959.9
+          },
+          {
+            "tMs": 9676,
+            "browserMb": 635.8,
+            "totalTreeMb": 966.6
+          },
+          {
+            "tMs": 9927,
+            "browserMb": 632.9,
+            "totalTreeMb": 963.8
+          },
+          {
+            "tMs": 10178,
+            "browserMb": 640.4,
+            "totalTreeMb": 971.9
+          },
+          {
+            "tMs": 10429,
+            "browserMb": 645.5,
+            "totalTreeMb": 977
+          },
+          {
+            "tMs": 10680,
+            "browserMb": 651,
+            "totalTreeMb": 982.5
+          },
+          {
+            "tMs": 10930,
+            "browserMb": 652.6,
+            "totalTreeMb": 984.2
+          },
+          {
+            "tMs": 11181,
+            "browserMb": 655.4,
+            "totalTreeMb": 987.1
+          },
+          {
+            "tMs": 11432,
+            "browserMb": 654.2,
+            "totalTreeMb": 985.9
+          },
+          {
+            "tMs": 11684,
+            "browserMb": 650.8,
+            "totalTreeMb": 982.6
+          },
+          {
+            "tMs": 11935,
+            "browserMb": 659.6,
+            "totalTreeMb": 991.5
+          },
+          {
+            "tMs": 12186,
+            "browserMb": 525.5,
+            "totalTreeMb": 857.7
+          },
+          {
+            "tMs": 12438,
+            "browserMb": 562.5,
+            "totalTreeMb": 896.9
+          },
+          {
+            "tMs": 12691,
+            "browserMb": 562.5,
+            "totalTreeMb": 896.9
+          },
+          {
+            "tMs": 12942,
+            "browserMb": 580.1,
+            "totalTreeMb": 913.3
+          },
+          {
+            "tMs": 13193,
+            "browserMb": 604.1,
+            "totalTreeMb": 937.3
+          },
+          {
+            "tMs": 13444,
+            "browserMb": 652.2,
+            "totalTreeMb": 989.6
+          },
+          {
+            "tMs": 13696,
+            "browserMb": 666.2,
+            "totalTreeMb": 1000.2
+          },
+          {
+            "tMs": 13946,
+            "browserMb": 664.5,
+            "totalTreeMb": 998.9
+          },
+          {
+            "tMs": 14197,
+            "browserMb": 672.2,
+            "totalTreeMb": 1006.6
+          },
+          {
+            "tMs": 14448,
+            "browserMb": 671.2,
+            "totalTreeMb": 1005.6
+          },
+          {
+            "tMs": 14700,
+            "browserMb": 674.6,
+            "totalTreeMb": 1009.1
+          },
+          {
+            "tMs": 14951,
+            "browserMb": 677,
+            "totalTreeMb": 1011.6
+          },
+          {
+            "tMs": 15203,
+            "browserMb": 691.3,
+            "totalTreeMb": 1026.2
+          },
+          {
+            "tMs": 15454,
+            "browserMb": 526.3,
+            "totalTreeMb": 861.2
+          },
+          {
+            "tMs": 15705,
+            "browserMb": 586.5,
+            "totalTreeMb": 922.8
+          },
+          {
+            "tMs": 15956,
+            "browserMb": 598.7,
+            "totalTreeMb": 936.2
+          },
+          {
+            "tMs": 16208,
+            "browserMb": 598.9,
+            "totalTreeMb": 936.3
+          },
+          {
+            "tMs": 16459,
+            "browserMb": 599.3,
+            "totalTreeMb": 938.7
+          },
+          {
+            "tMs": 16710,
+            "browserMb": 564.8,
+            "totalTreeMb": 902.7
+          },
+          {
+            "tMs": 16961,
+            "browserMb": 593,
+            "totalTreeMb": 933.4
+          },
+          {
+            "tMs": 17215,
+            "browserMb": 597.5,
+            "totalTreeMb": 937.9
+          },
+          {
+            "tMs": 17466,
+            "browserMb": 602,
+            "totalTreeMb": 944.4
+          },
+          {
+            "tMs": 17717,
+            "browserMb": 608.7,
+            "totalTreeMb": 946.9
+          },
+          {
+            "tMs": 17969,
+            "browserMb": 619.2,
+            "totalTreeMb": 919.3
+          },
+          {
+            "tMs": 18220,
+            "browserMb": 620.1,
+            "totalTreeMb": 920.2
+          },
+          {
+            "tMs": 18471,
+            "browserMb": 624.4,
+            "totalTreeMb": 924.6
+          },
+          {
+            "tMs": 18724,
+            "browserMb": 625.2,
+            "totalTreeMb": 925.4
+          },
+          {
+            "tMs": 18976,
+            "browserMb": 623.2,
+            "totalTreeMb": 923.4
+          },
+          {
+            "tMs": 19227,
+            "browserMb": 624.6,
+            "totalTreeMb": 924.8
+          },
+          {
+            "tMs": 19480,
+            "browserMb": 629,
+            "totalTreeMb": 929.2
+          },
+          {
+            "tMs": 19731,
+            "browserMb": 630.2,
+            "totalTreeMb": 930.4
+          },
+          {
+            "tMs": 19982,
+            "browserMb": 631.8,
+            "totalTreeMb": 932.1
+          },
+          {
+            "tMs": 20234,
+            "browserMb": 634.5,
+            "totalTreeMb": 934.8
+          },
+          {
+            "tMs": 20485,
+            "browserMb": 642,
+            "totalTreeMb": 942.4
+          },
+          {
+            "tMs": 20736,
+            "browserMb": 642.3,
+            "totalTreeMb": 942.6
+          },
+          {
+            "tMs": 20987,
+            "browserMb": 661.3,
+            "totalTreeMb": 961.8
+          },
+          {
+            "tMs": 21238,
+            "browserMb": 668.2,
+            "totalTreeMb": 968.9
+          },
+          {
+            "tMs": 21489,
+            "browserMb": 709.7,
+            "totalTreeMb": 1010.4
+          },
+          {
+            "tMs": 21741,
+            "browserMb": 562.6,
+            "totalTreeMb": 865.6
+          },
+          {
+            "tMs": 21993,
+            "browserMb": 562.6,
+            "totalTreeMb": 865.6
+          },
+          {
+            "tMs": 22244,
+            "browserMb": 569.6,
+            "totalTreeMb": 874
+          },
+          {
+            "tMs": 22495,
+            "browserMb": 592.7,
+            "totalTreeMb": 894
+          },
+          {
+            "tMs": 22746,
+            "browserMb": 622.5,
+            "totalTreeMb": 923.8
+          },
+          {
+            "tMs": 22998,
+            "browserMb": 653.7,
+            "totalTreeMb": 959.2
+          },
+          {
+            "tMs": 23249,
+            "browserMb": 666.4,
+            "totalTreeMb": 968.3
+          },
+          {
+            "tMs": 23500,
+            "browserMb": 667.2,
+            "totalTreeMb": 969.1
+          },
+          {
+            "tMs": 23751,
+            "browserMb": 669.6,
+            "totalTreeMb": 971.9
+          },
+          {
+            "tMs": 24002,
+            "browserMb": 672.6,
+            "totalTreeMb": 974.9
+          },
+          {
+            "tMs": 24269,
+            "browserMb": 677,
+            "totalTreeMb": 979.3
+          },
+          {
+            "tMs": 24521,
+            "browserMb": 679.5,
+            "totalTreeMb": 981.9
+          },
+          {
+            "tMs": 24771,
+            "browserMb": 682.1,
+            "totalTreeMb": 984.5
+          },
+          {
+            "tMs": 25023,
+            "browserMb": 683.9,
+            "totalTreeMb": 986.3
+          },
+          {
+            "tMs": 25273,
+            "browserMb": 538.7,
+            "totalTreeMb": 841.2
+          },
+          {
+            "tMs": 25524,
+            "browserMb": 566.3,
+            "totalTreeMb": 868.8
+          },
+          {
+            "tMs": 25775,
+            "browserMb": 592.1,
+            "totalTreeMb": 897.1
+          },
+          {
+            "tMs": 26027,
+            "browserMb": 597.5,
+            "totalTreeMb": 902.5
+          },
+          {
+            "tMs": 26277,
+            "browserMb": 601.9,
+            "totalTreeMb": 908.8
+          },
+          {
+            "tMs": 26530,
+            "browserMb": 596.4,
+            "totalTreeMb": 903.3
+          },
+          {
+            "tMs": 26781,
+            "browserMb": 603.6,
+            "totalTreeMb": 905.3
+          },
+          {
+            "tMs": 27032,
+            "browserMb": 153.6,
+            "totalTreeMb": 456
+          },
+          {
+            "tMs": 27283,
+            "browserMb": 74.2,
+            "totalTreeMb": 199
+          },
+          {
+            "tMs": 27535,
+            "browserMb": 74.2,
+            "totalTreeMb": 199
+          },
+          {
+            "tMs": 27786,
+            "browserMb": 74.2,
+            "totalTreeMb": 199.9
+          }
+        ]
+      },
+      "tests": [
+        {
+          "title": "1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi)",
+          "status": "passed",
+          "durationMs": 195,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "2. Public UI Validation & Accessibility Feedback (OpenNG)",
+          "status": "passed",
+          "durationMs": 2025,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+          "error": null
+        },
+        {
+          "title": "3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified",
+          "status": "passed",
+          "durationMs": 10559,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "4. Public Application -> Corporate Reject -> Public Status Verified",
+          "status": "passed",
+          "durationMs": 10391,
+          "userAgent": null,
+          "error": null
+        }
+      ],
+      "stdoutTail": "\nRunning 4 tests using 1 worker\n\n  ✓  1 [playwright-recommended] › tests/application-workflow.spec.ts:161:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi) (195ms)\n  ✓  2 [playwright-recommended] › tests/application-workflow.spec.ts:194:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 2. Public UI Validation & Accessibility Feedback (OpenNG) (2.0s)\n  ✓  3 [playwright-recommended] › tests/application-workflow.spec.ts:210:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified (10.6s)\n  ✓  4 [playwright-recommended] › tests/application-workflow.spec.ts:278:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 4. Public Application -> Corporate Reject -> Public Status Verified (10.4s)\n\n  4 passed (26.2s)\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "chromium-full",
+      "label": "Tam Chromium (channel: chromium / New Headless)",
+      "category": "Playwright Bundled Full Engine",
+      "description": "Tam Chromium motoru, headed tarayıcı ile aynı modern rendering pipeline",
+      "memoryMode": "local-proc",
+      "exitCode": 0,
+      "wallDurationMs": 24655,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "memory": {
+        "source": "linux-proc-rss:browser-subprocesses",
+        "idleMb": 0,
+        "avgMb": 1020.9,
+        "peakMb": 1203,
+        "totalTreePeakMb": 1510.8,
+        "ramCostMbSec": 25170,
+        "sampleCount": 97,
+        "timeline": [
+          {
+            "tMs": 258,
+            "browserMb": 60.7,
+            "totalTreeMb": 60.7
+          },
+          {
+            "tMs": 509,
+            "browserMb": 78.2,
+            "totalTreeMb": 78.2
+          },
+          {
+            "tMs": 761,
+            "browserMb": 83.4,
+            "totalTreeMb": 115.5
+          },
+          {
+            "tMs": 1012,
+            "browserMb": 83.4,
+            "totalTreeMb": 160.2
+          },
+          {
+            "tMs": 1263,
+            "browserMb": 83.4,
+            "totalTreeMb": 195.9
+          },
+          {
+            "tMs": 1514,
+            "browserMb": 83.4,
+            "totalTreeMb": 215.4
+          },
+          {
+            "tMs": 1765,
+            "browserMb": 83.4,
+            "totalTreeMb": 281.7
+          },
+          {
+            "tMs": 2017,
+            "browserMb": 83.4,
+            "totalTreeMb": 322.7
+          },
+          {
+            "tMs": 2268,
+            "browserMb": 83.4,
+            "totalTreeMb": 354.1
+          },
+          {
+            "tMs": 2519,
+            "browserMb": 266.5,
+            "totalTreeMb": 545.9
+          },
+          {
+            "tMs": 2770,
+            "browserMb": 833.6,
+            "totalTreeMb": 1117.3
+          },
+          {
+            "tMs": 3022,
+            "browserMb": 1046.5,
+            "totalTreeMb": 1330.7
+          },
+          {
+            "tMs": 3273,
+            "browserMb": 1070.9,
+            "totalTreeMb": 1355.1
+          },
+          {
+            "tMs": 3527,
+            "browserMb": 1103.4,
+            "totalTreeMb": 1390.3
+          },
+          {
+            "tMs": 3785,
+            "browserMb": 1116.4,
+            "totalTreeMb": 1403.3
+          },
+          {
+            "tMs": 4036,
+            "browserMb": 1118.4,
+            "totalTreeMb": 1405.4
+          },
+          {
+            "tMs": 4288,
+            "browserMb": 1122.5,
+            "totalTreeMb": 1412.2
+          },
+          {
+            "tMs": 4539,
+            "browserMb": 891.7,
+            "totalTreeMb": 1183.6
+          },
+          {
+            "tMs": 4791,
+            "browserMb": 1060.9,
+            "totalTreeMb": 1353
+          },
+          {
+            "tMs": 5042,
+            "browserMb": 1079.2,
+            "totalTreeMb": 1371.3
+          },
+          {
+            "tMs": 5293,
+            "browserMb": 1116,
+            "totalTreeMb": 1410.6
+          },
+          {
+            "tMs": 5546,
+            "browserMb": 1120.3,
+            "totalTreeMb": 1414.9
+          },
+          {
+            "tMs": 5797,
+            "browserMb": 1125.6,
+            "totalTreeMb": 1420.2
+          },
+          {
+            "tMs": 6048,
+            "browserMb": 1127.6,
+            "totalTreeMb": 1423.8
+          },
+          {
+            "tMs": 6299,
+            "browserMb": 1139.8,
+            "totalTreeMb": 1436.8
+          },
+          {
+            "tMs": 6551,
+            "browserMb": 1139.2,
+            "totalTreeMb": 1438.4
+          },
+          {
+            "tMs": 6803,
+            "browserMb": 1148.1,
+            "totalTreeMb": 1447.4
+          },
+          {
+            "tMs": 7055,
+            "browserMb": 1150.5,
+            "totalTreeMb": 1451.1
+          },
+          {
+            "tMs": 7307,
+            "browserMb": 1155.7,
+            "totalTreeMb": 1456.4
+          },
+          {
+            "tMs": 7558,
+            "browserMb": 1157.1,
+            "totalTreeMb": 1457.8
+          },
+          {
+            "tMs": 7810,
+            "browserMb": 1159.6,
+            "totalTreeMb": 1460.3
+          },
+          {
+            "tMs": 8062,
+            "browserMb": 1165.7,
+            "totalTreeMb": 1466.4
+          },
+          {
+            "tMs": 8313,
+            "browserMb": 1164.9,
+            "totalTreeMb": 1465.8
+          },
+          {
+            "tMs": 8565,
+            "browserMb": 1162.8,
+            "totalTreeMb": 1463.9
+          },
+          {
+            "tMs": 8816,
+            "browserMb": 1167.9,
+            "totalTreeMb": 1468.9
+          },
+          {
+            "tMs": 9067,
+            "browserMb": 1164,
+            "totalTreeMb": 1465.1
+          },
+          {
+            "tMs": 9318,
+            "browserMb": 1172.4,
+            "totalTreeMb": 1474.3
+          },
+          {
+            "tMs": 9572,
+            "browserMb": 1172.9,
+            "totalTreeMb": 1474.8
+          },
+          {
+            "tMs": 9824,
+            "browserMb": 1182.7,
+            "totalTreeMb": 1484.7
+          },
+          {
+            "tMs": 10075,
+            "browserMb": 1190,
+            "totalTreeMb": 1492.2
+          },
+          {
+            "tMs": 10327,
+            "browserMb": 1181.5,
+            "totalTreeMb": 1483.8
+          },
+          {
+            "tMs": 10578,
+            "browserMb": 1191.6,
+            "totalTreeMb": 1496
+          },
+          {
+            "tMs": 10830,
+            "browserMb": 1062.2,
+            "totalTreeMb": 1368.8
+          },
+          {
+            "tMs": 11083,
+            "browserMb": 1062.2,
+            "totalTreeMb": 1368.9
+          },
+          {
+            "tMs": 11334,
+            "browserMb": 1074.5,
+            "totalTreeMb": 1382.2
+          },
+          {
+            "tMs": 11585,
+            "browserMb": 1122.9,
+            "totalTreeMb": 1427.5
+          },
+          {
+            "tMs": 11836,
+            "browserMb": 1173,
+            "totalTreeMb": 1482.2
+          },
+          {
+            "tMs": 12087,
+            "browserMb": 1185.5,
+            "totalTreeMb": 1491.1
+          },
+          {
+            "tMs": 12340,
+            "browserMb": 1185.9,
+            "totalTreeMb": 1491.5
+          },
+          {
+            "tMs": 12591,
+            "browserMb": 1187.1,
+            "totalTreeMb": 1493.2
+          },
+          {
+            "tMs": 12842,
+            "browserMb": 1193.1,
+            "totalTreeMb": 1499.2
+          },
+          {
+            "tMs": 13094,
+            "browserMb": 1190.9,
+            "totalTreeMb": 1497
+          },
+          {
+            "tMs": 13345,
+            "browserMb": 1193.9,
+            "totalTreeMb": 1500.1
+          },
+          {
+            "tMs": 13596,
+            "browserMb": 1196.3,
+            "totalTreeMb": 1504.1
+          },
+          {
+            "tMs": 13851,
+            "browserMb": 1203,
+            "totalTreeMb": 1510.8
+          },
+          {
+            "tMs": 14105,
+            "browserMb": 1203,
+            "totalTreeMb": 1510.8
+          },
+          {
+            "tMs": 14357,
+            "browserMb": 1072.3,
+            "totalTreeMb": 1380.2
+          },
+          {
+            "tMs": 14608,
+            "browserMb": 1110,
+            "totalTreeMb": 1417.9
+          },
+          {
+            "tMs": 14859,
+            "browserMb": 1109.3,
+            "totalTreeMb": 1417.3
+          },
+          {
+            "tMs": 15110,
+            "browserMb": 1121.5,
+            "totalTreeMb": 1431.5
+          },
+          {
+            "tMs": 15362,
+            "browserMb": 1081.8,
+            "totalTreeMb": 1390.4
+          },
+          {
+            "tMs": 15613,
+            "browserMb": 1120.2,
+            "totalTreeMb": 1431.3
+          },
+          {
+            "tMs": 15865,
+            "browserMb": 1120,
+            "totalTreeMb": 1431.2
+          },
+          {
+            "tMs": 16116,
+            "browserMb": 1132.7,
+            "totalTreeMb": 1445.7
+          },
+          {
+            "tMs": 16367,
+            "browserMb": 1135.9,
+            "totalTreeMb": 1445
+          },
+          {
+            "tMs": 16618,
+            "browserMb": 1143.8,
+            "totalTreeMb": 1452.9
+          },
+          {
+            "tMs": 16869,
+            "browserMb": 1146.2,
+            "totalTreeMb": 1455.3
+          },
+          {
+            "tMs": 17120,
+            "browserMb": 1149.6,
+            "totalTreeMb": 1458.8
+          },
+          {
+            "tMs": 17371,
+            "browserMb": 1151.3,
+            "totalTreeMb": 1461
+          },
+          {
+            "tMs": 17624,
+            "browserMb": 1147.2,
+            "totalTreeMb": 1456.9
+          },
+          {
+            "tMs": 17875,
+            "browserMb": 1148.4,
+            "totalTreeMb": 1429.9
+          },
+          {
+            "tMs": 18126,
+            "browserMb": 1153.9,
+            "totalTreeMb": 1435.3
+          },
+          {
+            "tMs": 18378,
+            "browserMb": 1151.6,
+            "totalTreeMb": 1433.1
+          },
+          {
+            "tMs": 18629,
+            "browserMb": 1156.7,
+            "totalTreeMb": 1437.3
+          },
+          {
+            "tMs": 18880,
+            "browserMb": 1166.1,
+            "totalTreeMb": 1446.8
+          },
+          {
+            "tMs": 19132,
+            "browserMb": 1167.4,
+            "totalTreeMb": 1448.2
+          },
+          {
+            "tMs": 19383,
+            "browserMb": 1174.1,
+            "totalTreeMb": 1455
+          },
+          {
+            "tMs": 19634,
+            "browserMb": 1191,
+            "totalTreeMb": 1472.1
+          },
+          {
+            "tMs": 19885,
+            "browserMb": 1197.6,
+            "totalTreeMb": 1478.9
+          },
+          {
+            "tMs": 20137,
+            "browserMb": 1065.4,
+            "totalTreeMb": 1349.5
+          },
+          {
+            "tMs": 20389,
+            "browserMb": 1065.4,
+            "totalTreeMb": 1349.5
+          },
+          {
+            "tMs": 20640,
+            "browserMb": 1073.9,
+            "totalTreeMb": 1359
+          },
+          {
+            "tMs": 20891,
+            "browserMb": 1121.4,
+            "totalTreeMb": 1406.6
+          },
+          {
+            "tMs": 21142,
+            "browserMb": 1169.2,
+            "totalTreeMb": 1455.3
+          },
+          {
+            "tMs": 21393,
+            "browserMb": 1181.3,
+            "totalTreeMb": 1463.8
+          },
+          {
+            "tMs": 21644,
+            "browserMb": 1190.3,
+            "totalTreeMb": 1472.8
+          },
+          {
+            "tMs": 21895,
+            "browserMb": 1186.8,
+            "totalTreeMb": 1469.4
+          },
+          {
+            "tMs": 22146,
+            "browserMb": 1194.9,
+            "totalTreeMb": 1477.6
+          },
+          {
+            "tMs": 22397,
+            "browserMb": 1194.8,
+            "totalTreeMb": 1477.5
+          },
+          {
+            "tMs": 22649,
+            "browserMb": 1195.3,
+            "totalTreeMb": 1478
+          },
+          {
+            "tMs": 22900,
+            "browserMb": 1200.8,
+            "totalTreeMb": 1483.6
+          },
+          {
+            "tMs": 23151,
+            "browserMb": 1201.9,
+            "totalTreeMb": 1484.7
+          },
+          {
+            "tMs": 23406,
+            "browserMb": 1202.3,
+            "totalTreeMb": 1485.1
+          },
+          {
+            "tMs": 23657,
+            "browserMb": 1105.5,
+            "totalTreeMb": 1390.9
+          },
+          {
+            "tMs": 23913,
+            "browserMb": 1111.9,
+            "totalTreeMb": 1397.3
+          },
+          {
+            "tMs": 24165,
+            "browserMb": 1117.7,
+            "totalTreeMb": 1403.1
+          },
+          {
+            "tMs": 24416,
+            "browserMb": 75.3,
+            "totalTreeMb": 187.3
+          }
+        ]
+      },
+      "tests": [
+        {
+          "title": "1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi)",
+          "status": "passed",
+          "durationMs": 95,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "2. Public UI Validation & Accessibility Feedback (OpenNG)",
+          "status": "passed",
+          "durationMs": 1729,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "error": null
+        },
+        {
+          "title": "3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified",
+          "status": "passed",
+          "durationMs": 10758,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "4. Public Application -> Corporate Reject -> Public Status Verified",
+          "status": "passed",
+          "durationMs": 9174,
+          "userAgent": null,
+          "error": null
+        }
+      ],
+      "stdoutTail": "\nRunning 4 tests using 1 worker\n\n  ✓  1 [chromium-full] › tests/application-workflow.spec.ts:161:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi) (95ms)\n  ✓  2 [chromium-full] › tests/application-workflow.spec.ts:194:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 2. Public UI Validation & Accessibility Feedback (OpenNG) (1.7s)\n  ✓  3 [chromium-full] › tests/application-workflow.spec.ts:210:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified (10.8s)\n  ✓  4 [chromium-full] › tests/application-workflow.spec.ts:278:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 4. Public Application -> Corporate Reject -> Public Status Verified (9.2s)\n\n  4 passed (23.0s)\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "google-chrome",
+      "label": "Google Chrome Stable (channel: chrome)",
+      "category": "Official Branded Chrome (ARM64)",
+      "description": "Resmi Google Chrome Stable (son kullanıcı tarayıcısı birebir eşleniği)",
+      "memoryMode": "local-proc",
+      "exitCode": 0,
+      "wallDurationMs": 21114,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "memory": {
+        "source": "linux-proc-rss:browser-subprocesses",
+        "idleMb": 0,
+        "avgMb": 1091.8,
+        "peakMb": 1236.7,
+        "totalTreePeakMb": 1530.2,
+        "ramCostMbSec": 23052,
+        "sampleCount": 83,
+        "timeline": [
+          {
+            "tMs": 252,
+            "browserMb": 83,
+            "totalTreeMb": 132.8
+          },
+          {
+            "tMs": 503,
+            "browserMb": 83,
+            "totalTreeMb": 180.4
+          },
+          {
+            "tMs": 754,
+            "browserMb": 83,
+            "totalTreeMb": 249.2
+          },
+          {
+            "tMs": 1005,
+            "browserMb": 83,
+            "totalTreeMb": 336.4
+          },
+          {
+            "tMs": 1256,
+            "browserMb": 310,
+            "totalTreeMb": 590.3
+          },
+          {
+            "tMs": 1507,
+            "browserMb": 1067.4,
+            "totalTreeMb": 1352.4
+          },
+          {
+            "tMs": 1759,
+            "browserMb": 1137.1,
+            "totalTreeMb": 1422.2
+          },
+          {
+            "tMs": 2011,
+            "browserMb": 1139.5,
+            "totalTreeMb": 1427.2
+          },
+          {
+            "tMs": 2262,
+            "browserMb": 1145,
+            "totalTreeMb": 1432.8
+          },
+          {
+            "tMs": 2513,
+            "browserMb": 993.3,
+            "totalTreeMb": 1286.3
+          },
+          {
+            "tMs": 2764,
+            "browserMb": 1118.4,
+            "totalTreeMb": 1411.5
+          },
+          {
+            "tMs": 3015,
+            "browserMb": 1144.9,
+            "totalTreeMb": 1440.5
+          },
+          {
+            "tMs": 3267,
+            "browserMb": 1144.9,
+            "totalTreeMb": 1440.5
+          },
+          {
+            "tMs": 3518,
+            "browserMb": 1157.6,
+            "totalTreeMb": 1456.1
+          },
+          {
+            "tMs": 3769,
+            "browserMb": 1163.6,
+            "totalTreeMb": 1463.9
+          },
+          {
+            "tMs": 4020,
+            "browserMb": 1170.6,
+            "totalTreeMb": 1471
+          },
+          {
+            "tMs": 4272,
+            "browserMb": 1177.7,
+            "totalTreeMb": 1480
+          },
+          {
+            "tMs": 4523,
+            "browserMb": 1178,
+            "totalTreeMb": 1480.2
+          },
+          {
+            "tMs": 4774,
+            "browserMb": 1180.7,
+            "totalTreeMb": 1483
+          },
+          {
+            "tMs": 5027,
+            "browserMb": 1187.9,
+            "totalTreeMb": 1490.3
+          },
+          {
+            "tMs": 5278,
+            "browserMb": 1186.7,
+            "totalTreeMb": 1489.4
+          },
+          {
+            "tMs": 5530,
+            "browserMb": 1190.8,
+            "totalTreeMb": 1493.6
+          },
+          {
+            "tMs": 5782,
+            "browserMb": 1185.2,
+            "totalTreeMb": 1488.1
+          },
+          {
+            "tMs": 6033,
+            "browserMb": 1187.8,
+            "totalTreeMb": 1490.7
+          },
+          {
+            "tMs": 6284,
+            "browserMb": 1196.4,
+            "totalTreeMb": 1500.7
+          },
+          {
+            "tMs": 6535,
+            "browserMb": 1202.2,
+            "totalTreeMb": 1506.6
+          },
+          {
+            "tMs": 6786,
+            "browserMb": 1206.4,
+            "totalTreeMb": 1510.8
+          },
+          {
+            "tMs": 7037,
+            "browserMb": 1220.7,
+            "totalTreeMb": 1525.3
+          },
+          {
+            "tMs": 7288,
+            "browserMb": 1225.3,
+            "totalTreeMb": 1530.2
+          },
+          {
+            "tMs": 7539,
+            "browserMb": 1076.1,
+            "totalTreeMb": 1381.9
+          },
+          {
+            "tMs": 7791,
+            "browserMb": 1097.8,
+            "totalTreeMb": 1405.7
+          },
+          {
+            "tMs": 8042,
+            "browserMb": 1097.8,
+            "totalTreeMb": 1405.7
+          },
+          {
+            "tMs": 8294,
+            "browserMb": 1139.5,
+            "totalTreeMb": 1446.2
+          },
+          {
+            "tMs": 8546,
+            "browserMb": 1166.1,
+            "totalTreeMb": 1472.8
+          },
+          {
+            "tMs": 8796,
+            "browserMb": 1203.6,
+            "totalTreeMb": 1510.7
+          },
+          {
+            "tMs": 9048,
+            "browserMb": 1203.1,
+            "totalTreeMb": 1481.5
+          },
+          {
+            "tMs": 9299,
+            "browserMb": 1205,
+            "totalTreeMb": 1483.9
+          },
+          {
+            "tMs": 9550,
+            "browserMb": 1210.3,
+            "totalTreeMb": 1488.3
+          },
+          {
+            "tMs": 9802,
+            "browserMb": 1208,
+            "totalTreeMb": 1486
+          },
+          {
+            "tMs": 10055,
+            "browserMb": 1215,
+            "totalTreeMb": 1493
+          },
+          {
+            "tMs": 10306,
+            "browserMb": 1235.8,
+            "totalTreeMb": 1514
+          },
+          {
+            "tMs": 10558,
+            "browserMb": 1234.9,
+            "totalTreeMb": 1514.1
+          },
+          {
+            "tMs": 10809,
+            "browserMb": 1135.3,
+            "totalTreeMb": 1417
+          },
+          {
+            "tMs": 11062,
+            "browserMb": 1136.9,
+            "totalTreeMb": 1418.8
+          },
+          {
+            "tMs": 11313,
+            "browserMb": 1141.5,
+            "totalTreeMb": 1423.5
+          },
+          {
+            "tMs": 11564,
+            "browserMb": 892.1,
+            "totalTreeMb": 1173.9
+          },
+          {
+            "tMs": 11815,
+            "browserMb": 1132.3,
+            "totalTreeMb": 1414.2
+          },
+          {
+            "tMs": 12066,
+            "browserMb": 1148.3,
+            "totalTreeMb": 1432.7
+          },
+          {
+            "tMs": 12317,
+            "browserMb": 1150.5,
+            "totalTreeMb": 1434.9
+          },
+          {
+            "tMs": 12568,
+            "browserMb": 1158.5,
+            "totalTreeMb": 1442.4
+          },
+          {
+            "tMs": 12819,
+            "browserMb": 1162.4,
+            "totalTreeMb": 1444.9
+          },
+          {
+            "tMs": 13070,
+            "browserMb": 1169.3,
+            "totalTreeMb": 1451.8
+          },
+          {
+            "tMs": 13321,
+            "browserMb": 1179.6,
+            "totalTreeMb": 1462.2
+          },
+          {
+            "tMs": 13573,
+            "browserMb": 1174.9,
+            "totalTreeMb": 1457.5
+          },
+          {
+            "tMs": 13824,
+            "browserMb": 1176.5,
+            "totalTreeMb": 1459.2
+          },
+          {
+            "tMs": 14075,
+            "browserMb": 1183.6,
+            "totalTreeMb": 1466.3
+          },
+          {
+            "tMs": 14329,
+            "browserMb": 1183.8,
+            "totalTreeMb": 1466.5
+          },
+          {
+            "tMs": 14580,
+            "browserMb": 1184.5,
+            "totalTreeMb": 1467.3
+          },
+          {
+            "tMs": 14832,
+            "browserMb": 1187.1,
+            "totalTreeMb": 1469.9
+          },
+          {
+            "tMs": 15083,
+            "browserMb": 1188.2,
+            "totalTreeMb": 1471
+          },
+          {
+            "tMs": 15335,
+            "browserMb": 1192.3,
+            "totalTreeMb": 1475.2
+          },
+          {
+            "tMs": 15587,
+            "browserMb": 1198.3,
+            "totalTreeMb": 1481.2
+          },
+          {
+            "tMs": 15838,
+            "browserMb": 1210,
+            "totalTreeMb": 1493
+          },
+          {
+            "tMs": 16089,
+            "browserMb": 1224.2,
+            "totalTreeMb": 1507.4
+          },
+          {
+            "tMs": 16340,
+            "browserMb": 1230.7,
+            "totalTreeMb": 1514.5
+          },
+          {
+            "tMs": 16592,
+            "browserMb": 1092,
+            "totalTreeMb": 1378
+          },
+          {
+            "tMs": 16845,
+            "browserMb": 1092,
+            "totalTreeMb": 1378.1
+          },
+          {
+            "tMs": 17096,
+            "browserMb": 1123.8,
+            "totalTreeMb": 1408.6
+          },
+          {
+            "tMs": 17347,
+            "browserMb": 1172.5,
+            "totalTreeMb": 1457.3
+          },
+          {
+            "tMs": 17598,
+            "browserMb": 1204.9,
+            "totalTreeMb": 1492
+          },
+          {
+            "tMs": 17849,
+            "browserMb": 1209.6,
+            "totalTreeMb": 1496.9
+          },
+          {
+            "tMs": 18100,
+            "browserMb": 1217,
+            "totalTreeMb": 1504.4
+          },
+          {
+            "tMs": 18351,
+            "browserMb": 1217,
+            "totalTreeMb": 1504.4
+          },
+          {
+            "tMs": 18601,
+            "browserMb": 1220.5,
+            "totalTreeMb": 1507.9
+          },
+          {
+            "tMs": 18852,
+            "browserMb": 1228.3,
+            "totalTreeMb": 1515.8
+          },
+          {
+            "tMs": 19103,
+            "browserMb": 1228.8,
+            "totalTreeMb": 1516.3
+          },
+          {
+            "tMs": 19354,
+            "browserMb": 1230.9,
+            "totalTreeMb": 1518.4
+          },
+          {
+            "tMs": 19605,
+            "browserMb": 1236.7,
+            "totalTreeMb": 1524.3
+          },
+          {
+            "tMs": 19856,
+            "browserMb": 1063.5,
+            "totalTreeMb": 1351.1
+          },
+          {
+            "tMs": 20108,
+            "browserMb": 1137.7,
+            "totalTreeMb": 1427.8
+          },
+          {
+            "tMs": 20361,
+            "browserMb": 1138.3,
+            "totalTreeMb": 1428.4
+          },
+          {
+            "tMs": 20613,
+            "browserMb": 1145,
+            "totalTreeMb": 1434.5
+          },
+          {
+            "tMs": 20864,
+            "browserMb": 75.3,
+            "totalTreeMb": 186.9
+          }
+        ]
+      },
+      "tests": [
+        {
+          "title": "1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi)",
+          "status": "passed",
+          "durationMs": 56,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "2. Public UI Validation & Accessibility Feedback (OpenNG)",
+          "status": "passed",
+          "durationMs": 1141,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "error": null
+        },
+        {
+          "title": "3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified",
+          "status": "passed",
+          "durationMs": 9069,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "4. Public Application -> Corporate Reject -> Public Status Verified",
+          "status": "passed",
+          "durationMs": 9267,
+          "userAgent": null,
+          "error": null
+        }
+      ],
+      "stdoutTail": "\nRunning 4 tests using 1 worker\n\n  ✓  1 [google-chrome] › tests/application-workflow.spec.ts:161:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi) (56ms)\n  ✓  2 [google-chrome] › tests/application-workflow.spec.ts:194:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 2. Public UI Validation & Accessibility Feedback (OpenNG) (1.1s)\n  ✓  3 [google-chrome] › tests/application-workflow.spec.ts:210:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified (9.1s)\n  ✓  4 [google-chrome] › tests/application-workflow.spec.ts:278:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 4. Public Application -> Corporate Reject -> Public Status Verified (9.3s)\n\n  4 passed (20.3s)\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "playwright-firefox",
+      "label": "Playwright Firefox (Gecko)",
+      "category": "Non-Chromium Full Engine (Playwright)",
+      "description": "Playwright paketli Mozilla Firefox / Gecko motoru",
+      "memoryMode": "local-proc",
+      "exitCode": 0,
+      "wallDurationMs": 25359,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0",
+      "memory": {
+        "source": "linux-proc-rss:browser-subprocesses",
+        "idleMb": 0,
+        "avgMb": 948.4,
+        "peakMb": 1212.2,
+        "totalTreePeakMb": 1522.3,
+        "ramCostMbSec": 24050,
+        "sampleCount": 100,
+        "timeline": [
+          {
+            "tMs": 254,
+            "browserMb": 73.4,
+            "totalTreeMb": 73.4
+          },
+          {
+            "tMs": 505,
+            "browserMb": 82.2,
+            "totalTreeMb": 178.4
+          },
+          {
+            "tMs": 756,
+            "browserMb": 82.2,
+            "totalTreeMb": 217.7
+          },
+          {
+            "tMs": 1009,
+            "browserMb": 82.2,
+            "totalTreeMb": 332.5
+          },
+          {
+            "tMs": 1260,
+            "browserMb": 141,
+            "totalTreeMb": 426.1
+          },
+          {
+            "tMs": 1511,
+            "browserMb": 199.9,
+            "totalTreeMb": 485
+          },
+          {
+            "tMs": 1782,
+            "browserMb": 439,
+            "totalTreeMb": 728.4
+          },
+          {
+            "tMs": 2033,
+            "browserMb": 584.6,
+            "totalTreeMb": 874
+          },
+          {
+            "tMs": 2284,
+            "browserMb": 687.1,
+            "totalTreeMb": 976.9
+          },
+          {
+            "tMs": 2535,
+            "browserMb": 752.3,
+            "totalTreeMb": 1045.4
+          },
+          {
+            "tMs": 2787,
+            "browserMb": 833.4,
+            "totalTreeMb": 1126.6
+          },
+          {
+            "tMs": 3038,
+            "browserMb": 889.7,
+            "totalTreeMb": 1183.1
+          },
+          {
+            "tMs": 3290,
+            "browserMb": 890,
+            "totalTreeMb": 1183.4
+          },
+          {
+            "tMs": 3543,
+            "browserMb": 669.7,
+            "totalTreeMb": 967.9
+          },
+          {
+            "tMs": 3794,
+            "browserMb": 831.9,
+            "totalTreeMb": 1133.5
+          },
+          {
+            "tMs": 4046,
+            "browserMb": 916.9,
+            "totalTreeMb": 1218.5
+          },
+          {
+            "tMs": 4297,
+            "browserMb": 918,
+            "totalTreeMb": 1219.6
+          },
+          {
+            "tMs": 4548,
+            "browserMb": 938.6,
+            "totalTreeMb": 1241.8
+          },
+          {
+            "tMs": 4799,
+            "browserMb": 958.5,
+            "totalTreeMb": 1263.7
+          },
+          {
+            "tMs": 5050,
+            "browserMb": 955,
+            "totalTreeMb": 1260.2
+          },
+          {
+            "tMs": 5301,
+            "browserMb": 956.4,
+            "totalTreeMb": 1261.6
+          },
+          {
+            "tMs": 5552,
+            "browserMb": 968.3,
+            "totalTreeMb": 1275.1
+          },
+          {
+            "tMs": 5804,
+            "browserMb": 981.4,
+            "totalTreeMb": 1288.2
+          },
+          {
+            "tMs": 6054,
+            "browserMb": 984.9,
+            "totalTreeMb": 1291.8
+          },
+          {
+            "tMs": 6305,
+            "browserMb": 987.5,
+            "totalTreeMb": 1294.4
+          },
+          {
+            "tMs": 6556,
+            "browserMb": 988.1,
+            "totalTreeMb": 1295
+          },
+          {
+            "tMs": 6808,
+            "browserMb": 982.8,
+            "totalTreeMb": 1289.7
+          },
+          {
+            "tMs": 7059,
+            "browserMb": 978.3,
+            "totalTreeMb": 1285.3
+          },
+          {
+            "tMs": 7310,
+            "browserMb": 983.8,
+            "totalTreeMb": 1291
+          },
+          {
+            "tMs": 7562,
+            "browserMb": 985.4,
+            "totalTreeMb": 1292.7
+          },
+          {
+            "tMs": 7814,
+            "browserMb": 1002.8,
+            "totalTreeMb": 1310.5
+          },
+          {
+            "tMs": 8066,
+            "browserMb": 1009.8,
+            "totalTreeMb": 1317.4
+          },
+          {
+            "tMs": 8316,
+            "browserMb": 1016.5,
+            "totalTreeMb": 1324.2
+          },
+          {
+            "tMs": 8567,
+            "browserMb": 1014.1,
+            "totalTreeMb": 1321.9
+          },
+          {
+            "tMs": 8819,
+            "browserMb": 1016.3,
+            "totalTreeMb": 1324.1
+          },
+          {
+            "tMs": 9070,
+            "browserMb": 1022.5,
+            "totalTreeMb": 1330.3
+          },
+          {
+            "tMs": 9321,
+            "browserMb": 1022.6,
+            "totalTreeMb": 1330.5
+          },
+          {
+            "tMs": 9573,
+            "browserMb": 1027.9,
+            "totalTreeMb": 1336
+          },
+          {
+            "tMs": 9825,
+            "browserMb": 1032.2,
+            "totalTreeMb": 1340.4
+          },
+          {
+            "tMs": 10076,
+            "browserMb": 1066,
+            "totalTreeMb": 1378.5
+          },
+          {
+            "tMs": 10328,
+            "browserMb": 1071.8,
+            "totalTreeMb": 1384.3
+          },
+          {
+            "tMs": 10579,
+            "browserMb": 1073.7,
+            "totalTreeMb": 1386.2
+          },
+          {
+            "tMs": 10830,
+            "browserMb": 1080.7,
+            "totalTreeMb": 1390.3
+          },
+          {
+            "tMs": 11081,
+            "browserMb": 1099.7,
+            "totalTreeMb": 1409.4
+          },
+          {
+            "tMs": 11334,
+            "browserMb": 1129.4,
+            "totalTreeMb": 1439.1
+          },
+          {
+            "tMs": 11585,
+            "browserMb": 1166,
+            "totalTreeMb": 1477.3
+          },
+          {
+            "tMs": 11836,
+            "browserMb": 1156,
+            "totalTreeMb": 1467.3
+          },
+          {
+            "tMs": 12088,
+            "browserMb": 1131.2,
+            "totalTreeMb": 1442.6
+          },
+          {
+            "tMs": 12339,
+            "browserMb": 1126.1,
+            "totalTreeMb": 1437.4
+          },
+          {
+            "tMs": 12590,
+            "browserMb": 1128.9,
+            "totalTreeMb": 1440.2
+          },
+          {
+            "tMs": 12841,
+            "browserMb": 1127.2,
+            "totalTreeMb": 1438.6
+          },
+          {
+            "tMs": 13092,
+            "browserMb": 1128.3,
+            "totalTreeMb": 1439.6
+          },
+          {
+            "tMs": 13343,
+            "browserMb": 1133,
+            "totalTreeMb": 1444.3
+          },
+          {
+            "tMs": 13594,
+            "browserMb": 1142.7,
+            "totalTreeMb": 1452.7
+          },
+          {
+            "tMs": 13845,
+            "browserMb": 1212.2,
+            "totalTreeMb": 1522.3
+          },
+          {
+            "tMs": 14095,
+            "browserMb": 1193.6,
+            "totalTreeMb": 1503.6
+          },
+          {
+            "tMs": 14347,
+            "browserMb": 1196.3,
+            "totalTreeMb": 1510.1
+          },
+          {
+            "tMs": 14599,
+            "browserMb": 837.9,
+            "totalTreeMb": 1153.1
+          },
+          {
+            "tMs": 14850,
+            "browserMb": 886.6,
+            "totalTreeMb": 1198.5
+          },
+          {
+            "tMs": 15101,
+            "browserMb": 941.8,
+            "totalTreeMb": 1253.6
+          },
+          {
+            "tMs": 15352,
+            "browserMb": 942.6,
+            "totalTreeMb": 1254.5
+          },
+          {
+            "tMs": 15603,
+            "browserMb": 971,
+            "totalTreeMb": 1282.9
+          },
+          {
+            "tMs": 15854,
+            "browserMb": 981.8,
+            "totalTreeMb": 1293.8
+          },
+          {
+            "tMs": 16105,
+            "browserMb": 983.8,
+            "totalTreeMb": 1295.8
+          },
+          {
+            "tMs": 16356,
+            "browserMb": 993.2,
+            "totalTreeMb": 1305.1
+          },
+          {
+            "tMs": 16609,
+            "browserMb": 1006.6,
+            "totalTreeMb": 1318.5
+          },
+          {
+            "tMs": 16860,
+            "browserMb": 1008.4,
+            "totalTreeMb": 1320.4
+          },
+          {
+            "tMs": 17111,
+            "browserMb": 1009.9,
+            "totalTreeMb": 1295.1
+          },
+          {
+            "tMs": 17362,
+            "browserMb": 1010.3,
+            "totalTreeMb": 1295.5
+          },
+          {
+            "tMs": 17614,
+            "browserMb": 1010.4,
+            "totalTreeMb": 1294.7
+          },
+          {
+            "tMs": 17866,
+            "browserMb": 1007.8,
+            "totalTreeMb": 1292.1
+          },
+          {
+            "tMs": 18117,
+            "browserMb": 991.9,
+            "totalTreeMb": 1276.2
+          },
+          {
+            "tMs": 18369,
+            "browserMb": 994.5,
+            "totalTreeMb": 1278.8
+          },
+          {
+            "tMs": 18621,
+            "browserMb": 997.5,
+            "totalTreeMb": 1281.9
+          },
+          {
+            "tMs": 18872,
+            "browserMb": 1008.7,
+            "totalTreeMb": 1293.1
+          },
+          {
+            "tMs": 19123,
+            "browserMb": 1010.9,
+            "totalTreeMb": 1295.3
+          },
+          {
+            "tMs": 19374,
+            "browserMb": 1002.5,
+            "totalTreeMb": 1286.9
+          },
+          {
+            "tMs": 19626,
+            "browserMb": 1006.3,
+            "totalTreeMb": 1290.7
+          },
+          {
+            "tMs": 19877,
+            "browserMb": 1002.5,
+            "totalTreeMb": 1286.9
+          },
+          {
+            "tMs": 20128,
+            "browserMb": 1009.4,
+            "totalTreeMb": 1293.8
+          },
+          {
+            "tMs": 20380,
+            "browserMb": 1011.4,
+            "totalTreeMb": 1295.9
+          },
+          {
+            "tMs": 20631,
+            "browserMb": 1008.9,
+            "totalTreeMb": 1293.4
+          },
+          {
+            "tMs": 20883,
+            "browserMb": 1037.9,
+            "totalTreeMb": 1325.4
+          },
+          {
+            "tMs": 21134,
+            "browserMb": 1041.2,
+            "totalTreeMb": 1328.7
+          },
+          {
+            "tMs": 21386,
+            "browserMb": 1042.2,
+            "totalTreeMb": 1329.7
+          },
+          {
+            "tMs": 21639,
+            "browserMb": 1063.2,
+            "totalTreeMb": 1347.9
+          },
+          {
+            "tMs": 21889,
+            "browserMb": 1104.9,
+            "totalTreeMb": 1389.6
+          },
+          {
+            "tMs": 22141,
+            "browserMb": 1140.7,
+            "totalTreeMb": 1430
+          },
+          {
+            "tMs": 22393,
+            "browserMb": 1144.4,
+            "totalTreeMb": 1429.1
+          },
+          {
+            "tMs": 22643,
+            "browserMb": 1127.3,
+            "totalTreeMb": 1412
+          },
+          {
+            "tMs": 22897,
+            "browserMb": 1098.2,
+            "totalTreeMb": 1383
+          },
+          {
+            "tMs": 23148,
+            "browserMb": 1099.3,
+            "totalTreeMb": 1384
+          },
+          {
+            "tMs": 23400,
+            "browserMb": 1096.7,
+            "totalTreeMb": 1381.5
+          },
+          {
+            "tMs": 23651,
+            "browserMb": 1095.1,
+            "totalTreeMb": 1379.9
+          },
+          {
+            "tMs": 23903,
+            "browserMb": 1108,
+            "totalTreeMb": 1392.8
+          },
+          {
+            "tMs": 24153,
+            "browserMb": 1135.9,
+            "totalTreeMb": 1424.1
+          },
+          {
+            "tMs": 24405,
+            "browserMb": 1175.4,
+            "totalTreeMb": 1460.3
+          },
+          {
+            "tMs": 24655,
+            "browserMb": 1175.4,
+            "totalTreeMb": 1460.3
+          },
+          {
+            "tMs": 24907,
+            "browserMb": 1194.5,
+            "totalTreeMb": 1479.4
+          },
+          {
+            "tMs": 25158,
+            "browserMb": 74.2,
+            "totalTreeMb": 183.9
+          }
+        ]
+      },
+      "tests": [
+        {
+          "title": "1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi)",
+          "status": "passed",
+          "durationMs": 60,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "2. Public UI Validation & Accessibility Feedback (OpenNG)",
+          "status": "passed",
+          "durationMs": 1885,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0",
+          "error": null
+        },
+        {
+          "title": "3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified",
+          "status": "passed",
+          "durationMs": 10887,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "4. Public Application -> Corporate Reject -> Public Status Verified",
+          "status": "passed",
+          "durationMs": 10515,
+          "userAgent": null,
+          "error": null
+        }
+      ],
+      "stdoutTail": "\nRunning 4 tests using 1 worker\n\n  ✓  1 [playwright-firefox] › tests/application-workflow.spec.ts:161:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi) (60ms)\n  ✓  2 [playwright-firefox] › tests/application-workflow.spec.ts:194:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 2. Public UI Validation & Accessibility Feedback (OpenNG) (1.9s)\n  ✓  3 [playwright-firefox] › tests/application-workflow.spec.ts:210:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified (10.9s)\n  ✓  4 [playwright-firefox] › tests/application-workflow.spec.ts:278:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 4. Public Application -> Corporate Reject -> Public Status Verified (10.5s)\n\n  4 passed (24.6s)\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "playwright-webkit",
+      "label": "Playwright WebKit (Safari Engine)",
+      "category": "Non-Chromium Full Engine (Playwright)",
+      "description": "Playwright paketli Apple WebKit motoru",
+      "memoryMode": "local-proc",
+      "exitCode": 0,
+      "wallDurationMs": 33427,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "memory": {
+        "source": "linux-proc-rss:browser-subprocesses",
+        "idleMb": 0,
+        "avgMb": 779.3,
+        "peakMb": 1234.1,
+        "totalTreePeakMb": 1492.1,
+        "ramCostMbSec": 26050,
+        "sampleCount": 132,
+        "timeline": [
+          {
+            "tMs": 252,
+            "browserMb": 81.7,
+            "totalTreeMb": 81.7
+          },
+          {
+            "tMs": 503,
+            "browserMb": 81.9,
+            "totalTreeMb": 197.1
+          },
+          {
+            "tMs": 755,
+            "browserMb": 81.9,
+            "totalTreeMb": 273
+          },
+          {
+            "tMs": 1006,
+            "browserMb": 81.9,
+            "totalTreeMb": 343.7
+          },
+          {
+            "tMs": 1257,
+            "browserMb": 175.4,
+            "totalTreeMb": 463.9
+          },
+          {
+            "tMs": 1508,
+            "browserMb": 317.8,
+            "totalTreeMb": 610.7
+          },
+          {
+            "tMs": 1759,
+            "browserMb": 452.6,
+            "totalTreeMb": 745.7
+          },
+          {
+            "tMs": 2013,
+            "browserMb": 457.4,
+            "totalTreeMb": 750.4
+          },
+          {
+            "tMs": 2263,
+            "browserMb": 598.4,
+            "totalTreeMb": 895.6
+          },
+          {
+            "tMs": 2518,
+            "browserMb": 637.7,
+            "totalTreeMb": 934.9
+          },
+          {
+            "tMs": 2769,
+            "browserMb": 639.5,
+            "totalTreeMb": 936.7
+          },
+          {
+            "tMs": 3020,
+            "browserMb": 629.6,
+            "totalTreeMb": 930.3
+          },
+          {
+            "tMs": 3273,
+            "browserMb": 631.1,
+            "totalTreeMb": 931.8
+          },
+          {
+            "tMs": 3525,
+            "browserMb": 623.8,
+            "totalTreeMb": 924.5
+          },
+          {
+            "tMs": 3776,
+            "browserMb": 625.2,
+            "totalTreeMb": 925.9
+          },
+          {
+            "tMs": 4027,
+            "browserMb": 624.6,
+            "totalTreeMb": 925.4
+          },
+          {
+            "tMs": 4278,
+            "browserMb": 628.9,
+            "totalTreeMb": 929.6
+          },
+          {
+            "tMs": 4529,
+            "browserMb": 638.7,
+            "totalTreeMb": 939.5
+          },
+          {
+            "tMs": 4780,
+            "browserMb": 646.8,
+            "totalTreeMb": 947.6
+          },
+          {
+            "tMs": 5031,
+            "browserMb": 661,
+            "totalTreeMb": 957.4
+          },
+          {
+            "tMs": 5284,
+            "browserMb": 925.5,
+            "totalTreeMb": 1226.1
+          },
+          {
+            "tMs": 5535,
+            "browserMb": 470.3,
+            "totalTreeMb": 770.9
+          },
+          {
+            "tMs": 5787,
+            "browserMb": 581.4,
+            "totalTreeMb": 886.1
+          },
+          {
+            "tMs": 6038,
+            "browserMb": 638.5,
+            "totalTreeMb": 943.2
+          },
+          {
+            "tMs": 6294,
+            "browserMb": 644.7,
+            "totalTreeMb": 949.4
+          },
+          {
+            "tMs": 6545,
+            "browserMb": 660.1,
+            "totalTreeMb": 967.8
+          },
+          {
+            "tMs": 6796,
+            "browserMb": 658.5,
+            "totalTreeMb": 964.8
+          },
+          {
+            "tMs": 7051,
+            "browserMb": 655.8,
+            "totalTreeMb": 964.2
+          },
+          {
+            "tMs": 7302,
+            "browserMb": 661.4,
+            "totalTreeMb": 969.9
+          },
+          {
+            "tMs": 7553,
+            "browserMb": 659.2,
+            "totalTreeMb": 967.7
+          },
+          {
+            "tMs": 7804,
+            "browserMb": 659.7,
+            "totalTreeMb": 968.2
+          },
+          {
+            "tMs": 8055,
+            "browserMb": 654.9,
+            "totalTreeMb": 963.3
+          },
+          {
+            "tMs": 8311,
+            "browserMb": 656.2,
+            "totalTreeMb": 964.6
+          },
+          {
+            "tMs": 8563,
+            "browserMb": 656.4,
+            "totalTreeMb": 964.8
+          },
+          {
+            "tMs": 8814,
+            "browserMb": 676.2,
+            "totalTreeMb": 956.4
+          },
+          {
+            "tMs": 9065,
+            "browserMb": 671.4,
+            "totalTreeMb": 951.6
+          },
+          {
+            "tMs": 9316,
+            "browserMb": 675.3,
+            "totalTreeMb": 917.6
+          },
+          {
+            "tMs": 9567,
+            "browserMb": 674.7,
+            "totalTreeMb": 919.6
+          },
+          {
+            "tMs": 9823,
+            "browserMb": 672.9,
+            "totalTreeMb": 918.6
+          },
+          {
+            "tMs": 10074,
+            "browserMb": 677,
+            "totalTreeMb": 922.7
+          },
+          {
+            "tMs": 10326,
+            "browserMb": 679.7,
+            "totalTreeMb": 925.9
+          },
+          {
+            "tMs": 10577,
+            "browserMb": 686.4,
+            "totalTreeMb": 934
+          },
+          {
+            "tMs": 10831,
+            "browserMb": 685,
+            "totalTreeMb": 932.6
+          },
+          {
+            "tMs": 11083,
+            "browserMb": 684.5,
+            "totalTreeMb": 934.9
+          },
+          {
+            "tMs": 11335,
+            "browserMb": 693.3,
+            "totalTreeMb": 947.5
+          },
+          {
+            "tMs": 11586,
+            "browserMb": 691.2,
+            "totalTreeMb": 945.4
+          },
+          {
+            "tMs": 11837,
+            "browserMb": 697.8,
+            "totalTreeMb": 952.3
+          },
+          {
+            "tMs": 12088,
+            "browserMb": 700.5,
+            "totalTreeMb": 955
+          },
+          {
+            "tMs": 12339,
+            "browserMb": 698.8,
+            "totalTreeMb": 953.3
+          },
+          {
+            "tMs": 12590,
+            "browserMb": 694.5,
+            "totalTreeMb": 949.2
+          },
+          {
+            "tMs": 12841,
+            "browserMb": 696.6,
+            "totalTreeMb": 951.4
+          },
+          {
+            "tMs": 13092,
+            "browserMb": 699,
+            "totalTreeMb": 953.8
+          },
+          {
+            "tMs": 13343,
+            "browserMb": 699.7,
+            "totalTreeMb": 954.6
+          },
+          {
+            "tMs": 13594,
+            "browserMb": 704.9,
+            "totalTreeMb": 959.9
+          },
+          {
+            "tMs": 13845,
+            "browserMb": 706.7,
+            "totalTreeMb": 961.7
+          },
+          {
+            "tMs": 14101,
+            "browserMb": 707.3,
+            "totalTreeMb": 962.3
+          },
+          {
+            "tMs": 14352,
+            "browserMb": 707.3,
+            "totalTreeMb": 962.3
+          },
+          {
+            "tMs": 14606,
+            "browserMb": 709.6,
+            "totalTreeMb": 964.6
+          },
+          {
+            "tMs": 14857,
+            "browserMb": 709.4,
+            "totalTreeMb": 964.5
+          },
+          {
+            "tMs": 15108,
+            "browserMb": 716.7,
+            "totalTreeMb": 972.6
+          },
+          {
+            "tMs": 15359,
+            "browserMb": 1001.8,
+            "totalTreeMb": 1261.2
+          },
+          {
+            "tMs": 15611,
+            "browserMb": 1064.8,
+            "totalTreeMb": 1324.1
+          },
+          {
+            "tMs": 15862,
+            "browserMb": 1058.5,
+            "totalTreeMb": 1317.8
+          },
+          {
+            "tMs": 16113,
+            "browserMb": 1058.2,
+            "totalTreeMb": 1314.1
+          },
+          {
+            "tMs": 16364,
+            "browserMb": 1130,
+            "totalTreeMb": 1386.1
+          },
+          {
+            "tMs": 16615,
+            "browserMb": 1167,
+            "totalTreeMb": 1423.1
+          },
+          {
+            "tMs": 16866,
+            "browserMb": 1216.9,
+            "totalTreeMb": 1474.9
+          },
+          {
+            "tMs": 17117,
+            "browserMb": 1234.1,
+            "totalTreeMb": 1492.1
+          },
+          {
+            "tMs": 17368,
+            "browserMb": 1224.9,
+            "totalTreeMb": 1483
+          },
+          {
+            "tMs": 17619,
+            "browserMb": 1221,
+            "totalTreeMb": 1479.2
+          },
+          {
+            "tMs": 17870,
+            "browserMb": 1205.9,
+            "totalTreeMb": 1464.1
+          },
+          {
+            "tMs": 18121,
+            "browserMb": 1198.9,
+            "totalTreeMb": 1457.1
+          },
+          {
+            "tMs": 18373,
+            "browserMb": 1179.4,
+            "totalTreeMb": 1437.6
+          },
+          {
+            "tMs": 18624,
+            "browserMb": 1176.5,
+            "totalTreeMb": 1434.7
+          },
+          {
+            "tMs": 18875,
+            "browserMb": 1177.8,
+            "totalTreeMb": 1434.8
+          },
+          {
+            "tMs": 19125,
+            "browserMb": 1183.4,
+            "totalTreeMb": 1440.3
+          },
+          {
+            "tMs": 19375,
+            "browserMb": 1180.8,
+            "totalTreeMb": 1437.8
+          },
+          {
+            "tMs": 19626,
+            "browserMb": 1187,
+            "totalTreeMb": 1449.5
+          },
+          {
+            "tMs": 19877,
+            "browserMb": 1180.3,
+            "totalTreeMb": 1442.8
+          },
+          {
+            "tMs": 20128,
+            "browserMb": 1173.5,
+            "totalTreeMb": 1436
+          },
+          {
+            "tMs": 20379,
+            "browserMb": 1180,
+            "totalTreeMb": 1438.6
+          },
+          {
+            "tMs": 20631,
+            "browserMb": 457.8,
+            "totalTreeMb": 717
+          },
+          {
+            "tMs": 20884,
+            "browserMb": 457.4,
+            "totalTreeMb": 716.7
+          },
+          {
+            "tMs": 21137,
+            "browserMb": 546.4,
+            "totalTreeMb": 809.6
+          },
+          {
+            "tMs": 21387,
+            "browserMb": 627.3,
+            "totalTreeMb": 890.5
+          },
+          {
+            "tMs": 21638,
+            "browserMb": 646.7,
+            "totalTreeMb": 909.9
+          },
+          {
+            "tMs": 21890,
+            "browserMb": 641.9,
+            "totalTreeMb": 905.1
+          },
+          {
+            "tMs": 22141,
+            "browserMb": 643.4,
+            "totalTreeMb": 903.6
+          },
+          {
+            "tMs": 22392,
+            "browserMb": 642.3,
+            "totalTreeMb": 902.8
+          },
+          {
+            "tMs": 22644,
+            "browserMb": 668.7,
+            "totalTreeMb": 933.3
+          },
+          {
+            "tMs": 22895,
+            "browserMb": 667.1,
+            "totalTreeMb": 931.9
+          },
+          {
+            "tMs": 23146,
+            "browserMb": 666.9,
+            "totalTreeMb": 936.5
+          },
+          {
+            "tMs": 23397,
+            "browserMb": 664.8,
+            "totalTreeMb": 935.5
+          },
+          {
+            "tMs": 23648,
+            "browserMb": 664.2,
+            "totalTreeMb": 935.7
+          },
+          {
+            "tMs": 23899,
+            "browserMb": 664.2,
+            "totalTreeMb": 935.7
+          },
+          {
+            "tMs": 24152,
+            "browserMb": 664.5,
+            "totalTreeMb": 936
+          },
+          {
+            "tMs": 24404,
+            "browserMb": 664.8,
+            "totalTreeMb": 936.3
+          },
+          {
+            "tMs": 24656,
+            "browserMb": 663.3,
+            "totalTreeMb": 934.9
+          },
+          {
+            "tMs": 24907,
+            "browserMb": 670.7,
+            "totalTreeMb": 942.3
+          },
+          {
+            "tMs": 25159,
+            "browserMb": 669.8,
+            "totalTreeMb": 941.5
+          },
+          {
+            "tMs": 25410,
+            "browserMb": 677,
+            "totalTreeMb": 949
+          },
+          {
+            "tMs": 25662,
+            "browserMb": 694.7,
+            "totalTreeMb": 966.8
+          },
+          {
+            "tMs": 25913,
+            "browserMb": 695.1,
+            "totalTreeMb": 967.1
+          },
+          {
+            "tMs": 26164,
+            "browserMb": 690.7,
+            "totalTreeMb": 962.7
+          },
+          {
+            "tMs": 26415,
+            "browserMb": 696.5,
+            "totalTreeMb": 968.6
+          },
+          {
+            "tMs": 26666,
+            "browserMb": 694.1,
+            "totalTreeMb": 966.2
+          },
+          {
+            "tMs": 26918,
+            "browserMb": 690.8,
+            "totalTreeMb": 962.9
+          },
+          {
+            "tMs": 27169,
+            "browserMb": 693.3,
+            "totalTreeMb": 965.6
+          },
+          {
+            "tMs": 27420,
+            "browserMb": 693.4,
+            "totalTreeMb": 965.7
+          },
+          {
+            "tMs": 27672,
+            "browserMb": 694.1,
+            "totalTreeMb": 966.5
+          },
+          {
+            "tMs": 27924,
+            "browserMb": 701.5,
+            "totalTreeMb": 974
+          },
+          {
+            "tMs": 28174,
+            "browserMb": 977.1,
+            "totalTreeMb": 1249.7
+          },
+          {
+            "tMs": 28425,
+            "browserMb": 1009.2,
+            "totalTreeMb": 1285.2
+          },
+          {
+            "tMs": 28681,
+            "browserMb": 1030.5,
+            "totalTreeMb": 1306.5
+          },
+          {
+            "tMs": 28932,
+            "browserMb": 1019.5,
+            "totalTreeMb": 1295.5
+          },
+          {
+            "tMs": 29184,
+            "browserMb": 1008.3,
+            "totalTreeMb": 1286.2
+          },
+          {
+            "tMs": 29435,
+            "browserMb": 1077.8,
+            "totalTreeMb": 1355.6
+          },
+          {
+            "tMs": 29686,
+            "browserMb": 1136.3,
+            "totalTreeMb": 1415.9
+          },
+          {
+            "tMs": 29937,
+            "browserMb": 1173.3,
+            "totalTreeMb": 1452.9
+          },
+          {
+            "tMs": 30188,
+            "browserMb": 1156.6,
+            "totalTreeMb": 1429.6
+          }
+        ]
+      },
+      "tests": [
+        {
+          "title": "1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi)",
+          "status": "passed",
+          "durationMs": 56,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "2. Public UI Validation & Accessibility Feedback (OpenNG)",
+          "status": "passed",
+          "durationMs": 3642,
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "error": null
+        },
+        {
+          "title": "3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified",
+          "status": "passed",
+          "durationMs": 15378,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "4. Public Application -> Corporate Reject -> Public Status Verified",
+          "status": "passed",
+          "durationMs": 12648,
+          "userAgent": null,
+          "error": null
+        }
+      ],
+      "stdoutTail": "\nRunning 4 tests using 1 worker\n\n  ✓  1 [playwright-webkit] › tests/application-workflow.spec.ts:161:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi) (56ms)\n  ✓  2 [playwright-webkit] › tests/application-workflow.spec.ts:194:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 2. Public UI Validation & Accessibility Feedback (OpenNG) (3.6s)\n  ✓  3 [playwright-webkit] › tests/application-workflow.spec.ts:210:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified (15.4s)\n  ✓  4 [playwright-webkit] › tests/application-workflow.spec.ts:278:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 4. Public Application -> Corporate Reject -> Public Status Verified (12.6s)\n\n  4 passed (32.7s)\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "moli-rust",
+      "label": "Moli v1.1.28 (Rust + V8 + Stylo --realtime)",
+      "category": "Rust + V8 Alternative (CDP)",
+      "description": "Rust + V8 + html5ever + Servo Stylo, dinamik --realtime layout ile CDP sunucusu",
+      "memoryMode": "docker-container",
+      "containerName": "e2e-moli",
+      "exitCode": 1,
+      "wallDurationMs": 32663,
+      "total": 4,
+      "passed": 3,
+      "failed": 1,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.74 Safari/537.36",
+      "memory": {
+        "source": "docker-stats:e2e-moli",
+        "idleMb": 12.3,
+        "avgMb": 82.2,
+        "peakMb": 163.8,
+        "totalTreePeakMb": null,
+        "ramCostMbSec": 2685,
+        "sampleCount": 93,
+        "timeline": [
+          {
+            "tMs": 352,
+            "browserMb": 12.3
+          },
+          {
+            "tMs": 703,
+            "browserMb": 12.3
+          },
+          {
+            "tMs": 1054,
+            "browserMb": 12.3
+          },
+          {
+            "tMs": 1406,
+            "browserMb": 34
+          },
+          {
+            "tMs": 1758,
+            "browserMb": 97.6
+          },
+          {
+            "tMs": 2111,
+            "browserMb": 98.2
+          },
+          {
+            "tMs": 2463,
+            "browserMb": 69.4
+          },
+          {
+            "tMs": 2814,
+            "browserMb": 72.8
+          },
+          {
+            "tMs": 3166,
+            "browserMb": 99.3
+          },
+          {
+            "tMs": 3519,
+            "browserMb": 97.9
+          },
+          {
+            "tMs": 3871,
+            "browserMb": 68.6
+          },
+          {
+            "tMs": 4222,
+            "browserMb": 70.3
+          },
+          {
+            "tMs": 4573,
+            "browserMb": 82.5
+          },
+          {
+            "tMs": 4925,
+            "browserMb": 69.7
+          },
+          {
+            "tMs": 5276,
+            "browserMb": 71.3
+          },
+          {
+            "tMs": 5627,
+            "browserMb": 68.5
+          },
+          {
+            "tMs": 5978,
+            "browserMb": 74.4
+          },
+          {
+            "tMs": 6328,
+            "browserMb": 74.3
+          },
+          {
+            "tMs": 6680,
+            "browserMb": 76.8
+          },
+          {
+            "tMs": 7032,
+            "browserMb": 82
+          },
+          {
+            "tMs": 7383,
+            "browserMb": 89.7
+          },
+          {
+            "tMs": 7734,
+            "browserMb": 80.7
+          },
+          {
+            "tMs": 8086,
+            "browserMb": 80.6
+          },
+          {
+            "tMs": 8437,
+            "browserMb": 81.2
+          },
+          {
+            "tMs": 8789,
+            "browserMb": 75.9
+          },
+          {
+            "tMs": 9141,
+            "browserMb": 76.1
+          },
+          {
+            "tMs": 9492,
+            "browserMb": 75.1
+          },
+          {
+            "tMs": 9846,
+            "browserMb": 75
+          },
+          {
+            "tMs": 10197,
+            "browserMb": 74.4
+          },
+          {
+            "tMs": 10548,
+            "browserMb": 75
+          },
+          {
+            "tMs": 10901,
+            "browserMb": 75.5
+          },
+          {
+            "tMs": 11252,
+            "browserMb": 76.5
+          },
+          {
+            "tMs": 11602,
+            "browserMb": 75.6
+          },
+          {
+            "tMs": 11960,
+            "browserMb": 76.6
+          },
+          {
+            "tMs": 12313,
+            "browserMb": 76.4
+          },
+          {
+            "tMs": 12665,
+            "browserMb": 76.3
+          },
+          {
+            "tMs": 13019,
+            "browserMb": 75.5
+          },
+          {
+            "tMs": 13371,
+            "browserMb": 74.9
+          },
+          {
+            "tMs": 13733,
+            "browserMb": 75.3
+          },
+          {
+            "tMs": 14085,
+            "browserMb": 75.2
+          },
+          {
+            "tMs": 14437,
+            "browserMb": 74.8
+          },
+          {
+            "tMs": 14788,
+            "browserMb": 75.1
+          },
+          {
+            "tMs": 15140,
+            "browserMb": 75.2
+          },
+          {
+            "tMs": 15493,
+            "browserMb": 74.8
+          },
+          {
+            "tMs": 15845,
+            "browserMb": 74.3
+          },
+          {
+            "tMs": 16198,
+            "browserMb": 75.3
+          },
+          {
+            "tMs": 16550,
+            "browserMb": 75.2
+          },
+          {
+            "tMs": 16901,
+            "browserMb": 77
+          },
+          {
+            "tMs": 17252,
+            "browserMb": 76.1
+          },
+          {
+            "tMs": 17604,
+            "browserMb": 76.9
+          },
+          {
+            "tMs": 17956,
+            "browserMb": 76.4
+          },
+          {
+            "tMs": 18309,
+            "browserMb": 76.4
+          },
+          {
+            "tMs": 18660,
+            "browserMb": 75.3
+          },
+          {
+            "tMs": 19012,
+            "browserMb": 74.9
+          },
+          {
+            "tMs": 19365,
+            "browserMb": 74.9
+          },
+          {
+            "tMs": 19718,
+            "browserMb": 74.9
+          },
+          {
+            "tMs": 20069,
+            "browserMb": 75.1
+          },
+          {
+            "tMs": 20421,
+            "browserMb": 46.3
+          },
+          {
+            "tMs": 20773,
+            "browserMb": 46.2
+          },
+          {
+            "tMs": 21125,
+            "browserMb": 96.1
+          },
+          {
+            "tMs": 21478,
+            "browserMb": 98.7
+          },
+          {
+            "tMs": 21829,
+            "browserMb": 103.3
+          },
+          {
+            "tMs": 22180,
+            "browserMb": 71.4
+          },
+          {
+            "tMs": 22530,
+            "browserMb": 82.2
+          },
+          {
+            "tMs": 22882,
+            "browserMb": 88.1
+          },
+          {
+            "tMs": 23237,
+            "browserMb": 75.9
+          },
+          {
+            "tMs": 23591,
+            "browserMb": 75.7
+          },
+          {
+            "tMs": 23943,
+            "browserMb": 72.2
+          },
+          {
+            "tMs": 24295,
+            "browserMb": 76.5
+          },
+          {
+            "tMs": 24647,
+            "browserMb": 78.4
+          },
+          {
+            "tMs": 24999,
+            "browserMb": 84.6
+          },
+          {
+            "tMs": 25355,
+            "browserMb": 91.5
+          },
+          {
+            "tMs": 25708,
+            "browserMb": 91.4
+          },
+          {
+            "tMs": 26059,
+            "browserMb": 84.5
+          },
+          {
+            "tMs": 26410,
+            "browserMb": 96.6
+          },
+          {
+            "tMs": 26763,
+            "browserMb": 101.1
+          },
+          {
+            "tMs": 27115,
+            "browserMb": 76
+          },
+          {
+            "tMs": 27467,
+            "browserMb": 97.8
+          },
+          {
+            "tMs": 27849,
+            "browserMb": 117.2
+          },
+          {
+            "tMs": 28199,
+            "browserMb": 122.5
+          },
+          {
+            "tMs": 28552,
+            "browserMb": 144.6
+          },
+          {
+            "tMs": 28903,
+            "browserMb": 163.8
+          },
+          {
+            "tMs": 29255,
+            "browserMb": 143.3
+          },
+          {
+            "tMs": 29611,
+            "browserMb": 143.6
+          },
+          {
+            "tMs": 29962,
+            "browserMb": 116.4
+          },
+          {
+            "tMs": 30312,
+            "browserMb": 111.1
+          },
+          {
+            "tMs": 30663,
+            "browserMb": 111.5
+          },
+          {
+            "tMs": 31017,
+            "browserMb": 98.4
+          },
+          {
+            "tMs": 31369,
+            "browserMb": 100.2
+          },
+          {
+            "tMs": 31721,
+            "browserMb": 134.3
+          },
+          {
+            "tMs": 32074,
+            "browserMb": 78.4
+          },
+          {
+            "tMs": 32425,
+            "browserMb": 84.1
+          }
+        ]
+      },
+      "tests": [
+        {
+          "title": "1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi)",
+          "status": "passed",
+          "durationMs": 42,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "2. Public UI Validation & Accessibility Feedback (OpenNG)",
+          "status": "passed",
+          "durationMs": 1189,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.74 Safari/537.36",
+          "error": null
+        },
+        {
+          "title": "3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified",
+          "status": "failed",
+          "durationMs": 17698,
+          "userAgent": null,
+          "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByTestId('submission-success-card')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found"
+        },
+        {
+          "title": "4. Public Application -> Corporate Reject -> Public Status Verified",
+          "status": "passed",
+          "durationMs": 11656,
+          "userAgent": null,
+          "error": null
+        }
+      ],
+      "stdoutTail": "      141 |   await expect(page.getByTestId('created-status-tag')).toContainText('İncelemede');\n      142 |\n      143 |   const trackingCode = (await page.getByTestId('created-tracking-code').innerText()).trim();\n        at fillPublicApplicationForm (/work/tests/application-workflow.spec.ts:140:61)\n        at /work/tests/application-workflow.spec.ts:214:26\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    reports/moli-rust/artifacts/application-workflow-Publi-6cd0c-ve---Public-Status-Verified-moli-rust/test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────\n    reports/moli-rust/artifacts/application-workflow-Publi-6cd0c-ve---Public-Status-Verified-moli-rust/test-failed-2.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: reports/moli-rust/artifacts/application-workflow-Publi-6cd0c-ve---Public-Status-Verified-moli-rust/error-context.md\n\n  1 failed\n    [moli-rust] › tests/application-workflow.spec.ts:210:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified \n  3 passed (31.8s)\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "kitesurf-cloudflare",
+      "label": "Cloudflare Kitesurf (Rust / Blitz + Stylo)",
+      "category": "Cloudflare Rust/WASM Alternative (CDP)",
+      "description": "Cloudflare açık kaynak hafif tarayıcı motoru (Blitz layout + Stylo CSS + V8)",
+      "memoryMode": "docker-container",
+      "containerName": "e2e-kitesurf",
+      "exitCode": 1,
+      "wallDurationMs": 47025,
+      "total": 4,
+      "passed": 2,
+      "failed": 2,
+      "userAgent": "Kitesurf/0.0.1",
+      "memory": {
+        "source": "docker-stats:e2e-kitesurf",
+        "idleMb": 362.8,
+        "avgMb": 684.2,
+        "peakMb": 838.6,
+        "totalTreePeakMb": null,
+        "ramCostMbSec": 32175,
+        "sampleCount": 134,
+        "timeline": [
+          {
+            "tMs": 353,
+            "browserMb": 362.8
+          },
+          {
+            "tMs": 704,
+            "browserMb": 362.8
+          },
+          {
+            "tMs": 1057,
+            "browserMb": 362.8
+          },
+          {
+            "tMs": 1407,
+            "browserMb": 372.8
+          },
+          {
+            "tMs": 1758,
+            "browserMb": 419.4
+          },
+          {
+            "tMs": 2109,
+            "browserMb": 560
+          },
+          {
+            "tMs": 2462,
+            "browserMb": 560.6
+          },
+          {
+            "tMs": 2813,
+            "browserMb": 565
+          },
+          {
+            "tMs": 3164,
+            "browserMb": 604.8
+          },
+          {
+            "tMs": 3515,
+            "browserMb": 618.6
+          },
+          {
+            "tMs": 3867,
+            "browserMb": 619.4
+          },
+          {
+            "tMs": 4218,
+            "browserMb": 624.7
+          },
+          {
+            "tMs": 4569,
+            "browserMb": 625.9
+          },
+          {
+            "tMs": 4922,
+            "browserMb": 627
+          },
+          {
+            "tMs": 5274,
+            "browserMb": 629.4
+          },
+          {
+            "tMs": 5626,
+            "browserMb": 630
+          },
+          {
+            "tMs": 5977,
+            "browserMb": 631.6
+          },
+          {
+            "tMs": 6328,
+            "browserMb": 631.5
+          },
+          {
+            "tMs": 6680,
+            "browserMb": 635.1
+          },
+          {
+            "tMs": 7031,
+            "browserMb": 635.1
+          },
+          {
+            "tMs": 7382,
+            "browserMb": 637.3
+          },
+          {
+            "tMs": 7734,
+            "browserMb": 670.9
+          },
+          {
+            "tMs": 8085,
+            "browserMb": 678
+          },
+          {
+            "tMs": 8438,
+            "browserMb": 685.3
+          },
+          {
+            "tMs": 8789,
+            "browserMb": 685.3
+          },
+          {
+            "tMs": 9140,
+            "browserMb": 687.5
+          },
+          {
+            "tMs": 9491,
+            "browserMb": 690.3
+          },
+          {
+            "tMs": 9842,
+            "browserMb": 639
+          },
+          {
+            "tMs": 10194,
+            "browserMb": 640.3
+          },
+          {
+            "tMs": 10546,
+            "browserMb": 642
+          },
+          {
+            "tMs": 10897,
+            "browserMb": 662.9
+          },
+          {
+            "tMs": 11247,
+            "browserMb": 668.7
+          },
+          {
+            "tMs": 11598,
+            "browserMb": 690.1
+          },
+          {
+            "tMs": 11949,
+            "browserMb": 698.1
+          },
+          {
+            "tMs": 12301,
+            "browserMb": 692.1
+          },
+          {
+            "tMs": 12652,
+            "browserMb": 707.8
+          },
+          {
+            "tMs": 13003,
+            "browserMb": 725.3
+          },
+          {
+            "tMs": 13354,
+            "browserMb": 734.8
+          },
+          {
+            "tMs": 13705,
+            "browserMb": 743
+          },
+          {
+            "tMs": 14057,
+            "browserMb": 746.9
+          },
+          {
+            "tMs": 14410,
+            "browserMb": 751.8
+          },
+          {
+            "tMs": 14760,
+            "browserMb": 753.4
+          },
+          {
+            "tMs": 15110,
+            "browserMb": 753.3
+          },
+          {
+            "tMs": 15461,
+            "browserMb": 764.7
+          },
+          {
+            "tMs": 15813,
+            "browserMb": 764.6
+          },
+          {
+            "tMs": 16164,
+            "browserMb": 776.5
+          },
+          {
+            "tMs": 16516,
+            "browserMb": 777
+          },
+          {
+            "tMs": 16867,
+            "browserMb": 788
+          },
+          {
+            "tMs": 17218,
+            "browserMb": 793.6
+          },
+          {
+            "tMs": 17570,
+            "browserMb": 798.3
+          },
+          {
+            "tMs": 17922,
+            "browserMb": 806.6
+          },
+          {
+            "tMs": 18272,
+            "browserMb": 807.3
+          },
+          {
+            "tMs": 18622,
+            "browserMb": 809.9
+          },
+          {
+            "tMs": 18973,
+            "browserMb": 815.5
+          },
+          {
+            "tMs": 19324,
+            "browserMb": 818.3
+          },
+          {
+            "tMs": 19677,
+            "browserMb": 818.4
+          },
+          {
+            "tMs": 20030,
+            "browserMb": 828.4
+          },
+          {
+            "tMs": 20381,
+            "browserMb": 827.8
+          },
+          {
+            "tMs": 20732,
+            "browserMb": 838.6
+          },
+          {
+            "tMs": 21084,
+            "browserMb": 836.5
+          },
+          {
+            "tMs": 21436,
+            "browserMb": 836.5
+          },
+          {
+            "tMs": 21787,
+            "browserMb": 836.7
+          },
+          {
+            "tMs": 22141,
+            "browserMb": 836.5
+          },
+          {
+            "tMs": 22491,
+            "browserMb": 837.1
+          },
+          {
+            "tMs": 22843,
+            "browserMb": 836.7
+          },
+          {
+            "tMs": 23196,
+            "browserMb": 837.5
+          },
+          {
+            "tMs": 23547,
+            "browserMb": 835.5
+          },
+          {
+            "tMs": 23898,
+            "browserMb": 835.5
+          },
+          {
+            "tMs": 24249,
+            "browserMb": 835.8
+          },
+          {
+            "tMs": 24600,
+            "browserMb": 747.6
+          },
+          {
+            "tMs": 24951,
+            "browserMb": 708.5
+          },
+          {
+            "tMs": 25302,
+            "browserMb": 485.2
+          },
+          {
+            "tMs": 25654,
+            "browserMb": 524.4
+          },
+          {
+            "tMs": 26006,
+            "browserMb": 525.1
+          },
+          {
+            "tMs": 26360,
+            "browserMb": 527.8
+          },
+          {
+            "tMs": 26711,
+            "browserMb": 529.7
+          },
+          {
+            "tMs": 27063,
+            "browserMb": 529.6
+          },
+          {
+            "tMs": 27415,
+            "browserMb": 531.1
+          },
+          {
+            "tMs": 27768,
+            "browserMb": 531.2
+          },
+          {
+            "tMs": 28119,
+            "browserMb": 531.9
+          },
+          {
+            "tMs": 28475,
+            "browserMb": 532.2
+          },
+          {
+            "tMs": 28827,
+            "browserMb": 531.9
+          },
+          {
+            "tMs": 29179,
+            "browserMb": 533.9
+          },
+          {
+            "tMs": 29532,
+            "browserMb": 533.2
+          },
+          {
+            "tMs": 29886,
+            "browserMb": 551.9
+          },
+          {
+            "tMs": 30242,
+            "browserMb": 583
+          },
+          {
+            "tMs": 30596,
+            "browserMb": 584
+          },
+          {
+            "tMs": 30946,
+            "browserMb": 583.7
+          },
+          {
+            "tMs": 31297,
+            "browserMb": 584.7
+          },
+          {
+            "tMs": 31648,
+            "browserMb": 585.2
+          },
+          {
+            "tMs": 32000,
+            "browserMb": 585.5
+          },
+          {
+            "tMs": 32350,
+            "browserMb": 614
+          },
+          {
+            "tMs": 32704,
+            "browserMb": 615.2
+          },
+          {
+            "tMs": 33056,
+            "browserMb": 617.5
+          },
+          {
+            "tMs": 33409,
+            "browserMb": 639.1
+          },
+          {
+            "tMs": 33761,
+            "browserMb": 645.2
+          },
+          {
+            "tMs": 34114,
+            "browserMb": 674.4
+          },
+          {
+            "tMs": 34465,
+            "browserMb": 680.4
+          },
+          {
+            "tMs": 34816,
+            "browserMb": 690.6
+          },
+          {
+            "tMs": 35168,
+            "browserMb": 711.2
+          },
+          {
+            "tMs": 35523,
+            "browserMb": 723.1
+          },
+          {
+            "tMs": 35874,
+            "browserMb": 729.5
+          },
+          {
+            "tMs": 36226,
+            "browserMb": 729.1
+          },
+          {
+            "tMs": 36577,
+            "browserMb": 729.1
+          },
+          {
+            "tMs": 36929,
+            "browserMb": 729.4
+          },
+          {
+            "tMs": 37280,
+            "browserMb": 729.1
+          },
+          {
+            "tMs": 37630,
+            "browserMb": 703.4
+          },
+          {
+            "tMs": 37983,
+            "browserMb": 706.4
+          },
+          {
+            "tMs": 38335,
+            "browserMb": 717.1
+          },
+          {
+            "tMs": 38687,
+            "browserMb": 716.9
+          },
+          {
+            "tMs": 39039,
+            "browserMb": 728.9
+          },
+          {
+            "tMs": 39391,
+            "browserMb": 728.8
+          },
+          {
+            "tMs": 39742,
+            "browserMb": 739.2
+          },
+          {
+            "tMs": 40093,
+            "browserMb": 739.5
+          },
+          {
+            "tMs": 40449,
+            "browserMb": 742.2
+          },
+          {
+            "tMs": 40801,
+            "browserMb": 752.3
+          },
+          {
+            "tMs": 41151,
+            "browserMb": 751.3
+          },
+          {
+            "tMs": 41502,
+            "browserMb": 751.1
+          },
+          {
+            "tMs": 41855,
+            "browserMb": 751.1
+          },
+          {
+            "tMs": 42206,
+            "browserMb": 751.2
+          }
+        ]
+      },
+      "tests": [
+        {
+          "title": "1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi)",
+          "status": "passed",
+          "durationMs": 42,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "2. Public UI Validation & Accessibility Feedback (OpenNG)",
+          "status": "passed",
+          "durationMs": 1544,
+          "userAgent": "Kitesurf/0.0.1",
+          "error": null
+        },
+        {
+          "title": "3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified",
+          "status": "failed",
+          "durationMs": 21786,
+          "userAgent": null,
+          "error": "Error: expect(locator).toBeVisible() failed\n\nLocator:  getByTestId('row-APP-2026-9C2CDA')\nExpected: visible\nReceived: hidden\nTimeout:  12000ms"
+        },
+        {
+          "title": "4. Public Application -> Corporate Reject -> Public Status Verified",
+          "status": "failed",
+          "durationMs": 21790,
+          "userAgent": null,
+          "error": "Error: expect(locator).toBeVisible() failed\n\nLocator:  getByTestId('row-APP-2026-DD6050')\nExpected: visible\nReceived: hidden\nTimeout:  12000ms"
+        }
+      ],
+      "stdoutTail": "      308 |     await page.getByTestId(`review-btn-${trackingCode}`).locator('button').click();\n      309 |     await expect(page.getByTestId('dialog-tracking-code')).toHaveText(trackingCode);\n      310 |\n        at /work/tests/application-workflow.spec.ts:307:59\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    reports/kitesurf-cloudflare/artifacts/application-workflow-Publi-dc85d-ct---Public-Status-Verified-kitesurf-cloudflare/test-failed-2.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────\n    reports/kitesurf-cloudflare/artifacts/application-workflow-Publi-dc85d-ct---Public-Status-Verified-kitesurf-cloudflare/test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: reports/kitesurf-cloudflare/artifacts/application-workflow-Publi-dc85d-ct---Public-Status-Verified-kitesurf-cloudflare/error-context.md\n\n  2 failed\n    [kitesurf-cloudflare] › tests/application-workflow.spec.ts:210:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified \n    [kitesurf-cloudflare] › tests/application-workflow.spec.ts:278:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 4. Public Application -> Corporate Reject -> Public Status Verified \n  2 passed (46.3s)\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "obscura-rust",
+      "label": "Obscura v0.2.7 (Rust + V8 Headless)",
+      "category": "Rust + V8 Alternative (Reddit)",
+      "description": "Rust + V8 ile yazılmış hafif headless browser, Playwright connectOverCDP üzerinden",
+      "memoryMode": "docker-container",
+      "containerName": "e2e-obscura",
+      "exitCode": 1,
+      "wallDurationMs": 34013,
+      "total": 4,
+      "passed": 2,
+      "failed": 2,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+      "memory": {
+        "source": "docker-stats:e2e-obscura",
+        "idleMb": 3.7,
+        "avgMb": 68.7,
+        "peakMb": 79.8,
+        "totalTreePeakMb": null,
+        "ramCostMbSec": 2337,
+        "sampleCount": 97,
+        "timeline": [
+          {
+            "tMs": 352,
+            "browserMb": 3.7
+          },
+          {
+            "tMs": 703,
+            "browserMb": 3.7
+          },
+          {
+            "tMs": 1054,
+            "browserMb": 3.9
+          },
+          {
+            "tMs": 1405,
+            "browserMb": 42.2
+          },
+          {
+            "tMs": 1756,
+            "browserMb": 44.4
+          },
+          {
+            "tMs": 2108,
+            "browserMb": 47.8
+          },
+          {
+            "tMs": 2460,
+            "browserMb": 48.9
+          },
+          {
+            "tMs": 2813,
+            "browserMb": 49
+          },
+          {
+            "tMs": 3164,
+            "browserMb": 52.5
+          },
+          {
+            "tMs": 3515,
+            "browserMb": 59.5
+          },
+          {
+            "tMs": 3866,
+            "browserMb": 62.6
+          },
+          {
+            "tMs": 4217,
+            "browserMb": 63.6
+          },
+          {
+            "tMs": 4568,
+            "browserMb": 65.9
+          },
+          {
+            "tMs": 4919,
+            "browserMb": 66.2
+          },
+          {
+            "tMs": 5270,
+            "browserMb": 65.8
+          },
+          {
+            "tMs": 5621,
+            "browserMb": 66.6
+          },
+          {
+            "tMs": 5973,
+            "browserMb": 76.8
+          },
+          {
+            "tMs": 6325,
+            "browserMb": 74.5
+          },
+          {
+            "tMs": 6677,
+            "browserMb": 74.3
+          },
+          {
+            "tMs": 7030,
+            "browserMb": 74.8
+          },
+          {
+            "tMs": 7381,
+            "browserMb": 74.8
+          },
+          {
+            "tMs": 7732,
+            "browserMb": 75.6
+          },
+          {
+            "tMs": 8084,
+            "browserMb": 77.6
+          },
+          {
+            "tMs": 8436,
+            "browserMb": 77.6
+          },
+          {
+            "tMs": 8789,
+            "browserMb": 76.7
+          },
+          {
+            "tMs": 9140,
+            "browserMb": 76.6
+          },
+          {
+            "tMs": 9492,
+            "browserMb": 77.7
+          },
+          {
+            "tMs": 9843,
+            "browserMb": 78.6
+          },
+          {
+            "tMs": 10196,
+            "browserMb": 78.5
+          },
+          {
+            "tMs": 10547,
+            "browserMb": 73.2
+          },
+          {
+            "tMs": 10900,
+            "browserMb": 75.4
+          },
+          {
+            "tMs": 11253,
+            "browserMb": 75.2
+          },
+          {
+            "tMs": 11604,
+            "browserMb": 76.1
+          },
+          {
+            "tMs": 11957,
+            "browserMb": 76.2
+          },
+          {
+            "tMs": 12313,
+            "browserMb": 75.8
+          },
+          {
+            "tMs": 12667,
+            "browserMb": 78
+          },
+          {
+            "tMs": 13018,
+            "browserMb": 77.1
+          },
+          {
+            "tMs": 13370,
+            "browserMb": 77.1
+          },
+          {
+            "tMs": 13721,
+            "browserMb": 77.8
+          },
+          {
+            "tMs": 14072,
+            "browserMb": 79.5
+          },
+          {
+            "tMs": 14425,
+            "browserMb": 78.8
+          },
+          {
+            "tMs": 14775,
+            "browserMb": 79.7
+          },
+          {
+            "tMs": 15126,
+            "browserMb": 74
+          },
+          {
+            "tMs": 15476,
+            "browserMb": 74
+          },
+          {
+            "tMs": 15829,
+            "browserMb": 74.5
+          },
+          {
+            "tMs": 16180,
+            "browserMb": 75
+          },
+          {
+            "tMs": 16533,
+            "browserMb": 75
+          },
+          {
+            "tMs": 16888,
+            "browserMb": 75.3
+          },
+          {
+            "tMs": 17245,
+            "browserMb": 79.8
+          },
+          {
+            "tMs": 17599,
+            "browserMb": 79.4
+          },
+          {
+            "tMs": 17950,
+            "browserMb": 47.9
+          },
+          {
+            "tMs": 18301,
+            "browserMb": 65.5
+          },
+          {
+            "tMs": 18652,
+            "browserMb": 62.7
+          },
+          {
+            "tMs": 19003,
+            "browserMb": 62.7
+          },
+          {
+            "tMs": 19355,
+            "browserMb": 64.8
+          },
+          {
+            "tMs": 19707,
+            "browserMb": 72.4
+          },
+          {
+            "tMs": 20060,
+            "browserMb": 65.7
+          },
+          {
+            "tMs": 20417,
+            "browserMb": 65.8
+          },
+          {
+            "tMs": 20768,
+            "browserMb": 66.7
+          },
+          {
+            "tMs": 21120,
+            "browserMb": 67
+          },
+          {
+            "tMs": 21472,
+            "browserMb": 61.5
+          },
+          {
+            "tMs": 21823,
+            "browserMb": 76.6
+          },
+          {
+            "tMs": 22174,
+            "browserMb": 73.9
+          },
+          {
+            "tMs": 22527,
+            "browserMb": 71.2
+          },
+          {
+            "tMs": 22881,
+            "browserMb": 71.5
+          },
+          {
+            "tMs": 23232,
+            "browserMb": 71.5
+          },
+          {
+            "tMs": 23583,
+            "browserMb": 75.2
+          },
+          {
+            "tMs": 23935,
+            "browserMb": 73.7
+          },
+          {
+            "tMs": 24288,
+            "browserMb": 73.2
+          },
+          {
+            "tMs": 24644,
+            "browserMb": 74.3
+          },
+          {
+            "tMs": 24996,
+            "browserMb": 75.4
+          },
+          {
+            "tMs": 25347,
+            "browserMb": 76.1
+          },
+          {
+            "tMs": 25698,
+            "browserMb": 76.3
+          },
+          {
+            "tMs": 26054,
+            "browserMb": 71.3
+          },
+          {
+            "tMs": 26406,
+            "browserMb": 71.4
+          },
+          {
+            "tMs": 26758,
+            "browserMb": 71.2
+          },
+          {
+            "tMs": 27111,
+            "browserMb": 72.2
+          },
+          {
+            "tMs": 27463,
+            "browserMb": 72.8
+          },
+          {
+            "tMs": 27819,
+            "browserMb": 72.4
+          },
+          {
+            "tMs": 28171,
+            "browserMb": 73.6
+          },
+          {
+            "tMs": 28523,
+            "browserMb": 74.1
+          },
+          {
+            "tMs": 28872,
+            "browserMb": 74.1
+          },
+          {
+            "tMs": 29223,
+            "browserMb": 75.2
+          },
+          {
+            "tMs": 29575,
+            "browserMb": 76.7
+          },
+          {
+            "tMs": 29928,
+            "browserMb": 70.7
+          },
+          {
+            "tMs": 30282,
+            "browserMb": 71.9
+          },
+          {
+            "tMs": 30634,
+            "browserMb": 71.9
+          },
+          {
+            "tMs": 30985,
+            "browserMb": 71.9
+          },
+          {
+            "tMs": 31337,
+            "browserMb": 72.5
+          },
+          {
+            "tMs": 31692,
+            "browserMb": 73.5
+          },
+          {
+            "tMs": 32044,
+            "browserMb": 73.6
+          },
+          {
+            "tMs": 32397,
+            "browserMb": 74.6
+          },
+          {
+            "tMs": 32748,
+            "browserMb": 75.1
+          },
+          {
+            "tMs": 33100,
+            "browserMb": 75.4
+          },
+          {
+            "tMs": 33454,
+            "browserMb": 78.6
+          },
+          {
+            "tMs": 33806,
+            "browserMb": 70
+          }
+        ]
+      },
+      "tests": [
+        {
+          "title": "1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi)",
+          "status": "passed",
+          "durationMs": 39,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "2. Public UI Validation & Accessibility Feedback (OpenNG)",
+          "status": "passed",
+          "durationMs": 1064,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+          "error": null
+        },
+        {
+          "title": "3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified",
+          "status": "failed",
+          "durationMs": 15648,
+          "userAgent": null,
+          "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.p-datepicker-hour-picker button').first()\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found"
+        },
+        {
+          "title": "4. Public Application -> Corporate Reject -> Public Status Verified",
+          "status": "failed",
+          "durationMs": 15634,
+          "userAgent": null,
+          "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.p-datepicker-hour-picker button').first()\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found"
+        }
+      ],
+      "stdoutTail": "      80 |   const hourInc = page.locator('.p-datepicker-hour-picker button').first();\n    > 81 |   await expect(hourInc).toBeVisible();\n         |                         ^\n      82 |   await hourInc.click();\n      83 |   const startDayCell = page\n      84 |     .locator('.p-datepicker-calendar td:not(.p-datepicker-other-month)')\n        at fillPublicApplicationForm (/work/tests/application-workflow.spec.ts:81:25)\n        at /work/tests/application-workflow.spec.ts:282:26\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    reports/obscura-rust/artifacts/application-workflow-Publi-dc85d-ct---Public-Status-Verified-obscura-rust/test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: reports/obscura-rust/artifacts/application-workflow-Publi-dc85d-ct---Public-Status-Verified-obscura-rust/error-context.md\n\n  2 failed\n    [obscura-rust] › tests/application-workflow.spec.ts:210:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified \n    [obscura-rust] › tests/application-workflow.spec.ts:278:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 4. Public Application -> Corporate Reject -> Public Status Verified \n  2 passed (33.3s)\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "lightpanda-zig",
+      "label": "Lightpanda 1.0.6 (Zig + V8 Headless)",
+      "category": "Zig + V8 Alternative (Reddit / HN)",
+      "description": "Zig + V8 ile yazılmış, minimal layout/grafik pipeline ultra-hafif CDP tarayıcı",
+      "memoryMode": "docker-container",
+      "containerName": "e2e-lightpanda",
+      "exitCode": 1,
+      "wallDurationMs": 54978,
+      "total": 4,
+      "passed": 2,
+      "failed": 2,
+      "userAgent": "Lightpanda/1.0",
+      "memory": {
+        "source": "docker-stats:e2e-lightpanda",
+        "idleMb": 2.9,
+        "avgMb": 49.2,
+        "peakMb": 59.8,
+        "totalTreePeakMb": null,
+        "ramCostMbSec": 2705,
+        "sampleCount": 156,
+        "timeline": [
+          {
+            "tMs": 354,
+            "browserMb": 2.9
+          },
+          {
+            "tMs": 704,
+            "browserMb": 2.9
+          },
+          {
+            "tMs": 1057,
+            "browserMb": 2.9
+          },
+          {
+            "tMs": 1408,
+            "browserMb": 49.3
+          },
+          {
+            "tMs": 1759,
+            "browserMb": 49.2
+          },
+          {
+            "tMs": 2110,
+            "browserMb": 37.8
+          },
+          {
+            "tMs": 2461,
+            "browserMb": 56.1
+          },
+          {
+            "tMs": 2813,
+            "browserMb": 56.9
+          },
+          {
+            "tMs": 3165,
+            "browserMb": 59.8
+          },
+          {
+            "tMs": 3517,
+            "browserMb": 59.5
+          },
+          {
+            "tMs": 3872,
+            "browserMb": 58.9
+          },
+          {
+            "tMs": 4223,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 4574,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 4926,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 5278,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 5630,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 5983,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 6335,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 6687,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 7041,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 7396,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 7750,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 8102,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 8454,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 8807,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 9162,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 9513,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 9867,
+            "browserMb": 58.9
+          },
+          {
+            "tMs": 10223,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 10576,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 10929,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 11280,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 11631,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 11985,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 12335,
+            "browserMb": 58.9
+          },
+          {
+            "tMs": 12686,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 13038,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 13390,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 13743,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 14094,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 14446,
+            "browserMb": 59
+          },
+          {
+            "tMs": 14798,
+            "browserMb": 58.9
+          },
+          {
+            "tMs": 15153,
+            "browserMb": 59
+          },
+          {
+            "tMs": 15505,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 15856,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 16210,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 16561,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 16914,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 17267,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 17620,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 17972,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 18329,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 18680,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 19034,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 19385,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 19737,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 20090,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 20443,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 20799,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 21150,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 21502,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 21855,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 22208,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 22559,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 22911,
+            "browserMb": 58.7
+          },
+          {
+            "tMs": 23262,
+            "browserMb": 24
+          },
+          {
+            "tMs": 23616,
+            "browserMb": 23.3
+          },
+          {
+            "tMs": 23968,
+            "browserMb": 23.3
+          },
+          {
+            "tMs": 24321,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 24673,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 25025,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 25376,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 25727,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 26080,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 26431,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 26785,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 27138,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 27491,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 27845,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 28201,
+            "browserMb": 23.1
+          },
+          {
+            "tMs": 28551,
+            "browserMb": 10.6
+          },
+          {
+            "tMs": 28902,
+            "browserMb": 54.6
+          },
+          {
+            "tMs": 29254,
+            "browserMb": 53.4
+          },
+          {
+            "tMs": 29605,
+            "browserMb": 56.3
+          },
+          {
+            "tMs": 29957,
+            "browserMb": 57.4
+          },
+          {
+            "tMs": 30309,
+            "browserMb": 57
+          },
+          {
+            "tMs": 30661,
+            "browserMb": 56.8
+          },
+          {
+            "tMs": 31014,
+            "browserMb": 56.6
+          },
+          {
+            "tMs": 31366,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 31717,
+            "browserMb": 56.8
+          },
+          {
+            "tMs": 32073,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 32428,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 32784,
+            "browserMb": 56.8
+          },
+          {
+            "tMs": 33139,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 33490,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 33846,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 34197,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 34553,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 34906,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 35258,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 35611,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 35964,
+            "browserMb": 56.7
+          },
+          {
+            "tMs": 36317,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 36668,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 37023,
+            "browserMb": 56.8
+          },
+          {
+            "tMs": 37380,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 37736,
+            "browserMb": 56.5
+          },
+          {
+            "tMs": 38089,
+            "browserMb": 56.8
+          },
+          {
+            "tMs": 38444,
+            "browserMb": 56.8
+          },
+          {
+            "tMs": 38799,
+            "browserMb": 56.6
+          },
+          {
+            "tMs": 39150,
+            "browserMb": 56.8
+          },
+          {
+            "tMs": 39501,
+            "browserMb": 56.8
+          },
+          {
+            "tMs": 39855,
+            "browserMb": 56.6
+          },
+          {
+            "tMs": 40208,
+            "browserMb": 56.6
+          },
+          {
+            "tMs": 40561,
+            "browserMb": 56.6
+          },
+          {
+            "tMs": 40911,
+            "browserMb": 56.6
+          },
+          {
+            "tMs": 41264,
+            "browserMb": 56.8
+          },
+          {
+            "tMs": 41619,
+            "browserMb": 56.6
+          },
+          {
+            "tMs": 41975,
+            "browserMb": 56.6
+          },
+          {
+            "tMs": 42329,
+            "browserMb": 56.6
+          }
+        ]
+      },
+      "tests": [
+        {
+          "title": "1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi)",
+          "status": "passed",
+          "durationMs": 51,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "2. Public UI Validation & Accessibility Feedback (OpenNG)",
+          "status": "passed",
+          "durationMs": 852,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified",
+          "status": "failed",
+          "durationMs": 21179,
+          "userAgent": null,
+          "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#sector')\n    - locator resolved to <input pc60=\"\" pc61=\"\" value=\"\" data-p=\"\" type=\"text\" id=\"sector\" pinputtext=\"\" name=\"sector\" role=\"combobox\" autofocus=\"true\" autocomplete=\"off\" aria-expanded=\"false\" data-pc-section=\"root\" aria-autocomplete=\"list\" data-pc-name=\"pcinputtext\" data-pc-extend=\"inputtext\" placeholder=\"Yazın veya seçin\" class=\"p-autocomplete-input p-component p-inputtext\"/>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable"
+        },
+        {
+          "title": "4. Public Application -> Corporate Reject -> Public Status Verified",
+          "status": "failed",
+          "durationMs": 21189,
+          "userAgent": null,
+          "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#sector')\n    - locator resolved to <input pc60=\"\" pc61=\"\" value=\"\" data-p=\"\" type=\"text\" id=\"sector\" pinputtext=\"\" name=\"sector\" role=\"combobox\" autofocus=\"true\" autocomplete=\"off\" aria-expanded=\"false\" data-pc-section=\"root\" aria-autocomplete=\"list\" data-pc-name=\"pcinputtext\" data-pc-extend=\"inputtext\" placeholder=\"Yazın veya seçin\" class=\"p-autocomplete-input p-component p-inputtext\"/>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable"
+        }
+      ],
+      "stdoutTail": "      64 |   const sectorInput = page.locator('#sector');\n    > 65 |   await sectorInput.click();\n         |                     ^\n      66 |   await sectorInput.fill(opts.sectorQuery);\n      67 |   await page.getByRole('option', { name: opts.sectorOption }).first().click();\n      68 |\n        at fillPublicApplicationForm (/work/tests/application-workflow.spec.ts:65:21)\n        at /work/tests/application-workflow.spec.ts:282:26\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    reports/lightpanda-zig/artifacts/application-workflow-Publi-dc85d-ct---Public-Status-Verified-lightpanda-zig/test-failed-2.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: reports/lightpanda-zig/artifacts/application-workflow-Publi-dc85d-ct---Public-Status-Verified-lightpanda-zig/error-context.md\n\n  2 failed\n    [lightpanda-zig] › tests/application-workflow.spec.ts:210:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified \n    [lightpanda-zig] › tests/application-workflow.spec.ts:278:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 4. Public Application -> Corporate Reject -> Public Status Verified \n  2 passed (54.3s)\n",
+      "stderrTail": ""
+    },
+    {
+      "id": "oxibrowser-rust",
+      "label": "OxiBrowser v0.28.0 (%100 Saf Rust, boa_engine)",
+      "category": "Pure Rust Alternative (No V8, CDP)",
+      "description": "V8 olmadan %100 saf Rust (boa_engine JS + html5ever + Stylo/Taffy) CDP tarayıcı",
+      "memoryMode": "docker-container",
+      "containerName": "e2e-oxibrowser",
+      "exitCode": 1,
+      "wallDurationMs": 2013,
+      "total": 4,
+      "passed": 1,
+      "failed": 3,
+      "userAgent": "OxiBrowser/0.28.0",
+      "memory": {
+        "source": "docker-stats:e2e-oxibrowser",
+        "idleMb": 8.8,
+        "avgMb": 9.6,
+        "peakMb": 10.4,
+        "totalTreePeakMb": null,
+        "ramCostMbSec": 19,
+        "sampleCount": 6,
+        "timeline": [
+          {
+            "tMs": 353,
+            "browserMb": 8.8
+          },
+          {
+            "tMs": 703,
+            "browserMb": 8.8
+          },
+          {
+            "tMs": 1054,
+            "browserMb": 9.8
+          },
+          {
+            "tMs": 1405,
+            "browserMb": 9.8
+          },
+          {
+            "tMs": 1757,
+            "browserMb": 10.2
+          }
+        ]
+      },
+      "tests": [
+        {
+          "title": "1. API Health & Auth Contracts (.NET 10 PublicApi + CorporateApi)",
+          "status": "passed",
+          "durationMs": 44,
+          "userAgent": null,
+          "error": null
+        },
+        {
+          "title": "2. Public UI Validation & Accessibility Feedback (OpenNG)",
+          "status": "failed",
+          "durationMs": 1,
+          "userAgent": null,
+          "error": "Error: browserType.connectOverCDP: Protocol error (Browser.setDownloadBehavior): Browser.setDownloadBehavior not implemented\nCall log:\n  - <ws connecting> ws://oxibrowser:9222/ws\n  - <ws connected> ws://oxibrowser:9222/ws\n  - <ws disconnecting> ws://oxibrowser:9222/ws\n  - <ws disconnected> ws://oxibrowser:9222/ws code=1006 reason="
+        },
+        {
+          "title": "3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified",
+          "status": "failed",
+          "durationMs": 2,
+          "userAgent": null,
+          "error": "Error: browserType.connectOverCDP: Protocol error (Browser.setDownloadBehavior): Browser.setDownloadBehavior not implemented\nCall log:\n  - <ws connecting> ws://oxibrowser:9222/ws\n  - <ws connected> ws://oxibrowser:9222/ws\n  - <ws disconnecting> ws://oxibrowser:9222/ws\n  - <ws disconnected> ws://oxibrowser:9222/ws code=1006 reason="
+        },
+        {
+          "title": "4. Public Application -> Corporate Reject -> Public Status Verified",
+          "status": "failed",
+          "durationMs": 2,
+          "userAgent": null,
+          "error": "Error: browserType.connectOverCDP: Protocol error (Browser.setDownloadBehavior): Browser.setDownloadBehavior not implemented\nCall log:\n  - <ws connecting> ws://oxibrowser:9222/ws\n  - <ws connected> ws://oxibrowser:9222/ws\n  - <ws disconnecting> ws://oxibrowser:9222/ws\n  - <ws disconnected> ws://oxibrowser:9222/ws code=1006 reason="
+        }
+      ],
+      "stdoutTail": "       at engine-fixture.ts:77\n\n      75 |     }\n      76 |     case 'oxibrowser-rust':\n    > 77 |       return chromium.connectOverCDP(OXIBROWSER_CDP_URL, { timeout: 20_000 });\n         |                       ^\n      78 |     default:\n      79 |       throw new Error(`Desteklenmeyen harici CDP motoru: ${engine}`);\n      80 |   }\n        at connectExternalCdp (/work/tests/engine-fixture.ts:77:23)\n        at Object.base.extend.cdpBrowser.scope (/work/tests/engine-fixture.ts:97:29)\n\n    Error Context: reports/oxibrowser-rust/artifacts/application-workflow-Publi-dc85d-ct---Public-Status-Verified-oxibrowser-rust/error-context.md\n\n  3 failed\n    [oxibrowser-rust] › tests/application-workflow.spec.ts:194:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 2. Public UI Validation & Accessibility Feedback (OpenNG) \n    [oxibrowser-rust] › tests/application-workflow.spec.ts:210:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 3. Full OpenNG Form + Upload -> Corporate Approve -> Public Status Verified \n    [oxibrowser-rust] › tests/application-workflow.spec.ts:278:3 › Public -> Corporate .NET 10 + OpenNG E2E Suite › 4. Public Application -> Corporate Reject -> Public Status Verified \n  1 passed (1.4s)\n",
+      "stderrTail": ""
+    }
+  ]
+}
