@@ -2,6 +2,9 @@ import dns from 'node:dns/promises';
 import { test as base, chromium, expect, Browser, BrowserContext, Page } from '@playwright/test';
 
 const ENGINE = process.env.TEST_ENGINE || 'playwright-recommended';
+const TEST_WORKERS = Math.max(1, Number(process.env.TEST_WORKERS || '1') || 1);
+const IS_PARALLEL = TEST_WORKERS > 1;
+
 const OBSCURA_CDP_URL =
   process.env.OBSCURA_CDP_URL ||
   'ws://obscura:9222/devtools/browser?token=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
@@ -82,10 +85,12 @@ async function connectExternalCdp(engine: string): Promise<Browser> {
 
 export interface EngineFixtures {
   engineName: string;
+  workerCount: number;
 }
 
 export const test = base.extend<EngineFixtures, { cdpBrowser: Browser | null }>({
   engineName: [ENGINE, { option: true }],
+  workerCount: [TEST_WORKERS, { option: true }],
 
   cdpBrowser: [
     async ({}, use) => {
@@ -104,7 +109,7 @@ export const test = base.extend<EngineFixtures, { cdpBrowser: Browser | null }>(
     { scope: 'worker' }
   ],
 
-  context: async ({ browser, cdpBrowser, contextOptions }, use) => {
+  context: async ({ browser, cdpBrowser, contextOptions }, use, testInfo) => {
     if (!IS_EXTERNAL_CDP) {
       const ctx = await browser.newContext(contextOptions);
       try {
@@ -126,12 +131,14 @@ export const test = base.extend<EngineFixtures, { cdpBrowser: Browser | null }>(
         viewport: { width: 1440, height: 900 }
       });
       createdOwnContext = true;
+      testInfo.annotations.push({ type: 'cdpIsolation', description: 'isolated-context' });
     } catch {
       const existing = cdpBrowser.contexts()[0];
       if (!existing) {
         throw new Error(`${ENGINE} CDP üzerinde yeni veya mevcut BrowserContext alınamadı.`);
       }
       ctx = existing;
+      testInfo.annotations.push({ type: 'cdpIsolation', description: 'shared-context' });
     }
 
     try {
@@ -148,7 +155,13 @@ export const test = base.extend<EngineFixtures, { cdpBrowser: Browser | null }>(
     if (IS_EXTERNAL_CDP) {
       try {
         page = await context.newPage();
-      } catch {
+      } catch (err) {
+        if (IS_PARALLEL) {
+          const msg = err instanceof Error ? err.message : String(err);
+          throw new Error(
+            `${ENGINE} paralel modda (w=${TEST_WORKERS}) izole sekme (newPage) açamadı; tek sekme paylaşımı reddedildi: ${msg}`
+          );
+        }
         const existing = context.pages()[0];
         if (!existing) {
           throw new Error(`${ENGINE} CDP üzerinde yeni veya mevcut Page açılamadı.`);

@@ -1,0 +1,1399 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E2E Paralel Yük & Ölçeklenebilirlik Raporu (12 Senaryo)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.5; }
+    header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid #334155; padding: 2rem 1.5rem; }
+    .container { max-width: 1460px; margin: 0 auto; padding: 1.5rem; }
+    header h1 { margin: 0 0 0.4rem; font-size: 1.7rem; color: #f8fafc; }
+    .muted { color: #94a3b8; font-size: 0.82rem; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.25rem; margin-bottom: 1.5rem; overflow-x: auto; }
+    .engine-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.9rem; }
+    .engine-head h2 { margin: 0; font-size: 1.2rem; color: #f8fafc; }
+    .kpi-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 0.25rem 0.65rem; font-size: 0.82rem; color: #cbd5e1; }
+    .w-pill { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 6px; font-weight: 700; font-size: 0.78rem; background: #0f172a; border: 1px solid #475569; color: #e2e8f0; }
+    .w-pill.w-1 { border-color: #64748b; color: #cbd5e1; }
+    .w-pill.w-2 { border-color: #0ea5e9; color: #7dd3fc; }
+    .w-pill.w-4 { border-color: #8b5cf6; color: #c4b5fd; }
+    .w-pill.w-6 { border-color: #f59e0b; color: #fde68a; }
+    .w-pill.w-8 { border-color: #ef4444; color: #fca5a5; }
+    .bar { width: 120px; height: 7px; background: #0f172a; border-radius: 999px; overflow: hidden; margin: 0.25rem 0; border: 1px solid #334155; }
+    .fill { height: 100%; border-radius: 999px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.68rem 0.6rem; border-bottom: 1px solid #334155; vertical-align: top; }
+    th { color: #94a3b8; font-weight: 600; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: #7dd3fc; }
+    a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .badge { display: inline-block; padding: 0.18rem 0.52rem; border-radius: 999px; font-weight: 700; font-size: 0.73rem; }
+    .badge.pass { background: #14532d; color: #86efac; }
+    .badge.partial { background: #713f12; color: #fde047; }
+    .badge.fail { background: #7f1d1d; color: #fca5a5; }
+    .method-note { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1rem; font-size: 0.84rem; color: #cbd5e1; }
+    pre.err { margin: 0; white-space: pre-wrap; word-break: break-word; background: #0f172a; border: 1px solid #7f1d1d; border-radius: 8px; padding: 0.5rem; color: #fecaca; font-size: 0.75rem; max-width: 460px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="padding: 0;">
+      <h1>E2E Paralel Yük &amp; Ölçeklenebilirlik Raporu (12 Ağır Senaryo × [w=1, w=2, w=4, w=6])</h1>
+      <p class="muted">Donanım: 10 vCPU · 7.75 GiB RAM (arm64) • .NET 10 + PostgreSQL 16 + 2x Angular 22 OpenNG • Oluşturulma: 2026-11-30T14:07:49.524Z</p>
+    </div>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h2 style="margin-top:0;">Tüm Koşular — Paralel Yük Kıyaslama Matrisi</h2>
+      <div class="method-note">
+        <strong>Metodoloji:</strong> Her koşu öncesinde PostgreSQL test kayıtları temizlenerek 2 tohum kaydına döndürülür. Yerel Playwright motorlarında her <code>250 ms</code> gerçek fiziksel bellek (<code>Linux PSS /proc/&lt;pid&gt;/smaps_rollup</code> — paralel worker'lar arası paylaşılan kütüphaneler çift sayılmaz) ve cgroup CPU% ölçülür; ham <code>RSS Peak</code> ayrıca raporlanır. Harici CDP konteynerlerinde Docker Engine API (<code>usage - inactive_file</code>) kullanılır.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Motor</th>
+            <th>Workers</th>
+            <th>Sonuç</th>
+            <th>Duvar Süresi &amp; Hızlanma</th>
+            <th>Throughput &amp; P95</th>
+            <th>Fiziksel Peak RAM</th>
+            <th>Ağaç Peak &amp; CPU</th>
+            <th>RAM Maliyeti</th>
+            <th>Detay</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>
+            <strong>Playwright Önerilen (chromium-headless-shell)</strong><br />
+            <small class="muted">Playwright Built-in (Recommended CI)</small>
+          </td>
+          <td><span class="w-pill w-1">w=1</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>107.33 sn</strong>
+            <div class="bar"><div class="fill" style="width:62%;background:#38bdf8;"></div></div>
+            <small class="muted">1.00× (100% verim)</small>
+          </td>
+          <td>
+            <strong>6.7 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:32%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 9.0 sn</small>
+          </td>
+          <td>
+            <strong>395.2 MiB</strong>
+            <div class="bar"><div class="fill" style="width:11%;background:#22c55e;"></div></div>
+            <small class="muted">Ort: 327.8 MiB · RSS Peak: 716.3 MiB</small>
+          </td>
+          <td>
+            <strong>650.1 MiB</strong><br />
+            <small class="muted">CPU Peak: 293%</small>
+          </td>
+          <td>
+            <strong>35.183 MiB·sn</strong><br />
+            <small class="muted">2.932 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-recommended-w1/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright Önerilen (chromium-headless-shell)</strong><br />
+            <small class="muted">Playwright Built-in (Recommended CI)</small>
+          </td>
+          <td><span class="w-pill w-2">w=2</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>56.74 sn</strong>
+            <div class="bar"><div class="fill" style="width:33%;background:#38bdf8;"></div></div>
+            <small class="muted">1.89× (95% verim)</small>
+          </td>
+          <td>
+            <strong>12.7 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:61%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 9.6 sn</small>
+          </td>
+          <td>
+            <strong>691.3 MiB</strong>
+            <div class="bar"><div class="fill" style="width:20%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 473.1 MiB · RSS Peak: 1346.9 MiB</small>
+          </td>
+          <td>
+            <strong>1035.1 MiB</strong><br />
+            <small class="muted">CPU Peak: 560%</small>
+          </td>
+          <td>
+            <strong>26.844 MiB·sn</strong><br />
+            <small class="muted">2.237 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-recommended-w2/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright Önerilen (chromium-headless-shell)</strong><br />
+            <small class="muted">Playwright Built-in (Recommended CI)</small>
+          </td>
+          <td><span class="w-pill w-4">w=4</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>34.37 sn</strong>
+            <div class="bar"><div class="fill" style="width:20%;background:#38bdf8;"></div></div>
+            <small class="muted">3.12× (78% verim)</small>
+          </td>
+          <td>
+            <strong>20.9 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:100%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 11.5 sn</small>
+          </td>
+          <td>
+            <strong>1022.9 MiB</strong>
+            <div class="bar"><div class="fill" style="width:29%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 758.3 MiB · RSS Peak: 2442.6 MiB</small>
+          </td>
+          <td>
+            <strong>1619.7 MiB</strong><br />
+            <small class="muted">CPU Peak: 839%</small>
+          </td>
+          <td>
+            <strong>26.065 MiB·sn</strong><br />
+            <small class="muted">2.172 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-recommended-w4/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright Önerilen (chromium-headless-shell)</strong><br />
+            <small class="muted">Playwright Built-in (Recommended CI)</small>
+          </td>
+          <td><span class="w-pill w-6">w=6</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>36.24 sn</strong>
+            <div class="bar"><div class="fill" style="width:21%;background:#38bdf8;"></div></div>
+            <small class="muted">2.96× (49% verim)</small>
+          </td>
+          <td>
+            <strong>19.9 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:95%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 19.6 sn</small>
+          </td>
+          <td>
+            <strong>1404.3 MiB</strong>
+            <div class="bar"><div class="fill" style="width:40%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 1022.1 MiB · RSS Peak: 3658.5 MiB</small>
+          </td>
+          <td>
+            <strong>2254.6 MiB</strong><br />
+            <small class="muted">CPU Peak: 954%</small>
+          </td>
+          <td>
+            <strong>37.046 MiB·sn</strong><br />
+            <small class="muted">3.087 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-recommended-w6/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Tam Chromium (channel: chromium)</strong><br />
+            <small class="muted">Playwright Bundled Full Engine</small>
+          </td>
+          <td><span class="w-pill w-1">w=1</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>118.27 sn</strong>
+            <div class="bar"><div class="fill" style="width:68%;background:#38bdf8;"></div></div>
+            <small class="muted">1.00× (100% verim)</small>
+          </td>
+          <td>
+            <strong>6.1 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:29%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 12.8 sn</small>
+          </td>
+          <td>
+            <strong>677.3 MiB</strong>
+            <div class="bar"><div class="fill" style="width:19%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 491.9 MiB · RSS Peak: 1277.5 MiB</small>
+          </td>
+          <td>
+            <strong>921.5 MiB</strong><br />
+            <small class="muted">CPU Peak: 436%</small>
+          </td>
+          <td>
+            <strong>58.177 MiB·sn</strong><br />
+            <small class="muted">4.848 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/chromium-full-w1/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Tam Chromium (channel: chromium)</strong><br />
+            <small class="muted">Playwright Bundled Full Engine</small>
+          </td>
+          <td><span class="w-pill w-2">w=2</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>60.55 sn</strong>
+            <div class="bar"><div class="fill" style="width:35%;background:#38bdf8;"></div></div>
+            <small class="muted">1.95× (98% verim)</small>
+          </td>
+          <td>
+            <strong>11.9 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:57%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 10.5 sn</small>
+          </td>
+          <td>
+            <strong>840.9 MiB</strong>
+            <div class="bar"><div class="fill" style="width:24%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 696.2 MiB · RSS Peak: 2355.0 MiB</small>
+          </td>
+          <td>
+            <strong>1210.2 MiB</strong><br />
+            <small class="muted">CPU Peak: 668%</small>
+          </td>
+          <td>
+            <strong>42.154 MiB·sn</strong><br />
+            <small class="muted">3.513 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/chromium-full-w2/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Tam Chromium (channel: chromium)</strong><br />
+            <small class="muted">Playwright Bundled Full Engine</small>
+          </td>
+          <td><span class="w-pill w-4">w=4</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>39.14 sn</strong>
+            <div class="bar"><div class="fill" style="width:23%;background:#38bdf8;"></div></div>
+            <small class="muted">3.02× (76% verim)</small>
+          </td>
+          <td>
+            <strong>18.4 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:88%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 13.3 sn</small>
+          </td>
+          <td>
+            <strong>1459.6 MiB</strong>
+            <div class="bar"><div class="fill" style="width:42%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 1138.3 MiB · RSS Peak: 4643.8 MiB</small>
+          </td>
+          <td>
+            <strong>2074.6 MiB</strong><br />
+            <small class="muted">CPU Peak: 817%</small>
+          </td>
+          <td>
+            <strong>44.556 MiB·sn</strong><br />
+            <small class="muted">3.713 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/chromium-full-w4/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Tam Chromium (channel: chromium)</strong><br />
+            <small class="muted">Playwright Bundled Full Engine</small>
+          </td>
+          <td><span class="w-pill w-6">w=6</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>41.34 sn</strong>
+            <div class="bar"><div class="fill" style="width:24%;background:#38bdf8;"></div></div>
+            <small class="muted">2.86× (48% verim)</small>
+          </td>
+          <td>
+            <strong>17.4 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:83%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 20.3 sn</small>
+          </td>
+          <td>
+            <strong>2122.8 MiB</strong>
+            <div class="bar"><div class="fill" style="width:61%;background:#f59e0b;"></div></div>
+            <small class="muted">Ort: 1542.7 MiB · RSS Peak: 6887.0 MiB</small>
+          </td>
+          <td>
+            <strong>2971.0 MiB</strong><br />
+            <small class="muted">CPU Peak: 961%</small>
+          </td>
+          <td>
+            <strong>63.780 MiB·sn</strong><br />
+            <small class="muted">5.315 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/chromium-full-w6/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Google Chrome Stable (channel: chrome)</strong><br />
+            <small class="muted">Official Branded Chrome (ARM64)</small>
+          </td>
+          <td><span class="w-pill w-1">w=1</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>111.41 sn</strong>
+            <div class="bar"><div class="fill" style="width:64%;background:#38bdf8;"></div></div>
+            <small class="muted">1.00× (100% verim)</small>
+          </td>
+          <td>
+            <strong>6.5 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:31%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 10.2 sn</small>
+          </td>
+          <td>
+            <strong>683.8 MiB</strong>
+            <div class="bar"><div class="fill" style="width:20%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 503.8 MiB · RSS Peak: 1317.4 MiB</small>
+          </td>
+          <td>
+            <strong>924.5 MiB</strong><br />
+            <small class="muted">CPU Peak: 384%</small>
+          </td>
+          <td>
+            <strong>56.126 MiB·sn</strong><br />
+            <small class="muted">4.677 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/google-chrome-w1/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Google Chrome Stable (channel: chrome)</strong><br />
+            <small class="muted">Official Branded Chrome (ARM64)</small>
+          </td>
+          <td><span class="w-pill w-2">w=2</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>57.32 sn</strong>
+            <div class="bar"><div class="fill" style="width:33%;background:#38bdf8;"></div></div>
+            <small class="muted">1.94× (97% verim)</small>
+          </td>
+          <td>
+            <strong>12.6 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:60%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 9.6 sn</small>
+          </td>
+          <td>
+            <strong>1028.9 MiB</strong>
+            <div class="bar"><div class="fill" style="width:30%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 724.3 MiB · RSS Peak: 2478.2 MiB</small>
+          </td>
+          <td>
+            <strong>1383.5 MiB</strong><br />
+            <small class="muted">CPU Peak: 580%</small>
+          </td>
+          <td>
+            <strong>41.520 MiB·sn</strong><br />
+            <small class="muted">3.460 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/google-chrome-w2/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Google Chrome Stable (channel: chrome)</strong><br />
+            <small class="muted">Official Branded Chrome (ARM64)</small>
+          </td>
+          <td><span class="w-pill w-4">w=4</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>39.66 sn</strong>
+            <div class="bar"><div class="fill" style="width:23%;background:#38bdf8;"></div></div>
+            <small class="muted">2.81× (70% verim)</small>
+          </td>
+          <td>
+            <strong>18.1 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:87%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 12.8 sn</small>
+          </td>
+          <td>
+            <strong>1510.2 MiB</strong>
+            <div class="bar"><div class="fill" style="width:43%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 1157.5 MiB · RSS Peak: 4699.7 MiB</small>
+          </td>
+          <td>
+            <strong>2094.5 MiB</strong><br />
+            <small class="muted">CPU Peak: 861%</small>
+          </td>
+          <td>
+            <strong>45.906 MiB·sn</strong><br />
+            <small class="muted">3.826 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/google-chrome-w4/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Google Chrome Stable (channel: chrome)</strong><br />
+            <small class="muted">Official Branded Chrome (ARM64)</small>
+          </td>
+          <td><span class="w-pill w-6">w=6</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>39.73 sn</strong>
+            <div class="bar"><div class="fill" style="width:23%;background:#38bdf8;"></div></div>
+            <small class="muted">2.80× (47% verim)</small>
+          </td>
+          <td>
+            <strong>18.1 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:86%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 19.5 sn</small>
+          </td>
+          <td>
+            <strong>2032.8 MiB</strong>
+            <div class="bar"><div class="fill" style="width:58%;background:#f59e0b;"></div></div>
+            <small class="muted">Ort: 1598.1 MiB · RSS Peak: 6983.7 MiB</small>
+          </td>
+          <td>
+            <strong>2840.4 MiB</strong><br />
+            <small class="muted">CPU Peak: 963%</small>
+          </td>
+          <td>
+            <strong>63.493 MiB·sn</strong><br />
+            <small class="muted">5.291 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/google-chrome-w6/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright Firefox (Gecko)</strong><br />
+            <small class="muted">Non-Chromium Full Engine (Playwright)</small>
+          </td>
+          <td><span class="w-pill w-1">w=1</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>126.16 sn</strong>
+            <div class="bar"><div class="fill" style="width:73%;background:#38bdf8;"></div></div>
+            <small class="muted">1.00× (100% verim)</small>
+          </td>
+          <td>
+            <strong>5.7 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:27%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 11.4 sn</small>
+          </td>
+          <td>
+            <strong>866.0 MiB</strong>
+            <div class="bar"><div class="fill" style="width:25%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 663.0 MiB · RSS Peak: 1198.1 MiB</small>
+          </td>
+          <td>
+            <strong>1091.5 MiB</strong><br />
+            <small class="muted">CPU Peak: 385%</small>
+          </td>
+          <td>
+            <strong>83.646 MiB·sn</strong><br />
+            <small class="muted">6.971 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-firefox-w1/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright Firefox (Gecko)</strong><br />
+            <small class="muted">Non-Chromium Full Engine (Playwright)</small>
+          </td>
+          <td><span class="w-pill w-2">w=2</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>76.07 sn</strong>
+            <div class="bar"><div class="fill" style="width:44%;background:#38bdf8;"></div></div>
+            <small class="muted">1.66× (83% verim)</small>
+          </td>
+          <td>
+            <strong>9.5 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:45%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 17.3 sn</small>
+          </td>
+          <td>
+            <strong>1465.7 MiB</strong>
+            <div class="bar"><div class="fill" style="width:42%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 1104.6 MiB · RSS Peak: 2255.7 MiB</small>
+          </td>
+          <td>
+            <strong>1809.9 MiB</strong><br />
+            <small class="muted">CPU Peak: 645%</small>
+          </td>
+          <td>
+            <strong>84.026 MiB·sn</strong><br />
+            <small class="muted">7.002 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-firefox-w2/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright Firefox (Gecko)</strong><br />
+            <small class="muted">Non-Chromium Full Engine (Playwright)</small>
+          </td>
+          <td><span class="w-pill w-4">w=4</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>69.20 sn</strong>
+            <div class="bar"><div class="fill" style="width:40%;background:#38bdf8;"></div></div>
+            <small class="muted">1.82× (46% verim)</small>
+          </td>
+          <td>
+            <strong>10.4 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:50%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 28.8 sn</small>
+          </td>
+          <td>
+            <strong>2368.7 MiB</strong>
+            <div class="bar"><div class="fill" style="width:68%;background:#f59e0b;"></div></div>
+            <small class="muted">Ort: 1814.7 MiB · RSS Peak: 4073.3 MiB</small>
+          </td>
+          <td>
+            <strong>2967.8 MiB</strong><br />
+            <small class="muted">CPU Peak: 802%</small>
+          </td>
+          <td>
+            <strong>125.586 MiB·sn</strong><br />
+            <small class="muted">10.466 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-firefox-w4/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright Firefox (Gecko)</strong><br />
+            <small class="muted">Non-Chromium Full Engine (Playwright)</small>
+          </td>
+          <td><span class="w-pill w-6">w=6</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>63.08 sn</strong>
+            <div class="bar"><div class="fill" style="width:36%;background:#38bdf8;"></div></div>
+            <small class="muted">2.00× (33% verim)</small>
+          </td>
+          <td>
+            <strong>11.4 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:54%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 31.7 sn</small>
+          </td>
+          <td>
+            <strong>3362.6 MiB</strong>
+            <div class="bar"><div class="fill" style="width:97%;background:#ef4444;"></div></div>
+            <small class="muted">Ort: 2528.8 MiB · RSS Peak: 5941.5 MiB</small>
+          </td>
+          <td>
+            <strong>4240.2 MiB</strong><br />
+            <small class="muted">CPU Peak: 922%</small>
+          </td>
+          <td>
+            <strong>159.512 MiB·sn</strong><br />
+            <small class="muted">13.293 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-firefox-w6/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright WebKit (Safari Engine)</strong><br />
+            <small class="muted">Non-Chromium Full Engine (Playwright)</small>
+          </td>
+          <td><span class="w-pill w-1">w=1</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>158.50 sn</strong>
+            <div class="bar"><div class="fill" style="width:92%;background:#38bdf8;"></div></div>
+            <small class="muted">1.00× (100% verim)</small>
+          </td>
+          <td>
+            <strong>4.5 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:22%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 19.7 sn</small>
+          </td>
+          <td>
+            <strong>908.9 MiB</strong>
+            <div class="bar"><div class="fill" style="width:26%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 597.2 MiB · RSS Peak: 1282.1 MiB</small>
+          </td>
+          <td>
+            <strong>1118.4 MiB</strong><br />
+            <small class="muted">CPU Peak: 639%</small>
+          </td>
+          <td>
+            <strong>94.659 MiB·sn</strong><br />
+            <small class="muted">7.888 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-webkit-w1/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright WebKit (Safari Engine)</strong><br />
+            <small class="muted">Non-Chromium Full Engine (Playwright)</small>
+          </td>
+          <td><span class="w-pill w-2">w=2</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>96.67 sn</strong>
+            <div class="bar"><div class="fill" style="width:56%;background:#38bdf8;"></div></div>
+            <small class="muted">1.64× (82% verim)</small>
+          </td>
+          <td>
+            <strong>7.5 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:36%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 16.5 sn</small>
+          </td>
+          <td>
+            <strong>1325.0 MiB</strong>
+            <div class="bar"><div class="fill" style="width:38%;background:#38bdf8;"></div></div>
+            <small class="muted">Ort: 939.8 MiB · RSS Peak: 2234.1 MiB</small>
+          </td>
+          <td>
+            <strong>1673.1 MiB</strong><br />
+            <small class="muted">CPU Peak: 753%</small>
+          </td>
+          <td>
+            <strong>90.851 MiB·sn</strong><br />
+            <small class="muted">7.571 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-webkit-w2/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright WebKit (Safari Engine)</strong><br />
+            <small class="muted">Non-Chromium Full Engine (Playwright)</small>
+          </td>
+          <td><span class="w-pill w-4">w=4</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>84.36 sn</strong>
+            <div class="bar"><div class="fill" style="width:49%;background:#38bdf8;"></div></div>
+            <small class="muted">1.88× (47% verim)</small>
+          </td>
+          <td>
+            <strong>8.5 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:41%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 29.2 sn</small>
+          </td>
+          <td>
+            <strong>2609.7 MiB</strong>
+            <div class="bar"><div class="fill" style="width:75%;background:#f59e0b;"></div></div>
+            <small class="muted">Ort: 1594.7 MiB · RSS Peak: 4267.1 MiB</small>
+          </td>
+          <td>
+            <strong>3235.2 MiB</strong><br />
+            <small class="muted">CPU Peak: 881%</small>
+          </td>
+          <td>
+            <strong>134.521 MiB·sn</strong><br />
+            <small class="muted">11.210 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-webkit-w4/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Playwright WebKit (Safari Engine)</strong><br />
+            <small class="muted">Non-Chromium Full Engine (Playwright)</small>
+          </td>
+          <td><span class="w-pill w-6">w=6</span></td>
+          <td><span class="badge pass">PASS</span><br /><small class="muted">12/12</small></td>
+          <td>
+            <strong>82.87 sn</strong>
+            <div class="bar"><div class="fill" style="width:48%;background:#38bdf8;"></div></div>
+            <small class="muted">1.91× (32% verim)</small>
+          </td>
+          <td>
+            <strong>8.7 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:41%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 41.7 sn</small>
+          </td>
+          <td>
+            <strong>3478.3 MiB</strong>
+            <div class="bar"><div class="fill" style="width:100%;background:#ef4444;"></div></div>
+            <small class="muted">Ort: 2260.9 MiB · RSS Peak: 6377.2 MiB</small>
+          </td>
+          <td>
+            <strong>4326.6 MiB</strong><br />
+            <small class="muted">CPU Peak: 950%</small>
+          </td>
+          <td>
+            <strong>187.363 MiB·sn</strong><br />
+            <small class="muted">15.614 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/playwright-webkit-w6/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Moli v1.1.28 (Rust + V8 + Stylo --realtime)</strong><br />
+            <small class="muted">Rust + V8 Alternative (CDP)</small>
+          </td>
+          <td><span class="w-pill w-1">w=1</span></td>
+          <td><span class="badge partial">PARTIAL</span><br /><small class="muted">5/12</small></td>
+          <td>
+            <strong>172.90 sn</strong>
+            <div class="bar"><div class="fill" style="width:100%;background:#38bdf8;"></div></div>
+            <small class="muted">1.00× (100% verim)</small>
+          </td>
+          <td>
+            <strong>1.7 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:8%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 17.8 sn</small>
+          </td>
+          <td>
+            <strong>215.4 MiB</strong>
+            <div class="bar"><div class="fill" style="width:6%;background:#22c55e;"></div></div>
+            <small class="muted">Ort: 174.2 MiB · RSS Peak: 215.4 MiB</small>
+          </td>
+          <td>
+            <strong>N/A</strong><br />
+            <small class="muted">CPU Peak: 141%</small>
+          </td>
+          <td>
+            <strong>30.120 MiB·sn</strong><br />
+            <small class="muted">6.024 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/moli-rust-w1/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Moli v1.1.28 (Rust + V8 + Stylo --realtime)</strong><br />
+            <small class="muted">Rust + V8 Alternative (CDP)</small>
+          </td>
+          <td><span class="w-pill w-2">w=2</span></td>
+          <td><span class="badge partial">PARTIAL</span><br /><small class="muted">10/12</small></td>
+          <td>
+            <strong>69.04 sn</strong>
+            <div class="bar"><div class="fill" style="width:40%;background:#38bdf8;"></div></div>
+            <small class="muted">2.50× (125% verim)</small>
+          </td>
+          <td>
+            <strong>8.7 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:41%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 17.4 sn</small>
+          </td>
+          <td>
+            <strong>302.0 MiB</strong>
+            <div class="bar"><div class="fill" style="width:9%;background:#22c55e;"></div></div>
+            <small class="muted">Ort: 243.9 MiB · RSS Peak: 302.0 MiB</small>
+          </td>
+          <td>
+            <strong>N/A</strong><br />
+            <small class="muted">CPU Peak: 289%</small>
+          </td>
+          <td>
+            <strong>16.840 MiB·sn</strong><br />
+            <small class="muted">1.684 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/moli-rust-w2/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Moli v1.1.28 (Rust + V8 + Stylo --realtime)</strong><br />
+            <small class="muted">Rust + V8 Alternative (CDP)</small>
+          </td>
+          <td><span class="w-pill w-4">w=4</span></td>
+          <td><span class="badge partial">PARTIAL</span><br /><small class="muted">6/12</small></td>
+          <td>
+            <strong>47.72 sn</strong>
+            <div class="bar"><div class="fill" style="width:28%;background:#38bdf8;"></div></div>
+            <small class="muted">3.62× (91% verim)</small>
+          </td>
+          <td>
+            <strong>7.5 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:36%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 18.3 sn</small>
+          </td>
+          <td>
+            <strong>443.8 MiB</strong>
+            <div class="bar"><div class="fill" style="width:13%;background:#22c55e;"></div></div>
+            <small class="muted">Ort: 338.5 MiB · RSS Peak: 443.8 MiB</small>
+          </td>
+          <td>
+            <strong>N/A</strong><br />
+            <small class="muted">CPU Peak: 552%</small>
+          </td>
+          <td>
+            <strong>16.153 MiB·sn</strong><br />
+            <small class="muted">2.692 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/moli-rust-w4/html/index.html" target="_blank">Rapor →</a></td>
+        </tr>
+
+        <tr>
+          <td>
+            <strong>Moli v1.1.28 (Rust + V8 + Stylo --realtime)</strong><br />
+            <small class="muted">Rust + V8 Alternative (CDP)</small>
+          </td>
+          <td><span class="w-pill w-6">w=6</span></td>
+          <td><span class="badge partial">PARTIAL</span><br /><small class="muted">1/12</small></td>
+          <td>
+            <strong>39.95 sn</strong>
+            <div class="bar"><div class="fill" style="width:23%;background:#38bdf8;"></div></div>
+            <small class="muted">4.33× (72% verim)</small>
+          </td>
+          <td>
+            <strong>1.5 test/dk</strong>
+            <div class="bar"><div class="fill" style="width:7%;background:#a855f7;"></div></div>
+            <small class="muted">P95: 20.2 sn</small>
+          </td>
+          <td>
+            <strong>552.4 MiB</strong>
+            <div class="bar"><div class="fill" style="width:16%;background:#22c55e;"></div></div>
+            <small class="muted">Ort: 413.4 MiB · RSS Peak: 552.4 MiB</small>
+          </td>
+          <td>
+            <strong>N/A</strong><br />
+            <small class="muted">CPU Peak: 683%</small>
+          </td>
+          <td>
+            <strong>16.513 MiB·sn</strong><br />
+            <small class="muted">16.513 MiB·sn/test</small>
+          </td>
+          <td><a href="./parallel/moli-rust-w6/html/index.html" target="_blank">Rapor →</a></td>
+        </tr></tbody>
+      </table>
+    </section>
+    
+        <section class="card">
+          <div class="engine-head">
+            <div>
+              <h2>Playwright Önerilen (chromium-headless-shell)</h2>
+              <p class="muted">Playwright varsayılan hafif headless kabuğu (Chrome for Testing headless-shell)</p>
+            </div>
+            <div class="kpi-strip">
+              <span class="chip">En Hızlı PASS: <strong>34.37 sn (w=4, 3.12×)</strong></span>
+              <span class="chip">Maks. Peak RAM (w=6): <strong>1404.3 MiB</strong></span>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Workers</th>
+                <th>Geçen</th>
+                <th>Duvar Süresi</th>
+                <th>Hızlanma (Verim)</th>
+                <th>Test Gecikmesi (Ort / P95)</th>
+                <th>Fiziksel RAM (PSS/cgroup)</th>
+                <th>Ham RSS Peak</th>
+                <th>CPU (Ort / Peak)</th>
+                <th>RAM Maliyeti</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td><span class="w-pill w-1">w=1</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>107.33 sn</strong></td>
+              <td><strong>1.00×</strong> (100%)</td>
+              <td>8.77 sn / 8.98 sn</td>
+              <td><strong>395.2 MiB</strong> <small class="muted">(Ort 327.8 MiB)</small></td>
+              <td>716.3 MiB</td>
+              <td>109% / 293%</td>
+              <td>35.183 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-2">w=2</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>56.74 sn</strong></td>
+              <td><strong>1.89×</strong> (95%)</td>
+              <td>9.20 sn / 9.58 sn</td>
+              <td><strong>691.3 MiB</strong> <small class="muted">(Ort 473.1 MiB)</small></td>
+              <td>1346.9 MiB</td>
+              <td>226% / 560%</td>
+              <td>26.844 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-4">w=4</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>34.37 sn</strong></td>
+              <td><strong>3.12×</strong> (78%)</td>
+              <td>10.87 sn / 11.51 sn</td>
+              <td><strong>1022.9 MiB</strong> <small class="muted">(Ort 758.3 MiB)</small></td>
+              <td>2442.6 MiB</td>
+              <td>553% / 839%</td>
+              <td>26.065 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-6">w=6</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>36.24 sn</strong></td>
+              <td><strong>2.96×</strong> (49%)</td>
+              <td>16.70 sn / 19.61 sn</td>
+              <td><strong>1404.3 MiB</strong> <small class="muted">(Ort 1022.1 MiB)</small></td>
+              <td>3658.5 MiB</td>
+              <td>763% / 954%</td>
+              <td>37.046 MiB·sn</td>
+            </tr></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <div class="engine-head">
+            <div>
+              <h2>Tam Chromium (channel: chromium)</h2>
+              <p class="muted">Tam Chromium motoru, headed tarayıcı ile aynı modern rendering pipeline</p>
+            </div>
+            <div class="kpi-strip">
+              <span class="chip">En Hızlı PASS: <strong>39.14 sn (w=4, 3.02×)</strong></span>
+              <span class="chip">Maks. Peak RAM (w=6): <strong>2122.8 MiB</strong></span>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Workers</th>
+                <th>Geçen</th>
+                <th>Duvar Süresi</th>
+                <th>Hızlanma (Verim)</th>
+                <th>Test Gecikmesi (Ort / P95)</th>
+                <th>Fiziksel RAM (PSS/cgroup)</th>
+                <th>Ham RSS Peak</th>
+                <th>CPU (Ort / Peak)</th>
+                <th>RAM Maliyeti</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td><span class="w-pill w-1">w=1</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>118.27 sn</strong></td>
+              <td><strong>1.00×</strong> (100%)</td>
+              <td>9.70 sn / 12.83 sn</td>
+              <td><strong>677.3 MiB</strong> <small class="muted">(Ort 491.9 MiB)</small></td>
+              <td>1277.5 MiB</td>
+              <td>132% / 436%</td>
+              <td>58.177 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-2">w=2</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>60.55 sn</strong></td>
+              <td><strong>1.95×</strong> (98%)</td>
+              <td>9.56 sn / 10.49 sn</td>
+              <td><strong>840.9 MiB</strong> <small class="muted">(Ort 696.2 MiB)</small></td>
+              <td>2355.0 MiB</td>
+              <td>286% / 668%</td>
+              <td>42.154 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-4">w=4</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>39.14 sn</strong></td>
+              <td><strong>3.02×</strong> (76%)</td>
+              <td>12.21 sn / 13.30 sn</td>
+              <td><strong>1459.6 MiB</strong> <small class="muted">(Ort 1138.3 MiB)</small></td>
+              <td>4643.8 MiB</td>
+              <td>624% / 817%</td>
+              <td>44.556 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-6">w=6</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>41.34 sn</strong></td>
+              <td><strong>2.86×</strong> (48%)</td>
+              <td>18.97 sn / 20.32 sn</td>
+              <td><strong>2122.8 MiB</strong> <small class="muted">(Ort 1542.7 MiB)</small></td>
+              <td>6887.0 MiB</td>
+              <td>796% / 961%</td>
+              <td>63.780 MiB·sn</td>
+            </tr></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <div class="engine-head">
+            <div>
+              <h2>Google Chrome Stable (channel: chrome)</h2>
+              <p class="muted">Resmi Google Chrome Stable (son kullanıcı tarayıcısı birebir eşleniği)</p>
+            </div>
+            <div class="kpi-strip">
+              <span class="chip">En Hızlı PASS: <strong>39.66 sn (w=4, 2.81×)</strong></span>
+              <span class="chip">Maks. Peak RAM (w=6): <strong>2032.8 MiB</strong></span>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Workers</th>
+                <th>Geçen</th>
+                <th>Duvar Süresi</th>
+                <th>Hızlanma (Verim)</th>
+                <th>Test Gecikmesi (Ort / P95)</th>
+                <th>Fiziksel RAM (PSS/cgroup)</th>
+                <th>Ham RSS Peak</th>
+                <th>CPU (Ort / Peak)</th>
+                <th>RAM Maliyeti</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td><span class="w-pill w-1">w=1</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>111.41 sn</strong></td>
+              <td><strong>1.00×</strong> (100%)</td>
+              <td>9.13 sn / 10.16 sn</td>
+              <td><strong>683.8 MiB</strong> <small class="muted">(Ort 503.8 MiB)</small></td>
+              <td>1317.4 MiB</td>
+              <td>150% / 384%</td>
+              <td>56.126 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-2">w=2</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>57.32 sn</strong></td>
+              <td><strong>1.94×</strong> (97%)</td>
+              <td>9.20 sn / 9.63 sn</td>
+              <td><strong>1028.9 MiB</strong> <small class="muted">(Ort 724.3 MiB)</small></td>
+              <td>2478.2 MiB</td>
+              <td>283% / 580%</td>
+              <td>41.520 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-4">w=4</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>39.66 sn</strong></td>
+              <td><strong>2.81×</strong> (70%)</td>
+              <td>12.35 sn / 12.85 sn</td>
+              <td><strong>1510.2 MiB</strong> <small class="muted">(Ort 1157.5 MiB)</small></td>
+              <td>4699.7 MiB</td>
+              <td>628% / 861%</td>
+              <td>45.906 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-6">w=6</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>39.73 sn</strong></td>
+              <td><strong>2.80×</strong> (47%)</td>
+              <td>18.30 sn / 19.48 sn</td>
+              <td><strong>2032.8 MiB</strong> <small class="muted">(Ort 1598.1 MiB)</small></td>
+              <td>6983.7 MiB</td>
+              <td>814% / 963%</td>
+              <td>63.493 MiB·sn</td>
+            </tr></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <div class="engine-head">
+            <div>
+              <h2>Playwright Firefox (Gecko)</h2>
+              <p class="muted">Playwright paketli Mozilla Firefox / Gecko motoru</p>
+            </div>
+            <div class="kpi-strip">
+              <span class="chip">En Hızlı PASS: <strong>63.08 sn (w=6, 2.00×)</strong></span>
+              <span class="chip">Maks. Peak RAM (w=6): <strong>3362.6 MiB</strong></span>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Workers</th>
+                <th>Geçen</th>
+                <th>Duvar Süresi</th>
+                <th>Hızlanma (Verim)</th>
+                <th>Test Gecikmesi (Ort / P95)</th>
+                <th>Fiziksel RAM (PSS/cgroup)</th>
+                <th>Ham RSS Peak</th>
+                <th>CPU (Ort / Peak)</th>
+                <th>RAM Maliyeti</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td><span class="w-pill w-1">w=1</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>126.16 sn</strong></td>
+              <td><strong>1.00×</strong> (100%)</td>
+              <td>10.32 sn / 11.44 sn</td>
+              <td><strong>866.0 MiB</strong> <small class="muted">(Ort 663.0 MiB)</small></td>
+              <td>1198.1 MiB</td>
+              <td>147% / 385%</td>
+              <td>83.646 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-2">w=2</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>76.07 sn</strong></td>
+              <td><strong>1.66×</strong> (83%)</td>
+              <td>12.29 sn / 17.28 sn</td>
+              <td><strong>1465.7 MiB</strong> <small class="muted">(Ort 1104.6 MiB)</small></td>
+              <td>2255.7 MiB</td>
+              <td>324% / 645%</td>
+              <td>84.026 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-4">w=4</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>69.20 sn</strong></td>
+              <td><strong>1.82×</strong> (46%)</td>
+              <td>21.81 sn / 28.78 sn</td>
+              <td><strong>2368.7 MiB</strong> <small class="muted">(Ort 1814.7 MiB)</small></td>
+              <td>4073.3 MiB</td>
+              <td>642% / 802%</td>
+              <td>125.586 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-6">w=6</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>63.08 sn</strong></td>
+              <td><strong>2.00×</strong> (33%)</td>
+              <td>29.34 sn / 31.70 sn</td>
+              <td><strong>3362.6 MiB</strong> <small class="muted">(Ort 2528.8 MiB)</small></td>
+              <td>5941.5 MiB</td>
+              <td>781% / 922%</td>
+              <td>159.512 MiB·sn</td>
+            </tr></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <div class="engine-head">
+            <div>
+              <h2>Playwright WebKit (Safari Engine)</h2>
+              <p class="muted">Playwright paketli Apple WebKit motoru</p>
+            </div>
+            <div class="kpi-strip">
+              <span class="chip">En Hızlı PASS: <strong>82.87 sn (w=6, 1.91×)</strong></span>
+              <span class="chip">Maks. Peak RAM (w=6): <strong>3478.3 MiB</strong></span>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Workers</th>
+                <th>Geçen</th>
+                <th>Duvar Süresi</th>
+                <th>Hızlanma (Verim)</th>
+                <th>Test Gecikmesi (Ort / P95)</th>
+                <th>Fiziksel RAM (PSS/cgroup)</th>
+                <th>Ham RSS Peak</th>
+                <th>CPU (Ort / Peak)</th>
+                <th>RAM Maliyeti</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td><span class="w-pill w-1">w=1</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>158.50 sn</strong></td>
+              <td><strong>1.00×</strong> (100%)</td>
+              <td>13.01 sn / 19.67 sn</td>
+              <td><strong>908.9 MiB</strong> <small class="muted">(Ort 597.2 MiB)</small></td>
+              <td>1282.1 MiB</td>
+              <td>341% / 639%</td>
+              <td>94.659 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-2">w=2</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>96.67 sn</strong></td>
+              <td><strong>1.64×</strong> (82%)</td>
+              <td>15.86 sn / 16.55 sn</td>
+              <td><strong>1325.0 MiB</strong> <small class="muted">(Ort 939.8 MiB)</small></td>
+              <td>2234.1 MiB</td>
+              <td>589% / 753%</td>
+              <td>90.851 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-4">w=4</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>84.36 sn</strong></td>
+              <td><strong>1.88×</strong> (47%)</td>
+              <td>27.35 sn / 29.23 sn</td>
+              <td><strong>2609.7 MiB</strong> <small class="muted">(Ort 1594.7 MiB)</small></td>
+              <td>4267.1 MiB</td>
+              <td>707% / 881%</td>
+              <td>134.521 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-6">w=6</span></td>
+              <td><span class="badge pass">12/12</span></td>
+              <td><strong>82.87 sn</strong></td>
+              <td><strong>1.91×</strong> (32%)</td>
+              <td>39.98 sn / 41.68 sn</td>
+              <td><strong>3478.3 MiB</strong> <small class="muted">(Ort 2260.9 MiB)</small></td>
+              <td>6377.2 MiB</td>
+              <td>768% / 950%</td>
+              <td>187.363 MiB·sn</td>
+            </tr></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <div class="engine-head">
+            <div>
+              <h2>Moli v1.1.28 (Rust + V8 + Stylo --realtime)</h2>
+              <p class="muted">Rust + V8 + html5ever + Servo Stylo, dinamik --realtime layout ile CDP sunucusu</p>
+            </div>
+            <div class="kpi-strip">
+              <span class="chip">Tam PASS yok</span>
+              <span class="chip">Maks. Peak RAM (w=6): <strong>552.4 MiB</strong></span>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Workers</th>
+                <th>Geçen</th>
+                <th>Duvar Süresi</th>
+                <th>Hızlanma (Verim)</th>
+                <th>Test Gecikmesi (Ort / P95)</th>
+                <th>Fiziksel RAM (PSS/cgroup)</th>
+                <th>Ham RSS Peak</th>
+                <th>CPU (Ort / Peak)</th>
+                <th>RAM Maliyeti</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td><span class="w-pill w-1">w=1</span></td>
+              <td><span class="badge partial">5/12</span></td>
+              <td><strong>172.90 sn</strong></td>
+              <td><strong>1.00×</strong> (100%)</td>
+              <td>14.02 sn / 17.79 sn</td>
+              <td><strong>215.4 MiB</strong> <small class="muted">(Ort 174.2 MiB)</small></td>
+              <td>215.4 MiB</td>
+              <td>43% / 141%</td>
+              <td>30.120 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-2">w=2</span></td>
+              <td><span class="badge partial">10/12</span></td>
+              <td><strong>69.04 sn</strong></td>
+              <td><strong>2.50×</strong> (125%)</td>
+              <td>10.92 sn / 17.45 sn</td>
+              <td><strong>302.0 MiB</strong> <small class="muted">(Ort 243.9 MiB)</small></td>
+              <td>302.0 MiB</td>
+              <td>123% / 289%</td>
+              <td>16.840 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-4">w=4</span></td>
+              <td><span class="badge partial">6/12</span></td>
+              <td><strong>47.72 sn</strong></td>
+              <td><strong>3.62×</strong> (91%)</td>
+              <td>13.57 sn / 18.32 sn</td>
+              <td><strong>443.8 MiB</strong> <small class="muted">(Ort 338.5 MiB)</small></td>
+              <td>443.8 MiB</td>
+              <td>159% / 552%</td>
+              <td>16.153 MiB·sn</td>
+            </tr>
+
+            <tr>
+              <td><span class="w-pill w-6">w=6</span></td>
+              <td><span class="badge partial">1/12</span></td>
+              <td><strong>39.95 sn</strong></td>
+              <td><strong>4.33×</strong> (72%)</td>
+              <td>15.25 sn / 20.24 sn</td>
+              <td><strong>552.4 MiB</strong> <small class="muted">(Ort 413.4 MiB)</small></td>
+              <td>552.4 MiB</td>
+              <td>198% / 683%</td>
+              <td>16.513 MiB·sn</td>
+            </tr></tbody>
+          </table>
+        </section>
+    
+      <section class="card">
+        <h2 style="margin-top:0;">Deneysel Harici CDP Motorları — Paralel Oturum Yoklaması (w=4)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Motor</th>
+              <th>Workers</th>
+              <th>Sonuç</th>
+              <th>Geçen</th>
+              <th>Süre</th>
+              <th>Peak RAM</th>
+              <th>İzolasyon</th>
+              <th>İlk Hata / Not</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+                  <tr>
+                    <td><strong>Cloudflare Kitesurf (Rust / Blitz + Stylo)</strong></td>
+                    <td><span class="w-pill w-4">w=4</span></td>
+                    <td><span class="badge fail">FAIL</span></td>
+                    <td>0/4</td>
+                    <td>31.08 sn</td>
+                    <td>1279.0 MiB</td>
+                    <td><code>isolated-context</code></td>
+                    <td><pre class="err">Error: expect(locator).toBeVisible() failed
+
+Locator:  getByTestId('row-APP-2026-E6B654')
+Expected: visible
+Received: hidden</pre></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>Obscura v0.2.7 (Rust + V8 Headless)</strong></td>
+                    <td><span class="w-pill w-4">w=4</span></td>
+                    <td><span class="badge fail">FAIL</span></td>
+                    <td>0/4</td>
+                    <td>18.29 sn</td>
+                    <td>314.2 MiB</td>
+                    <td><code>isolated-context</code></td>
+                    <td><pre class="err">Error: expect(locator).toBeVisible() failed
+
+Locator: locator('.p-datepicker-hour-picker button').first()
+Expected: visible
+Timeout: 12000ms</pre></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>Lightpanda 1.0.6 (Zig + V8 Headless)</strong></td>
+                    <td><span class="w-pill w-4">w=4</span></td>
+                    <td><span class="badge fail">FAIL</span></td>
+                    <td>0/4</td>
+                    <td>27.82 sn</td>
+                    <td>229.5 MiB</td>
+                    <td><code>isolated-context</code></td>
+                    <td><pre class="err">TimeoutError: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#sector')
+    - locator resolved to &lt;input pc60=&quot;&quot; pc61=&quot;&quot; value=&quot;&quot; data-p=&quot;&quot; type=&quot;text&quot; id=&quot;sector&quot; pinputtext=&quot;&quot; name=&quot;sector&quot; role=&quot;combobox&quot; autofocus=&quot;true&quot; autocomplete=&quot;off&quot; aria-expanded=&quot;false&quot; data-pc-section=&quot;root&quot; ari</pre></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>OxiBrowser v0.28.0 (%100 Saf Rust, boa_engine)</strong></td>
+                    <td><span class="w-pill w-4">w=4</span></td>
+                    <td><span class="badge fail">FAIL</span></td>
+                    <td>0/4</td>
+                    <td>1.62 sn</td>
+                    <td>17.6 MiB</td>
+                    <td><code>—</code></td>
+                    <td><pre class="err">Error: browserType.connectOverCDP: Protocol error (Browser.setDownloadBehavior): Browser.setDownloadBehavior not implemented
+Call log:
+  - &lt;ws connecting&gt; ws://oxibrowser:9222/ws
+  - &lt;ws connected&gt; ws://oxibrowser:9222/ws
+  - &lt;ws disconnecting&gt; ws://oxibrowser:9222/ws</pre></td>
+                  </tr>
+          </tbody>
+        </table>
+      </section>
+  </main>
+</body>
+</html>

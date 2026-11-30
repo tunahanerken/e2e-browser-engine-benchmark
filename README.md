@@ -173,15 +173,50 @@ Kurgu iki ayrı alan üzerinde ilerler: **Public Portal**'dan herkesin yeni proj
 
 ---
 
+## Paralel Yük & Ölçeklenebilirlik Kıyaslaması (`w=1, 2, 4, 6` × 12 Ağır Senaryo)
+
+Tek worker (`w=1`) sonuçları motor uyumluluğunu gösterir ancak gerçek CI boru hatları testleri paralel koşar. Paralel yük kıyaslamasında her motor, **12 benzersiz tam uçtan uca yaşam döngüsü** (15 OpenNG bileşeni + dosya yükleme + Kurumsal giriş [Reviewer & Admin] + tablo filtreleme + Onay/Red modalı + Public takip doğrulaması) üzerinde **`w=1`, `w=2`, `w=4` ve `w=6`** iş parçacığı profilleriyle toplam **304 ağır E2E koşusunda** zorlandı (`10 vCPU` / `7.75 GiB RAM` Docker VM ARM64, her koşu öncesi PostgreSQL 2 tohum kaydına sıfırlandı).
+
+Tam paralel yük raporları: [Markdown Raporu](docs/parallel-load-report.md) · [Etkileşimli HTML Raporu](docs/parallel-load-report.html) · [Ham JSON Verisi](docs/parallel-load-report.json)
+
+### 6 Tam İş Akışı Motoru — Paralel Ölçeklenme Özeti
+
+> **Neden `PSS` (Proportional Set Size)?** Paralel worker'larda ham `RSS` toplamı ortak paylaşılan `.so` kütüphanelerini her süreçte tekrar saydığı için bellek kullanımını 2.5–3.4× fazla gösterir (ör. `google-chrome w=6` için ham `RSS` `6,983.7 MiB` iken gerçek fiziksel `PSS` `2,032.8 MiB`'dir). Aşağıdaki tabloda yerel motorlar için **`Linux PSS (/proc/<pid>/smaps_rollup)`**, harici CDP konteynerleri için **Docker cgroup (`usage - inactive_file`)** kullanılarak birebir fiziksel RAM kıyaslaması yapılmıştır.
+
+| Motor | Geçen (`w=1→6`) | `w=1` Süre | En Hızlı Süre (Hızlanma) | Throughput (Maks.) | Peak Fiziksel RAM (`w=4` / `w=6`) | Toplam Ağaç Peak (`w=4` / `w=6`) | RAM Maliyeti (`w=1` → `w=4` → `w=6`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Playwright Önerilen** (`chromium-headless-shell`) | **48/48** ✅ | 107.33 sn | **34.37 sn** (`w=4`, **3.12×**) | **20.9 test/dk** | **1,022.9** / 1,404.3 MiB | **1,619.7** / 2,254.6 MiB | `35,183` → **`26,065`** → `37,046 MiB·sn` |
+| **Tam Chromium** (`channel: chromium`) | **48/48** ✅ | 118.27 sn | 39.14 sn (`w=4`, 3.02×) | 18.4 test/dk | 1,459.6 / 2,122.8 MiB | 2,074.6 / 2,971.0 MiB | `58,177` → `44,556` → `63,780 MiB·sn` |
+| **Google Chrome Stable** (`channel: chrome`) | **48/48** ✅ | 111.41 sn | 39.66 sn (`w=4`, 2.81×) | 18.1 test/dk | 1,510.2 / 2,032.8 MiB | 2,094.5 / 2,840.4 MiB | `56,126` → `45,906` → `63,493 MiB·sn` |
+| **Playwright Firefox** (Gecko) | **48/48** ✅ | 126.16 sn | 63.08 sn (`w=6`, 2.00×) | 11.4 test/dk | 2,368.7 / 3,362.6 MiB | 2,967.8 / **4,240.2 MiB** | `83,646` → `125,586` → `159,512 MiB·sn` |
+| **Playwright WebKit** (Safari) | **48/48** ✅ | 158.50 sn | 82.87 sn (`w=6`, 1.91×) | 8.7 test/dk | 2,609.7 / **3,478.3 MiB** | 3,235.2 / **4,326.6 MiB** | `94,659` → `134,521` → `187,363 MiB·sn` |
+| **Moli v1.1.28** (`--realtime`, Rust + V8) | 22/48 ⚠️[^moli-par] | 172.90 sn | 69.04 sn (`w=2`, 10/12) | 8.7 test/dk | 443.8 / **552.4 MiB** | — (CDP konteyneri) | `30,120` → `16,153` → `16,513 MiB·sn` |
+
+[^moli-par]: **Moli v1.1.28**, `w=2`'de `10/12 PASS` ve yalnızca `302.0 MiB` Peak RAM ile etkileyici bir hafiflik sundu; ancak `w=4`'te `6/12`, `w=6`'da ise `1/12`'ye düştü ve yüksek eşzamanlılıkta **`Error: Duplicate target`** CDP hedef çakışması üretti.
+
+### Paralel Yükten Çıkan 5 Kritik CI Bulgusu
+
+1. **Paralel Yükte Lider Değişti — `chromium-headless-shell` Hem En Hızlı Hem En Ucuz:** Tekli koşuda `google-chrome` biraz daha hızlıyken, 12 ağır senaryolu paralel yükte (`w=4`) **`chromium-headless-shell` (`34.37 sn`, `20.9 test/dk`)** hem `google-chrome`'u (`39.66 sn`) hem `chromium-full`'u (`39.14 sn`) **%13–15 geride bıraktı**; üstelik **%43 daha düşük RAM maliyeti (`26,065` vs `45,906 MiB·sn`)** ve `w=1` seri koşudan bile **%26 daha ucuz** toplam bellek-süre maliyetiyle.
+2. **Chromium Ailesinin Kırılma Noktası `w=4`:** `headless-shell`, `chromium-full` ve `google-chrome` üçlüsü **`w=4`'te** maksimum hıza ulaştı (`817–861%` Peak CPU). **`w=6`'ya** çıkıldığında 10 vCPU doyuma ulaştığı (`954–963%` Peak CPU) için duvar süresi kısalmadı (hatta `headless-shell`'de `34.37 sn` → `36.24 sn`'ye geriledi), tekil test P95 gecikmesi `11.5 sn` → `19.6 sn`'ye fırladı ve RAM maliyeti **+%42** arttı.
+3. **Firefox & WebKit Paralelde Ağır Şişiyor (4 GiB CI Runner OOM Riski):** Gecko ve WebKit `w=6`'da yalnızca `1.91–2.00×` hızlanabildi (`%32–33` paralellik verimi), ancak toplam süreç ağacı belleği **4.24–4.33 GiB** seviyesine tırmanarak standart 4 GiB CI konteyner sınırını aştı. RAM maliyetleri `headless-shell w=4`'ün **6.1× (Firefox)** ve **7.2× (WebKit)** katına çıktı. Cross-browser nightly koşularında Firefox/WebKit için **`w=2`** en sağlıklı eşik.
+4. **Deneysel Harici CDP Motorları (`w=4` Paralel Oturum Yoklaması):**
+   - **Cloudflare Kitesurf**, **Obscura v0.2.7** ve **Lightpanda 1.0.6** üçlüsü de `w=4` altında **`isolated-context`** (`Target.createBrowserContext`) izolasyonunu çökmeden ve sekme çakışması yaşamadan destekledi; ancak seri koşudaki aynı OpenNG uyumluluk engellerine (`<tr>` görünürlüğü, `p-datepicker`, `#sector`) takıldılar.
+   - `w=4` Peak RAM değerleri: **Lightpanda `229.5 MiB`**, **Obscura `314.2 MiB`**, **Cloudflare Kitesurf `1,279.0 MiB`** (`headless-shell w=4`'ün `1,022.9 MiB` değerinden daha yüksek!). **OxiBrowser (`17.6 MiB`)** ise yine `Browser.setDownloadBehavior` el sıkışma hatasında kesildi.
+5. **Paralel CI İş Parçacığı (Worker) Boyutlandırma Rehberi:**
+   - **2–4 GiB CI Konteyneri (PR Kapısı):** `playwright-recommended` + `workers: 4` (`~1.62 GiB` toplam ağaç zirvesi, `3.12×` hızlanma)
+   - **Cross-Browser Nightly (Firefox / WebKit):** `workers: 2` (`~1.67–1.81 GiB` toplam ağaç zirvesi, `w=4/6`'ya göre yarı bellek maliyeti)
+
+---
+
 ## Hangi Motor Ne Zaman Kullanılmalı?
 
-| Senaryo | Önerilen Motor | Neden? |
+| Senaryo | Önerilen Motor & Worker | Neden? |
 | :--- | :--- | :--- |
-| **Günlük CI / PR E2E testleri (Varsayılan)** | `playwright-recommended` (`chromium-headless-shell`) | %100 uyumluluk + Tam Chromium/Chrome'a göre **%40–45 daha düşük RAM maliyeti**. |
-| **En hızlı tam uyumlu koşu / Gerçek Chrome paritesi** | `google-chrome` (`channel: chrome`) | 4/4 geçenler arasında en hızlı (`21.1 sn`), üretim Chrome sürümüyle birebir. |
-| **Çapraz tarayıcı (Cross-browser) doğrulama** | `playwright-firefox` + `playwright-webkit` | Gecko ve Safari/WebKit motor farklılıklarını gece (nightly) boru hatlarında yakalamak için. |
-| **Düşük RAM'li Rust SPA deneyleri** | `moli-rust` (`--realtime`) | Chrome'un ~1/8.5'i RAM maliyetiyle gerçek OpenNG/Angular etkileşimi yapabilen tek alternatif; prod CI öncesi kararlılık takibi gerekir. |
-| **Ultra hafif HTML/DOM kazıma & duman testleri** | `lightpanda-zig` / `obscura-rust` | 2.9–3.7 MiB boşta RAM ve çok hızlı ilk yükleme; karmaşık CSS Grid/Overlay UI kütüphaneleri için değil. |
+| **Günlük CI / PR E2E testleri (Varsayılan)** | `playwright-recommended` (`w=4`) | %100 uyumluluk, paralel yükte **en hızlı (`34.37 sn`)**, en yüksek throughput (`20.9 test/dk`) ve **%43–86 daha düşük RAM maliyeti**. |
+| **Gerçek Chrome paritesi** | `google-chrome` (`w=2` veya `w=4`) | Üretim Chrome sürümüyle birebir; `w=4`'te `39.66 sn` ve `2.09 GiB` toplam ağaç zirvesi. |
+| **Çapraz tarayıcı (Cross-browser) doğrulama** | `playwright-firefox` + `playwright-webkit` (`w=2`) | `w=2` üzerinde Gecko/WebKit hızlanması plato yapıp RAM'i 4+ GiB'a şişirdiği için nightly koşularda `w=2` optimumdur. |
+| **Düşük RAM'li Rust SPA deneyleri** | `moli-rust` (`w=1` / `w=2`) | `w=2`'de `302 MiB` Peak RAM ile 10/12 geçebiliyor; `w=4/6` eşzamanlılıkta kararlılık ve `Duplicate target` sorunları mevcut. |
+| **Ultra hafif HTML/DOM kazıma & paralel duman testleri** | `lightpanda-zig` / `obscura-rust` (`w=4`) | `w=4` izole context destekli ve yalnızca `229–314 MiB` Peak RAM; karmaşık OpenNG/CSS Grid UI'ları için değil. |
 
 ---
 
@@ -224,16 +259,31 @@ docker compose --profile e2e run --rm \
 Geçerli `ONLY_ENGINES` değerleri:
 `playwright-recommended`, `chromium-full`, `google-chrome`, `playwright-firefox`, `playwright-webkit`, `moli-rust`, `kitesurf-cloudflare`, `obscura-rust`, `lightpanda-zig`, `oxibrowser-rust`.
 
-Çıktılar yerel olarak `e2e/reports/` klasörüne yazılır:
-- `e2e/reports/comparison-report.html` — Canlı RAM grafikleri ve test tablolarıyla birleşik HTML raporu
-- `e2e/reports/comparison-report.md` — Markdown özet raporu
-- `e2e/reports/comparison-report.json` — Ham JSON metrikleri
-- `e2e/reports/<motor-id>/html/index.html` — Her motorun kendi Playwright HTML raporu
+### 4. Paralel Yük & Ölçeklenebilirlik Benchmark'ını Çalıştırma (`w=1, 2, 4, 6` × 12 Senaryo)
+```bash
+# 6 tam uyumlu motoru w=1,2,4,6 × 12 ağır senaryoda + 4 deneysel CDP motorunu w=4 yoklamasında koştur
+docker compose --profile e2e run --rm --build \
+  -e WORKER_PROFILES=1,2,4,6 \
+  -e LOAD_SCENARIOS=12 \
+  -e INCLUDE_CDP_PROBE=true \
+  e2e-runner node run-parallel-benchmark.mjs
 
-Bu depoda son temiz 10 motorluk koşunun arşivi doğrudan incelenebilir:
-- [`docs/comparison-report.md`](docs/comparison-report.md)
-- [`docs/comparison-report.html`](docs/comparison-report.html)
-- [`docs/comparison-report.json`](docs/comparison-report.json)
+# Yalnızca seçili motorlarda özel yük profili (ör. 24 senaryo, w=1,4)
+docker compose --profile e2e run --rm \
+  -e ONLY_ENGINES=playwright-recommended,google-chrome \
+  -e WORKER_PROFILES=1,4 \
+  -e LOAD_SCENARIOS=24 \
+  e2e-runner node run-parallel-benchmark.mjs
+```
+
+Çıktılar yerel olarak `e2e/reports/` klasörüne yazılır:
+- `e2e/reports/comparison-report.{html,md,json}` — 10 motorluk temel uyumluluk & RAM raporu
+- `e2e/reports/parallel-load-report.{html,md,json}` — Paralel yük (`w=1,2,4,6`) ölçeklenme, `PSS/RSS`, CPU% ve P95 gecikme raporu
+- `e2e/reports/<motor-id>/html/index.html` ve `e2e/reports/parallel/<motor-id>-w<N>/html/index.html` — Motor/worker bazlı Playwright HTML raporları
+
+Bu depoda son temiz koşuların arşivleri doğrudan incelenebilir:
+- Temel 10 motor kıyaslaması: [`docs/comparison-report.md`](docs/comparison-report.md) · [`docs/comparison-report.html`](docs/comparison-report.html) · [`docs/comparison-report.json`](docs/comparison-report.json)
+- Paralel yük kıyaslaması (`304` ağır koşu): [`docs/parallel-load-report.md`](docs/parallel-load-report.md) · [`docs/parallel-load-report.html`](docs/parallel-load-report.html) · [`docs/parallel-load-report.json`](docs/parallel-load-report.json)
 
 ---
 
@@ -253,14 +303,18 @@ Bu depoda son temiz 10 motorluk koşunun arşivi doğrudan incelenebilir:
 │   └── oxibrowser/              # OxiBrowser v0.28.0 (Saf Rust + boa_engine) kaynak derleme Dockerfile
 ├── e2e/
 │   ├── Dockerfile.playwright    # Playwright 1.65.1 + 5 dahili motor (ARM64 Chrome dahil)
-│   ├── run-benchmarks.mjs       # 10 motor orkestratörü + canlı RSS & Docker Stats RAM sampler
-│   ├── playwright.config.ts     # Motor bazlı Playwright proje yapılandırması
+│   ├── run-benchmarks.mjs       # 10 motor temel orkestratörü + canlı RSS & Docker Stats RAM sampler
+│   ├── run-parallel-benchmark.mjs # Paralel yük orkestratörü (w=1..N, Linux PSS + RSS + CPU% + DB temizliği)
+│   ├── playwright.config.ts     # Motor, suite ve worker sayısı bazlı Playwright yapılandırması
 │   └── tests/
-│       ├── engine-fixture.ts    # Harici CDP bağlantıları (Moli IPv4 çözümleme, tokenlar)
-│       └── application-workflow.spec.ts
+│       ├── engine-fixture.ts    # Harici CDP bağlantıları + paralel izole sekme koruması
+│       ├── workflow-helpers.ts  # Ortak OpenNG form & Kurumsal onay/red yardımcıları
+│       ├── application-workflow.spec.ts # 4 temel uyumluluk senaryosu
+│       └── parallel-load.spec.ts        # 12+ ağır tam yaşam döngüsü paralel yük paketi
 ├── docs/
-│   ├── comparison-report.{md,html,json}  # Son 10 motorluk temiz benchmark arşivi
-│   └── screenshots/             # Motor bazlı görsel render ekran görüntüleri
+│   ├── comparison-report.{md,html,json}    # 10 motor temel benchmark arşivi
+│   ├── parallel-load-report.{md,html,json} # 10 motor paralel yük benchmark arşivi (w=1,2,4,6)
+│   └── screenshots/                        # Motor bazlı görsel render ekran görüntüleri
 ├── docker-compose.yml           # Tüm 11 servisin orkestrasyonu
 └── LICENSE                      # MIT Lisansı
 ```
