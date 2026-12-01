@@ -320,7 +320,3 @@ Bu depoda son temiz koşuların arşivleri doğrudan incelenebilir:
 ```
 
 ---
-
-## Lisans
-
-Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
