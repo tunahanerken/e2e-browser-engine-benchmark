@@ -319,4 +319,3 @@ Bu depoda son temiz koşuların arşivleri doğrudan incelenebilir:
 └── LICENSE                      # MIT Lisansı
 ```
 
----
